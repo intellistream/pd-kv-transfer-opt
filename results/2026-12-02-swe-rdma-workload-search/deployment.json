@@ -1,0 +1,78 @@
+{
+  "model": "Qwen3.5-35B-A3B",
+  "dtype": "BF16",
+  "accelerator": "Ascend 910B2",
+  "nodes": 2,
+  "devices_per_node": 4,
+  "P_instances": [
+    "P0",
+    "P1"
+  ],
+  "D_instances": [
+    "D0",
+    "D1"
+  ],
+  "TP": 2,
+  "EP": 2,
+  "DP": 1,
+  "context_tokens": 262144,
+  "store_pool": {
+    "global_segment_size": 8589934592,
+    "local_buffer_size": 33554432,
+    "preferred_segment": true,
+    "prefer_alloc_in_same_node": true
+  },
+  "software": {
+    "vllm": "0fc695fc6d1d82e9a5ac6835ac8e4e1c83703665",
+    "ascend": "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd",
+    "mooncake": "0.3.11.post1"
+  },
+  "measured_deployment_sha256": "7b58d7e3ebd46febe3c8bd234ab4a2a642e4eb8416b73ac0cc9b5b4784a1346e",
+  "profile_in_timed_arms": false,
+  "ports_per_host": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "symmetric_TX_Mbps_per_port": [
+    12500,
+    25000
+  ],
+  "P": {
+    "enable_prefix_caching": true,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.8,
+    "compilation_config": {
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        1024,
+        2048,
+        3072,
+        4096
+      ]
+    }
+  },
+  "D": {
+    "enable_prefix_caching": true,
+    "recompute_scheduler_enable": true,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.8,
+    "compilation_config": {
+      "cudagraph_mode": "FULL_DECODE_ONLY",
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    }
+  }
+}

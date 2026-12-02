@@ -1,0 +1,259 @@
+{
+  "scope": "Audit of the two frozen indexing workloads and their completed qualification and crossover arms against the archived SWE input snapshots and the corresponding client journals.",
+  "source_unit": "One selected archived action and its tool response in tool-index-short-96. One selected complete archived tool response with a source locator in tool-reply-index-96. Both workloads rebuild independent indexing prompts from these source units.",
+  "selected_full_source_events": 1106,
+  "matched_jobs": 8848,
+  "jobs_per_event": 8,
+  "matched_queues": 96,
+  "root_window_seconds": 2,
+  "job_shuffle_seed": 1942,
+  "shared_template_tokens": 2106,
+  "full_source_event_selection_max_tokens": 225,
+  "max_output_tokens": 8192,
+  "context_tokens": 262144,
+  "examples": 7,
+  "matched_fields": [
+    "source event",
+    "keyword",
+    "answer key",
+    "client",
+    "turn",
+    "first release time",
+    "predecessor rule",
+    "tool gap",
+    "shared prefix",
+    "question template",
+    "generation settings"
+  ],
+  "illustration": {
+    "source_event": "swe-00/66",
+    "keyword": "warning",
+    "archived_full_repair_prompt_tokens": 74582,
+    "action_and_reply_index_prompt_tokens": 2319,
+    "reply_only_index_prompt_tokens": 2192
+  },
+  "workloads": {
+    "tool-index-short-96": {
+      "complete_prompts_reconstructed_from_full_selected_messages": 8848,
+      "input_tokens": 20307010,
+      "min_prompt_tokens": 2230,
+      "max_prompt_tokens": 2396
+    },
+    "tool-reply-index-96": {
+      "complete_prompts_reconstructed_from_full_selected_messages": 8848,
+      "input_tokens": 19580938,
+      "min_prompt_tokens": 2178,
+      "max_prompt_tokens": 2347
+    }
+  },
+  "identical_deployment_sha256": "7b58d7e3ebd46febe3c8bd234ab4a2a642e4eb8416b73ac0cc9b5b4784a1346e",
+  "software": {
+    "ascend": "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd",
+    "mooncake": "0.3.11.post1",
+    "vllm": "0fc695fc6d1d82e9a5ac6835ac8e4e1c83703665"
+  },
+  "generation": "temperature=0, natural EOS, max_tokens=8192, binary indexing question using a non-thinking prefix",
+  "summary": {
+    "accepted_rounds": 10,
+    "checked_requests_including_qualification": 88480,
+    "checked_requests_in_paired_comparisons": 70784
+  },
+  "arms": {
+    "tool-index-short-96": [
+      {
+        "directory": "runs/swe-rdma-search-20261202-c03/swe-pro-rdma-qualify-25g",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7823,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "YES": 1429,
+          "NO": 7419
+        },
+        "client_archive_sha256": "62bd32d510b3ad427789a000c0f88fb9aa4de80b44ae4323f528318ff57cb6a5"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c03-paired/swe-pro-rdma-paired-b1-50",
+        "cap_Mbps_per_port": 12500,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7828,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7416,
+          "YES": 1432
+        },
+        "client_archive_sha256": "6a142401d46409729a2221a23c8a1c663bb5afb3ff4f7f196a05e2b058e7fc79"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c03-paired/swe-pro-rdma-paired-b1-100",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7832,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7426,
+          "YES": 1422
+        },
+        "client_archive_sha256": "f84b2beff38ea62e236e74ecfc4a5203e548676656bff18955964c185e09c8ee"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c03-paired/swe-pro-rdma-paired-b2-100",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7821,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7427,
+          "YES": 1421
+        },
+        "client_archive_sha256": "b9544d2565263cc223184fe9797ad3b01672a83aba00379c8cd0a548287f0544"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c03-paired/swe-pro-rdma-paired-b2-50",
+        "cap_Mbps_per_port": 12500,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7832,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "YES": 1440,
+          "NO": 7408
+        },
+        "client_archive_sha256": "2c6247ec3dd89661c2a01e53ecc4c17a1133cf76a0df511aa904a895827686f7"
+      }
+    ],
+    "tool-reply-index-96": [
+      {
+        "directory": "runs/swe-rdma-search-20261202-c06/swe-pro-rdma-qualify-25g",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7939,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "YES": 1345,
+          "NO": 7503
+        },
+        "client_archive_sha256": "84cd855876e6808ce6683dade3906b071c65b42f27ef07f7214398fa3fbe6d25"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c06-paired/swe-pro-rdma-paired-b1-50",
+        "cap_Mbps_per_port": 12500,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7940,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7502,
+          "YES": 1346
+        },
+        "client_archive_sha256": "175ab2657261986da6fad73e88ad4eab076f31463a8cbc5a1bdd152cd08ee75f"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c06-paired/swe-pro-rdma-paired-b1-100",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7936,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7506,
+          "YES": 1342
+        },
+        "client_archive_sha256": "f187ff2885e52c3700c507f284b179a038399cacfdebb9740cd306deea63a553"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c06-paired/swe-pro-rdma-paired-b2-100",
+        "cap_Mbps_per_port": 25000,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7940,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7504,
+          "YES": 1344
+        },
+        "client_archive_sha256": "7c3f207676da249f970a0fb57d3641831ef9afe3c12871c67f8362df6b032690"
+      },
+      {
+        "directory": "runs/swe-rdma-search-20261202-c06-paired/swe-pro-rdma-paired-b2-50",
+        "cap_Mbps_per_port": 12500,
+        "matching_server_input_length": 8848,
+        "complete_http_200_and_done": 8848,
+        "correct_answers": 7935,
+        "finish_reason": {
+          "stop": 8848
+        },
+        "completion_tokens_histogram": {
+          "2": 8848
+        },
+        "generated_labels": {
+          "NO": 7509,
+          "YES": 1339
+        },
+        "client_archive_sha256": "22ecc1b30d7340e06f659d30aa4e7e5a836a99270f1c8c332071188224d85bb8"
+      }
+    ]
+  },
+  "excluded_attempt": {
+    "workload": "tool-index-short-96",
+    "archive": "runs/swe-rdma-search-20261202-c03-paired/_attempts/swe-pro-rdma-paired-b1-100-1796152968167449600",
+    "counts": {
+      "ok": 8823,
+      "error": 1,
+      "dependency_failed": 24
+    },
+    "http_status": 200,
+    "proxy_error": "ReadError",
+    "repeated_from_empty_caches": true
+  }
+}
