@@ -1,0 +1,5471 @@
+{
+  "input_sha256": "22cc15972917fa766a191e8bb5b5a43299cc0f85cb7d91c1bb691aa9bf4e1b34",
+  "arms": {
+    "choice-12p5": {
+      "policy": "combined",
+      "Gbps_per_TX_port": 12.5,
+      "treatment_exposure": "verified",
+      "service": {
+        "attempts": 8064,
+        "status": {
+          "ok": 8064
+        },
+        "success": 8064,
+        "complete_prompt_tokens": 17582122,
+        "finish": {
+          "stop": 8064
+        },
+        "output": 16128,
+        "output_length_hist": {
+          "2": 8064
+        },
+        "first_planned_s": 0.0,
+        "drained_s": 129.6465856640134,
+        "output_tokens_s": 124.39972805606035,
+        "correct": 7379,
+        "correct_per_s": 56.916269427434855,
+        "TTFT_from_ready_s": {
+          "n": 8064,
+          "mean": 1.4051019153178546,
+          "max": 7.7904770520399325,
+          "p50": 1.2934809639700688,
+          "p95": 2.3513535050442442,
+          "p99": 4.617899721954018
+        },
+        "correct_and_timely_at_native_p95": {},
+        "by_path": {
+          "remote": {
+            "requests": 6724,
+            "successful_output_TPS_contribution": 103.72814626103049,
+            "correct": 6395,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 6724,
+              "mean": 1.3061025424687671,
+              "max": 2.978197405987885,
+              "p50": 1.2836712810094468,
+              "p95": 1.8571152990334667,
+              "p99": 2.1574264770024456
+            }
+          },
+          "local": {
+            "requests": 1340,
+            "successful_output_TPS_contribution": 20.67158179502987,
+            "correct": 984,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 1340,
+              "mean": 1.9018719026590964,
+              "max": 7.7904770520399325,
+              "p50": 1.525549445010256,
+              "p95": 4.876367594988551,
+              "p99": 6.4538934549782425
+            }
+          }
+        },
+        "within_local_path": {
+          "paid_cold": {
+            "requests": 2,
+            "successful_output_TPS_contribution": 0.030853107156761,
+            "correct": 2,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 2,
+              "mean": 0.9057834686924859,
+              "max": 0.9402885933717092,
+              "p50": 0.8712783440132625,
+              "p95": 0.9402885933717092,
+              "p99": 0.9402885933717092
+            }
+          },
+          "other_local": {
+            "requests": 1338,
+            "successful_output_TPS_contribution": 20.64072868787311,
+            "correct": 982,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 1338,
+              "mean": 1.9033608240850555,
+              "max": 7.7904770520399325,
+              "p50": 1.526054921967443,
+              "p95": 4.938751956971828,
+              "p99": 6.4538934549782425
+            }
+          }
+        }
+      },
+      "coverage_checks": {
+        "both_policies_observed_as_requested": true,
+        "same_frozen_case": true,
+        "all_original_requests_successful": true,
+        "method_manifest_matches_policy_cap_and_inputs": true,
+        "no_detailed_profiler_in_timed_trial": true,
+        "empty_store_and_eight_8_GiB_segments": true,
+        "both_hosts_all_four_ports_at_assigned_cap": true,
+        "both_hosts_restored_exact_original": true,
+        "all_successful_remote_transfers_joined": true,
+        "all_native_P_pages_released": true,
+        "one_paid_cold_seed_per_D_and_other_local_inputs_hit_complete_2048": true,
+        "local_with_no_remote_reads_or_P_prefill": true,
+        "local_set_within_eligibility": true,
+        "actual_local_routes_as_expected": true
+      },
+      "initial_store": {
+        "key_count": 0,
+        "segment_capacity_bytes": [
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0
+        ]
+      },
+      "D_page_supply_windows": {
+        "full_offer_to_drain": {
+          "begin_after_first_offer_s": 0.0,
+          "end_after_first_offer_s": 129.6465856640134,
+          "by_D": {
+            "D0": {
+              "allocations": 3512,
+              "allocations_per_s": 27.08902808363616,
+              "engine_ready": 3512,
+              "engine_ready_per_s": 27.08902808363616,
+              "mean_outstanding_missing_page_requests": 15.030030601662665,
+              "mean_external_tokens_per_allocated_request": 145.18023917995444
+            },
+            "D1": {
+              "allocations": 3212,
+              "allocations_per_s": 24.775045046879082,
+              "engine_ready": 3212,
+              "engine_ready_per_s": 24.775045046879082,
+              "mean_outstanding_missing_page_requests": 13.839508634767096,
+              "mean_external_tokens_per_allocated_request": 160.05074719800749
+            },
+            "total": {
+              "allocations": 6724,
+              "allocations_per_s": 51.864073130515244,
+              "engine_ready": 6724,
+              "engine_ready_per_s": 51.864073130515244,
+              "mean_outstanding_missing_page_requests": 28.86953923642976,
+              "mean_external_tokens_per_allocated_request": 152.28375966686497
+            }
+          }
+        },
+        "fixed_15_to_45_s": {
+          "begin_after_first_offer_s": 15.0,
+          "end_after_first_offer_s": 45.0,
+          "by_D": {
+            "D0": {
+              "allocations": 837,
+              "allocations_per_s": 27.9,
+              "engine_ready": 836,
+              "engine_ready_per_s": 27.866666666666667,
+              "mean_outstanding_missing_page_requests": 17.827200277533333,
+              "mean_external_tokens_per_allocated_request": 134.18040621266428
+            },
+            "D1": {
+              "allocations": 796,
+              "allocations_per_s": 26.533333333333335,
+              "engine_ready": 805,
+              "engine_ready_per_s": 26.833333333333332,
+              "mean_outstanding_missing_page_requests": 17.245790170366668,
+              "mean_external_tokens_per_allocated_request": 181.39070351758795
+            },
+            "total": {
+              "allocations": 1633,
+              "allocations_per_s": 54.43333333333333,
+              "engine_ready": 1641,
+              "engine_ready_per_s": 54.7,
+              "mean_outstanding_missing_page_requests": 35.0729904479,
+              "mean_external_tokens_per_allocated_request": 157.19289650949173
+            }
+          }
+        }
+      },
+      "store_reads_locality_unknown": {
+        "P": {
+          "calls": 0,
+          "logical_payload_bytes": 0,
+          "negative_returns": 0,
+          "source_placement_bucket": "unknown"
+        },
+        "D": {
+          "calls": 0,
+          "logical_payload_bytes": 0,
+          "negative_returns": 0,
+          "source_placement_bucket": "unknown"
+        }
+      },
+      "native_whole_page_audit": {
+        "transfer": "native_whole_page",
+        "attention_page_tokens": 2048,
+        "whole_attention_page_bytes_both_ranks": 41943040,
+        "GDN_conv_bytes_both_ranks": 64389120,
+        "native_handoffs": 6724,
+        "completed_rank_submissions": 13448,
+        "rank_submissions_with_contiguous_Attention_pages": 2,
+        "native_handoffs_by_whole_page_count": {
+          "1": 6617,
+          "2": 81,
+          "3": 8,
+          "4": 14,
+          "5": 2,
+          "8": 2
+        },
+        "native_handoffs_by_payload_bytes": {
+          "106332160": 6617,
+          "148275200": 81,
+          "190218240": 8,
+          "232161280": 14,
+          "274104320": 2,
+          "399933440": 2
+        },
+        "matched_descriptor_bytes": 721730273280,
+        "Coder_archive_SHA256": {
+          "P": "0857ce38c9ff69e591e9eb7dc5090640febe2db012f0ea4712ca06753e75f51a",
+          "D": "546fb6edd14e2a02c85f1b943271acd8660d6369715283e40753d80e9680993c"
+        }
+      },
+      "choice_routes": {
+        "eligible": 1344,
+        "local": 1340,
+        "remote": 6724,
+        "paid_seeds": [
+          "swe-00-000",
+          "swe-02-000"
+        ],
+        "fallback_by_replica_and_reason": [
+          {
+            "D": "D1",
+            "reason": "checkpoint_not_published",
+            "requests": 4
+          }
+        ],
+        "actual_hot_suffix_tokens": 99709,
+        "paid_local_cold_prompt_tokens": 4245
+      },
+      "exclusive_stages": {
+        "by_path_ms": {
+          "local": {
+            "ready_to_proxy_arrival": {
+              "n": 1340,
+              "mean": 12.531223224626865,
+              "max": 157.091956,
+              "p50": 5.546456,
+              "p95": 40.553772,
+              "p99": 57.282801
+            },
+            "proxy_arrival_to_local_route": {
+              "n": 1340,
+              "mean": 4.001045126119403,
+              "max": 49.134218,
+              "p50": 2.143314,
+              "p95": 13.054765,
+              "p99": 22.136863
+            },
+            "local_route_to_D_HTTP_start": {
+              "n": 1340,
+              "mean": 1.887300086567164,
+              "max": 76.102042,
+              "p50": 0.410873,
+              "p95": 8.553105,
+              "p99": 16.90726
+            },
+            "D_HTTP_start_to_first_D_APC_lookup": {
+              "n": 1340,
+              "mean": 1503.7519822119402,
+              "max": 7275.462651,
+              "p50": 1142.525531,
+              "p95": 4445.422458,
+              "p99": 6040.809063
+            },
+            "first_D_APC_lookup_to_first_D_output": {
+              "n": 1340,
+              "mean": 368.74706359402984,
+              "max": 869.493502,
+              "p50": 365.497843,
+              "p95": 416.547735,
+              "p99": 429.082216
+            },
+            "first_D_output_to_client_first": {
+              "n": 1340,
+              "mean": 10.953288414925373,
+              "max": 62.051031,
+              "p50": 9.948404,
+              "p95": 20.608384,
+              "p99": 26.169679
+            },
+            "client_first_to_client_end": {
+              "n": 1340,
+              "mean": 50.73321650970149,
+              "max": 448.4818,
+              "p50": 43.721153,
+              "p95": 68.603584,
+              "p99": 358.53396
+            }
+          },
+          "remote": {
+            "ready_to_proxy_arrival": {
+              "n": 6724,
+              "mean": 12.595432357079119,
+              "max": 186.278925,
+              "p50": 5.530946,
+              "p95": 40.462141,
+              "p99": 65.279432
+            },
+            "proxy_arrival_to_P_HTTP_start": {
+              "n": 6724,
+              "mean": 3.827004530487805,
+              "max": 98.381276,
+              "p50": 1.765002,
+              "p95": 13.230476,
+              "p99": 25.826127
+            },
+            "P_HTTP_start_to_P_HTTP_end": {
+              "n": 6724,
+              "mean": 596.8879587230815,
+              "max": 2056.300078,
+              "p50": 575.642313,
+              "p95": 926.2892,
+              "p99": 1212.457721
+            },
+            "P_HTTP_end_to_D_HTTP_start": {
+              "n": 6724,
+              "mean": 3.7418054113622845,
+              "max": 70.164814,
+              "p50": 2.558797,
+              "p95": 10.850821,
+              "p99": 18.060987
+            },
+            "D_HTTP_start_to_D_paged_arrival": {
+              "n": 6724,
+              "mean": 57.814482455978585,
+              "max": 403.985924,
+              "p50": 24.163116,
+              "p95": 286.426232,
+              "p99": 338.321888
+            },
+            "D_paged_arrival_to_D_alloc": {
+              "n": 6724,
+              "mean": 5.308598811421772,
+              "max": 438.484947,
+              "p50": 1.253348,
+              "p95": 31.858276,
+              "p99": 46.444091
+            },
+            "D_alloc_to_last_enqueue": {
+              "n": 6724,
+              "mean": 27.8149025092207,
+              "max": 403.820152,
+              "p50": 22.725727,
+              "p95": 40.035009,
+              "p99": 342.728396
+            },
+            "last_enqueue_to_last_handle_begin": {
+              "n": 6724,
+              "mean": 410.73118192965495,
+              "max": 1550.746518,
+              "p50": 372.68444,
+              "p95": 937.946045,
+              "p99": 1151.576856
+            },
+            "last_handle_begin_to_last_submit": {
+              "n": 6724,
+              "mean": 0.5950392340868531,
+              "max": 7.574839,
+              "p50": 0.533944,
+              "p95": 0.888475,
+              "p99": 1.54397
+            },
+            "last_submit_to_last_handle_end": {
+              "n": 6724,
+              "mean": 63.17887012566924,
+              "max": 716.483163,
+              "p50": 67.601177,
+              "p95": 73.100922,
+              "p99": 92.726509
+            },
+            "last_handle_end_to_D_engine_ready": {
+              "n": 6724,
+              "mean": 54.318493961035095,
+              "max": 412.567529,
+              "p50": 25.691797,
+              "p95": 264.634402,
+              "p99": 332.031417
+            },
+            "D_engine_ready_to_first_D_output": {
+              "n": 6724,
+              "mean": 60.75692497813802,
+              "max": 495.346824,
+              "p50": 48.320912,
+              "p95": 100.814242,
+              "p99": 387.569047
+            },
+            "first_D_output_to_client_first": {
+              "n": 6724,
+              "mean": 8.531847441255206,
+              "max": 129.178046,
+              "p50": 5.983649,
+              "p95": 19.384496,
+              "p99": 43.013608
+            },
+            "client_first_to_client_end": {
+              "n": 6724,
+              "mean": 25.196018127453897,
+              "max": 154.71735,
+              "p50": 24.554329,
+              "p95": 43.620462,
+              "p99": 57.421651
+            }
+          }
+        },
+        "omitted_incomplete_or_unordered_chains": {},
+        "rank_timestamp_clip_count_within_alloc_ready": {
+          "last_enqueue": 0,
+          "last_handle_begin": 0,
+          "last_submit": 0,
+          "last_handle_end": 0
+        },
+        "note": "Quantiles of exclusive stages are separate distributions; add their means on covered requests. Local D HTTP to first APC lookup includes transport and scheduler wait, and lookup to first D output also includes execution."
+      },
+      "manifest": {
+        "plan_sha256": "fe2e52918933c7cdc99331844b10261ab961b457cec6c43953de652499cc43ff",
+        "workload_sha256": "22cc15972917fa766a191e8bb5b5a43299cc0f85cb7d91c1bb691aa9bf4e1b34",
+        "selected_requests": 8064,
+        "max_output_tokens": 8192,
+        "generation": "temperature=0, natural EOS",
+        "per_port_Mbps": 12500
+      },
+      "P_page_lifetimes": {
+        "native_sources_retained_and_released": 6724,
+        "successful_native": 6724,
+        "source_hold_ms": {
+          "n": 6724,
+          "mean": 728.6244057300714,
+          "max": 2023.906816,
+          "p50": 691.76961,
+          "p95": 1245.635126,
+          "p99": 1480.929057
+        },
+        "P_HTTP_components_ms": {
+          "P_HTTP_send_to_first_dispatch_ms": {
+            "n": 6724,
+            "mean": 164.48946725267697,
+            "max": 1156.0878615,
+            "p50": 141.77767949999998,
+            "p95": 411.5580465,
+            "p99": 682.4175675
+          },
+          "P_first_dispatch_to_retain_ms": {
+            "n": 6724,
+            "mean": 414.5510355571089,
+            "max": 1750.755707,
+            "p50": 415.692127,
+            "p95": 579.540233,
+            "p99": 725.445399
+          },
+          "P_retain_to_HTTP_return_ms": {
+            "n": 6724,
+            "mean": 17.847455913295665,
+            "max": 126.19192750000006,
+            "p50": 16.196913499999923,
+            "p95": 32.14729149999998,
+            "p99": 40.83125950000006
+          },
+          "P_HTTP_outside_observed_P_service_ms": {
+            "n": 6724,
+            "mean": 182.33692316597265,
+            "max": 1167.697534,
+            "p50": 159.656451,
+            "p95": 432.39697900000004,
+            "p99": 706.126593
+          }
+        }
+      },
+      "accounting": {
+        "successful_remote": 6724,
+        "successful_local": 1340,
+        "joined_remote": 6724,
+        "matched_rank_descriptor_bytes": 721730273280,
+        "remote_stage_ms": {
+          "alloc_to_ready_ms": {
+            "n": 6724,
+            "mean": 556.6384877596669,
+            "max": 1715.154941,
+            "p50": 520.135083,
+            "p95": 1088.392528,
+            "p99": 1351.164568
+          },
+          "last_rank_queue_ms": {
+            "n": 6724,
+            "mean": 410.73118192965495,
+            "max": 1550.746518,
+            "p50": 372.68444,
+            "p95": 937.946045,
+            "p99": 1151.576856
+          },
+          "submit_to_end_ms": {
+            "n": 6724,
+            "mean": 63.17887012566924,
+            "max": 716.483163,
+            "p50": 67.601177,
+            "p95": 73.100922,
+            "p99": 92.726509
+          },
+          "last_end_to_ready_ms": {
+            "n": 6724,
+            "mean": 54.318493961035095,
+            "max": 412.567529,
+            "p50": 25.691797,
+            "p95": 264.634402,
+            "p99": 332.031417
+          },
+          "ready_to_client_first_ms": {
+            "n": 6724,
+            "mean": 69.28877241937275,
+            "max": 509.40716499462724,
+            "p50": 55.254778009839356,
+            "p95": 120.09091698564589,
+            "p99": 400.1815890078433
+          },
+          "ready_to_engine_first_ms": {
+            "n": 6724,
+            "mean": 60.75692497813802,
+            "max": 495.346824,
+            "p50": 48.320912,
+            "p95": 100.814242,
+            "p99": 387.569047
+          }
+        },
+        "local_APC_match_n_by_value": {
+          "2048": 1338,
+          "0": 2
+        },
+        "local_hybrid_checkpoint_audit": {
+          "by_replica": {
+            "D0": {
+              "paid_cold_requests": [
+                "swe-00-000"
+              ],
+              "seed_prompt_tokens": 2123,
+              "seed_prefix_2048_sha256": "21a5d63804afd933c54ccd2cc8321a52d55d4b81ae3167aa39e2e15266bb704b",
+              "seed_cold_lookup_before_first_output": true,
+              "seed_ready_markers": [
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 482927942920243,
+                  "replica": "D0",
+                  "matched": 2048,
+                  "group_count": 4,
+                  "groups": [
+                    [
+                      1
+                    ],
+                    [
+                      2
+                    ],
+                    [
+                      3
+                    ],
+                    [
+                      4
+                    ]
+                  ],
+                  "salt": "swe-local-complete-hybrid-v1",
+                  "refs_before": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "refs_after": [
+                    2,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "published_four_group_checkpoint_after_seed_output": true,
+              "seed_dispatch": [
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 482927148175173,
+                  "offset": 0,
+                  "n": 2048,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 482927149665613,
+                  "offset": 2048,
+                  "n": 75,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 482927629040143,
+                  "offset": 2123,
+                  "n": 1,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 482927944185901,
+                  "offset": 2124,
+                  "n": 1,
+                  "published": true
+                }
+              ],
+              "paid_seed_prefill_boundaries_before_first_output": [
+                2048,
+                2123
+              ],
+              "seed_actually_computed_0_to_2048_then_to_complete_prompt": true,
+              "seed_ready_acquired_one_reference_per_page": true,
+              "private_salt_at_seed_and_publication": true,
+              "hot_with_private_salt_and_all_checkpoint_refs_positive": 721,
+              "lease_release_events": [],
+              "lease_release_decremented_each_page_after_last_lookup": null,
+              "hot_requests": 721,
+              "hot_2048_same_input_and_same_four_groups": 721,
+              "hot_all_lookups_2048_and_four_non_null_groups": 721,
+              "nonseed_requests_with_a_zero_lookup": [],
+              "zero_lookup_requests_with_observed_output": 0,
+              "failed_hot_ids": [],
+              "missing_route_seed_flag": 0
+            },
+            "D1": {
+              "paid_cold_requests": [
+                "swe-02-000"
+              ],
+              "seed_prompt_tokens": 2122,
+              "seed_prefix_2048_sha256": "21a5d63804afd933c54ccd2cc8321a52d55d4b81ae3167aa39e2e15266bb704b",
+              "seed_cold_lookup_before_first_output": true,
+              "seed_ready_markers": [
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 482928058120688,
+                  "replica": "D1",
+                  "matched": 2048,
+                  "group_count": 4,
+                  "groups": [
+                    [
+                      1
+                    ],
+                    [
+                      2
+                    ],
+                    [
+                      3
+                    ],
+                    [
+                      4
+                    ]
+                  ],
+                  "salt": "swe-local-complete-hybrid-v1",
+                  "refs_before": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "refs_after": [
+                    2,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "published_four_group_checkpoint_after_seed_output": true,
+              "seed_dispatch": [
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 482927188833976,
+                  "offset": 0,
+                  "n": 2048,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 482927189949683,
+                  "offset": 2048,
+                  "n": 74,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 482927704083308,
+                  "offset": 2122,
+                  "n": 1,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 482928059347255,
+                  "offset": 2123,
+                  "n": 1,
+                  "published": true
+                }
+              ],
+              "paid_seed_prefill_boundaries_before_first_output": [
+                2048,
+                2122
+              ],
+              "seed_actually_computed_0_to_2048_then_to_complete_prompt": true,
+              "seed_ready_acquired_one_reference_per_page": true,
+              "private_salt_at_seed_and_publication": true,
+              "hot_with_private_salt_and_all_checkpoint_refs_positive": 617,
+              "lease_release_events": [],
+              "lease_release_decremented_each_page_after_last_lookup": null,
+              "hot_requests": 617,
+              "hot_2048_same_input_and_same_four_groups": 617,
+              "hot_all_lookups_2048_and_four_non_null_groups": 617,
+              "nonseed_requests_with_a_zero_lookup": [],
+              "zero_lookup_requests_with_observed_output": 0,
+              "failed_hot_ids": [],
+              "missing_route_seed_flag": 0
+            }
+          },
+          "verified": true,
+          "meaning": "Each paid cold seed is an original request. Its dispatch must cross 2048 and reach the full prompt before first output. The published private prefix must acquire one extra reference on each non-null page. All later local lookups must use the same 2048-token digest, salt and page IDs on that D, with live references. These receipts do not hash physical tensor contents. A missing shutdown marker is recorded separately from confirmed treatment."
+        },
+        "engine_output_observation_coverage": {
+          "remote": 6724,
+          "local": 1340
+        },
+        "per_request_generation_coverage": {
+          "remote": {
+            "group_totals_equal_client_output": 6724,
+            "first_event_and_each_later_event_are_single_token": 6724
+          },
+          "local": {
+            "group_totals_equal_client_output": 1340,
+            "first_event_and_each_later_event_are_single_token": 1340
+          }
+        },
+        "single_token_intervals_ms": {
+          "D0": {
+            "remote": {
+              "n": 3512,
+              "mean": 22.999650045558088,
+              "max": 53.774958,
+              "p50": 22.138323,
+              "p95": 36.719837,
+              "p99": 45.826047
+            },
+            "local": {
+              "n": 722,
+              "mean": 40.88202809833795,
+              "max": 347.395067,
+              "p50": 35.290008,
+              "p95": 45.583645,
+              "p99": 347.395067
+            }
+          },
+          "D1": {
+            "remote": {
+              "n": 3212,
+              "mean": 24.397476661581567,
+              "max": 53.488276,
+              "p50": 25.086023,
+              "p95": 36.731598,
+              "p99": 41.365377
+            },
+            "local": {
+              "n": 618,
+              "mean": 39.80436919093851,
+              "max": 389.352008,
+              "p50": 29.897014,
+              "p95": 47.373216,
+              "p99": 357.123679
+            }
+          }
+        }
+      },
+      "ports": {
+        "P": {
+          "wire": {
+            "3": {
+              "TX": {
+                "mean_Gbps": 11.229775670760754,
+                "wire_bytes": 181987759185.8672,
+                "fixed_15_to_45_s_Gbps": 11.656360184421874,
+                "peak_30s_Gbps": 11.95454906291146
+              },
+              "RX": {
+                "mean_Gbps": 0.0013128197851421225,
+                "wire_bytes": 21275325.341979984,
+                "fixed_15_to_45_s_Gbps": 0.001359137571126302,
+                "peak_30s_Gbps": 0.001398497058626302
+              }
+            },
+            "4": {
+              "TX": {
+                "mean_Gbps": 11.225956752574595,
+                "wire_bytes": 181925870472.89648,
+                "fixed_15_to_45_s_Gbps": 11.682662824396875,
+                "peak_30s_Gbps": 11.989610158623439
+              },
+              "RX": {
+                "mean_Gbps": 0.0013129426075804002,
+                "wire_bytes": 21277315.780700687,
+                "fixed_15_to_45_s_Gbps": 0.0013593746381429035,
+                "peak_30s_Gbps": 0.0014039399926432292
+              }
+            },
+            "5": {
+              "TX": {
+                "mean_Gbps": 11.368327914399075,
+                "wire_bytes": 184233112351.34183,
+                "fixed_15_to_45_s_Gbps": 12.237215042652082,
+                "peak_30s_Gbps": 12.289784515117708
+              },
+              "RX": {
+                "mean_Gbps": 0.0013302405495790618,
+                "wire_bytes": 21557643.17059326,
+                "fixed_15_to_45_s_Gbps": 0.0014300004165039063,
+                "peak_30s_Gbps": 0.0014371234708333335
+              }
+            },
+            "6": {
+              "TX": {
+                "mean_Gbps": 11.368131980262934,
+                "wire_bytes": 184229937077.3711,
+                "fixed_15_to_45_s_Gbps": 12.274595083467709,
+                "peak_30s_Gbps": 12.289832287288021
+              },
+              "RX": {
+                "mean_Gbps": 0.0013301341039866344,
+                "wire_bytes": 21555918.132141113,
+                "fixed_15_to_45_s_Gbps": 0.001433908902718099,
+                "peak_30s_Gbps": 0.0014386948479654948
+              }
+            }
+          },
+          "start": {
+            "3": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "4": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "5": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "6": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            }
+          },
+          "end": {
+            "3": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "4": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "5": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "6": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            }
+          },
+          "original": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_readback": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_exactly": true,
+          "both_readbacks_at_expected_cap": true,
+          "independent_postflight_equals_original": null,
+          "postflight_four_NPUs_and_suite_processes_clear": null,
+          "prompt_source_counter_delta_by_replica": {
+            "P0": {
+              "local_compute": 488100.0,
+              "local_cache_hit": 6840320.0,
+              "external_kv_transfer": 0.0
+            },
+            "P1": {
+              "local_compute": 476464.0,
+              "local_cache_hit": 6926336.0,
+              "external_kv_transfer": 0.0
+            }
+          },
+          "prompt_source_counter_delta_total": {
+            "local_compute": 964564.0,
+            "local_cache_hit": 13766656.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        "D": {
+          "wire": {
+            "3": {
+              "TX": {
+                "mean_Gbps": 0.0013789826971612555,
+                "wire_bytes": 22347549.797088623,
+                "fixed_15_to_45_s_Gbps": 0.0014169679670817058,
+                "peak_30s_Gbps": 0.0014833342213460285
+              },
+              "RX": {
+                "mean_Gbps": 11.789568450321887,
+                "wire_bytes": 191059662004.55078,
+                "fixed_15_to_45_s_Gbps": 12.113460214315104,
+                "peak_30s_Gbps": 12.713684812934376
+              }
+            },
+            "4": {
+              "TX": {
+                "mean_Gbps": 0.0013787521895301394,
+                "wire_bytes": 22343814.231170658,
+                "fixed_15_to_45_s_Gbps": 0.0014088275122558593,
+                "peak_30s_Gbps": 0.0014861238884195961
+              },
+              "RX": {
+                "mean_Gbps": 11.786657280018344,
+                "wire_bytes": 191012484093.28317,
+                "fixed_15_to_45_s_Gbps": 12.067271770196875,
+                "peak_30s_Gbps": 12.708821227104687
+              }
+            },
+            "5": {
+              "TX": {
+                "mean_Gbps": 0.0012635340860894118,
+                "wire_bytes": 20476610.01644898,
+                "fixed_15_to_45_s_Gbps": 0.0013760035753662108,
+                "peak_30s_Gbps": 0.0014007395436360678
+              },
+              "RX": {
+                "mean_Gbps": 10.811374431803216,
+                "wire_bytes": 175207222677.31247,
+                "fixed_15_to_45_s_Gbps": 11.818418834789062,
+                "peak_30s_Gbps": 12.009156894663542
+              }
+            },
+            "6": {
+              "TX": {
+                "mean_Gbps": 0.0012640624301549308,
+                "wire_bytes": 20485172.266967773,
+                "fixed_15_to_45_s_Gbps": 0.0013653892205159506,
+                "peak_30s_Gbps": 0.00139866050629069
+              },
+              "RX": {
+                "mean_Gbps": 10.81517504444487,
+                "wire_bytes": 175268814733.86523,
+                "fixed_15_to_45_s_Gbps": 11.729249604706249,
+                "peak_30s_Gbps": 11.991863020982292
+              }
+            }
+          },
+          "start": {
+            "3": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "4": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "5": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "6": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            }
+          },
+          "end": {
+            "3": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "4": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "5": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            },
+            "6": {
+              "configured_Mbps": 12500,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 12500
+            }
+          },
+          "original": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_readback": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_exactly": true,
+          "both_readbacks_at_expected_cap": true,
+          "independent_postflight_equals_original": null,
+          "postflight_four_NPUs_and_suite_processes_clear": null,
+          "prompt_source_counter_delta_by_replica": {
+            "D0": {
+              "local_compute": 59353.0,
+              "local_cache_hit": 8642560.0,
+              "external_kv_transfer": 509873.0
+            },
+            "D1": {
+              "local_compute": 51325.0,
+              "local_cache_hit": 7804928.0,
+              "external_kv_transfer": 514083.0
+            }
+          },
+          "prompt_source_counter_delta_total": {
+            "local_compute": 110678.0,
+            "local_cache_hit": 16447488.0,
+            "external_kv_transfer": 1023956.0
+          }
+        }
+      },
+      "last_session": {
+        "swe-62": {
+          "requests": 84,
+          "remote": 68,
+          "local": 16,
+          "paid_cold": 0,
+          "last_request": "swe-62-083",
+          "root_offer_s": 1.2916666666666667,
+          "root_and_inter_request_release_gaps_s": 0.0,
+          "sum_ready_to_end_s": 128.35491899734674,
+          "stage_sum_s": {
+            "other_client_proxy_and_transport": 2.4577854779999995,
+            "P_HTTP": 39.484693459,
+            "remote_D_before_alloc": 4.246150269,
+            "remote_D_alloc_to_engine_ready": 40.25873629100001,
+            "remote_ready_to_first_D_output": 4.746398588,
+            "client_first_to_end": 2.2656583419999996,
+            "local_D_HTTP_to_APC_lookup": 29.141852701,
+            "local_APC_lookup_to_first_D_output": 5.753643868999999
+          },
+          "unresolved_stage_requests": 0,
+          "finish_after_first_offer_s": 129.6465856640134,
+          "rank_from_last": 1
+        }
+      },
+      "D_local_scheduler": {
+        "admission_to_first_dispatch_ms": {
+          "D0_hot": {
+            "n": 721,
+            "mean": 1200.7905507947296,
+            "max": 5202.283621,
+            "p50": 922.229774,
+            "p95": 3403.993282,
+            "p99": 4341.144023
+          },
+          "D0_seed": {
+            "n": 1,
+            "mean": 1.54294,
+            "max": 1.54294,
+            "p50": 1.54294,
+            "p95": 1.54294,
+            "p99": 1.54294
+          },
+          "D1_hot": {
+            "n": 617,
+            "mean": 1783.0741047034035,
+            "max": 6956.307657,
+            "p50": 1376.105549,
+            "p95": 5410.098815,
+            "p99": 6367.875448
+          },
+          "D1_seed": {
+            "n": 1,
+            "mean": 1.119477,
+            "max": 1.119477,
+            "p50": 1.119477,
+            "p95": 1.119477,
+            "p99": 1.119477
+          }
+        },
+        "forward_batches_by_actual_mode": [
+          {
+            "D": "D0",
+            "mode": "FULL",
+            "batches": 190
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "batches": 98
+          },
+          {
+            "D": "D1",
+            "mode": "FULL",
+            "batches": 160
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "batches": 85
+          }
+        ],
+        "rank_forward_receipts": {
+          "D0": 576,
+          "D1": 490
+        },
+        "suffix_batch_shapes": [
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 74,
+            "padded_tokens": 74,
+            "batches": 5
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 85,
+            "padded_tokens": 85,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 75,
+            "padded_tokens": 75,
+            "batches": 9
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 79,
+            "padded_tokens": 79,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 148,
+            "native_rows": 0,
+            "scheduled_tokens": 148,
+            "padded_tokens": 148,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 149,
+            "native_rows": 0,
+            "scheduled_tokens": 149,
+            "padded_tokens": 149,
+            "batches": 5
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 150,
+            "native_rows": 0,
+            "scheduled_tokens": 150,
+            "padded_tokens": 150,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 221,
+            "native_rows": 0,
+            "scheduled_tokens": 221,
+            "padded_tokens": 221,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 223,
+            "native_rows": 0,
+            "scheduled_tokens": 223,
+            "padded_tokens": 223,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 224,
+            "native_rows": 0,
+            "scheduled_tokens": 224,
+            "padded_tokens": 224,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 225,
+            "native_rows": 0,
+            "scheduled_tokens": 225,
+            "padded_tokens": 225,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 295,
+            "native_rows": 0,
+            "scheduled_tokens": 295,
+            "padded_tokens": 295,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 298,
+            "native_rows": 0,
+            "scheduled_tokens": 298,
+            "padded_tokens": 298,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 299,
+            "native_rows": 0,
+            "scheduled_tokens": 299,
+            "padded_tokens": 299,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 300,
+            "native_rows": 0,
+            "scheduled_tokens": 300,
+            "padded_tokens": 300,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 371,
+            "native_rows": 0,
+            "scheduled_tokens": 371,
+            "padded_tokens": 371,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 372,
+            "native_rows": 0,
+            "scheduled_tokens": 372,
+            "padded_tokens": 372,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 373,
+            "native_rows": 0,
+            "scheduled_tokens": 373,
+            "padded_tokens": 373,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 374,
+            "native_rows": 0,
+            "scheduled_tokens": 374,
+            "padded_tokens": 374,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 375,
+            "native_rows": 0,
+            "scheduled_tokens": 375,
+            "padded_tokens": 375,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 446,
+            "native_rows": 0,
+            "scheduled_tokens": 446,
+            "padded_tokens": 446,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 448,
+            "native_rows": 0,
+            "scheduled_tokens": 448,
+            "padded_tokens": 448,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 450,
+            "native_rows": 0,
+            "scheduled_tokens": 450,
+            "padded_tokens": 450,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 514,
+            "native_rows": 0,
+            "scheduled_tokens": 514,
+            "padded_tokens": 514,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 520,
+            "native_rows": 0,
+            "scheduled_tokens": 520,
+            "padded_tokens": 520,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 522,
+            "native_rows": 0,
+            "scheduled_tokens": 522,
+            "padded_tokens": 522,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 523,
+            "native_rows": 0,
+            "scheduled_tokens": 523,
+            "padded_tokens": 523,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 596,
+            "native_rows": 0,
+            "scheduled_tokens": 596,
+            "padded_tokens": 596,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 597,
+            "native_rows": 0,
+            "scheduled_tokens": 597,
+            "padded_tokens": 597,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 598,
+            "native_rows": 0,
+            "scheduled_tokens": 598,
+            "padded_tokens": 598,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 666,
+            "native_rows": 0,
+            "scheduled_tokens": 666,
+            "padded_tokens": 666,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 668,
+            "native_rows": 0,
+            "scheduled_tokens": 668,
+            "padded_tokens": 668,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 670,
+            "native_rows": 0,
+            "scheduled_tokens": 670,
+            "padded_tokens": 670,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 672,
+            "native_rows": 0,
+            "scheduled_tokens": 672,
+            "padded_tokens": 672,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 673,
+            "native_rows": 0,
+            "scheduled_tokens": 673,
+            "padded_tokens": 673,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 743,
+            "native_rows": 0,
+            "scheduled_tokens": 743,
+            "padded_tokens": 743,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 744,
+            "native_rows": 0,
+            "scheduled_tokens": 744,
+            "padded_tokens": 744,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 745,
+            "native_rows": 0,
+            "scheduled_tokens": 745,
+            "padded_tokens": 745,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 747,
+            "native_rows": 0,
+            "scheduled_tokens": 747,
+            "padded_tokens": 747,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 748,
+            "native_rows": 0,
+            "scheduled_tokens": 748,
+            "padded_tokens": 748,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 816,
+            "native_rows": 0,
+            "scheduled_tokens": 816,
+            "padded_tokens": 816,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 818,
+            "native_rows": 0,
+            "scheduled_tokens": 818,
+            "padded_tokens": 818,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 819,
+            "native_rows": 0,
+            "scheduled_tokens": 819,
+            "padded_tokens": 819,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 821,
+            "native_rows": 0,
+            "scheduled_tokens": 821,
+            "padded_tokens": 821,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 823,
+            "native_rows": 0,
+            "scheduled_tokens": 823,
+            "padded_tokens": 823,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 824,
+            "native_rows": 0,
+            "scheduled_tokens": 824,
+            "padded_tokens": 824,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 893,
+            "native_rows": 0,
+            "scheduled_tokens": 893,
+            "padded_tokens": 893,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 897,
+            "native_rows": 0,
+            "scheduled_tokens": 897,
+            "padded_tokens": 897,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1038,
+            "native_rows": 0,
+            "scheduled_tokens": 1038,
+            "padded_tokens": 1038,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1041,
+            "native_rows": 0,
+            "scheduled_tokens": 1041,
+            "padded_tokens": 1041,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1042,
+            "native_rows": 0,
+            "scheduled_tokens": 1042,
+            "padded_tokens": 1042,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1044,
+            "native_rows": 0,
+            "scheduled_tokens": 1044,
+            "padded_tokens": 1044,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1045,
+            "native_rows": 0,
+            "scheduled_tokens": 1045,
+            "padded_tokens": 1045,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1115,
+            "native_rows": 0,
+            "scheduled_tokens": 1115,
+            "padded_tokens": 1115,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1117,
+            "native_rows": 0,
+            "scheduled_tokens": 1117,
+            "padded_tokens": 1117,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1123,
+            "native_rows": 0,
+            "scheduled_tokens": 1123,
+            "padded_tokens": 1123,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1187,
+            "native_rows": 0,
+            "scheduled_tokens": 1187,
+            "padded_tokens": 1187,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1188,
+            "native_rows": 0,
+            "scheduled_tokens": 1188,
+            "padded_tokens": 1188,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1190,
+            "native_rows": 0,
+            "scheduled_tokens": 1190,
+            "padded_tokens": 1190,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1191,
+            "native_rows": 0,
+            "scheduled_tokens": 1191,
+            "padded_tokens": 1191,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1192,
+            "native_rows": 0,
+            "scheduled_tokens": 1192,
+            "padded_tokens": 1192,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1193,
+            "native_rows": 0,
+            "scheduled_tokens": 1193,
+            "padded_tokens": 1193,
+            "batches": 4
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1194,
+            "native_rows": 0,
+            "scheduled_tokens": 1194,
+            "padded_tokens": 1194,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1195,
+            "native_rows": 0,
+            "scheduled_tokens": 1195,
+            "padded_tokens": 1195,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 73,
+            "native_rows": 0,
+            "scheduled_tokens": 73,
+            "padded_tokens": 73,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 74,
+            "padded_tokens": 74,
+            "batches": 8
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 75,
+            "padded_tokens": 75,
+            "batches": 5
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 76,
+            "padded_tokens": 76,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 82,
+            "padded_tokens": 82,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 148,
+            "native_rows": 0,
+            "scheduled_tokens": 148,
+            "padded_tokens": 148,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 149,
+            "native_rows": 0,
+            "scheduled_tokens": 149,
+            "padded_tokens": 149,
+            "batches": 4
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 149,
+            "native_rows": 0,
+            "scheduled_tokens": 151,
+            "padded_tokens": 151,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 150,
+            "native_rows": 0,
+            "scheduled_tokens": 150,
+            "padded_tokens": 150,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 223,
+            "native_rows": 0,
+            "scheduled_tokens": 223,
+            "padded_tokens": 223,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 224,
+            "native_rows": 0,
+            "scheduled_tokens": 224,
+            "padded_tokens": 224,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 296,
+            "native_rows": 0,
+            "scheduled_tokens": 296,
+            "padded_tokens": 296,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 297,
+            "native_rows": 0,
+            "scheduled_tokens": 297,
+            "padded_tokens": 297,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 298,
+            "native_rows": 0,
+            "scheduled_tokens": 298,
+            "padded_tokens": 298,
+            "batches": 4
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 299,
+            "native_rows": 0,
+            "scheduled_tokens": 299,
+            "padded_tokens": 299,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 373,
+            "native_rows": 0,
+            "scheduled_tokens": 373,
+            "padded_tokens": 373,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 374,
+            "native_rows": 0,
+            "scheduled_tokens": 374,
+            "padded_tokens": 374,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 375,
+            "native_rows": 0,
+            "scheduled_tokens": 375,
+            "padded_tokens": 375,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 448,
+            "native_rows": 0,
+            "scheduled_tokens": 448,
+            "padded_tokens": 448,
+            "batches": 3
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 449,
+            "native_rows": 0,
+            "scheduled_tokens": 449,
+            "padded_tokens": 449,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 450,
+            "native_rows": 0,
+            "scheduled_tokens": 450,
+            "padded_tokens": 450,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 519,
+            "native_rows": 0,
+            "scheduled_tokens": 519,
+            "padded_tokens": 519,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 521,
+            "native_rows": 0,
+            "scheduled_tokens": 521,
+            "padded_tokens": 521,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 522,
+            "native_rows": 0,
+            "scheduled_tokens": 522,
+            "padded_tokens": 522,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 524,
+            "native_rows": 0,
+            "scheduled_tokens": 524,
+            "padded_tokens": 524,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 595,
+            "native_rows": 0,
+            "scheduled_tokens": 595,
+            "padded_tokens": 595,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 598,
+            "native_rows": 0,
+            "scheduled_tokens": 598,
+            "padded_tokens": 598,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 743,
+            "native_rows": 0,
+            "scheduled_tokens": 743,
+            "padded_tokens": 743,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 744,
+            "native_rows": 0,
+            "scheduled_tokens": 744,
+            "padded_tokens": 744,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 748,
+            "native_rows": 0,
+            "scheduled_tokens": 748,
+            "padded_tokens": 748,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 817,
+            "native_rows": 0,
+            "scheduled_tokens": 817,
+            "padded_tokens": 817,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 820,
+            "native_rows": 0,
+            "scheduled_tokens": 820,
+            "padded_tokens": 820,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 822,
+            "native_rows": 0,
+            "scheduled_tokens": 822,
+            "padded_tokens": 822,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 891,
+            "native_rows": 0,
+            "scheduled_tokens": 891,
+            "padded_tokens": 891,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 894,
+            "native_rows": 0,
+            "scheduled_tokens": 894,
+            "padded_tokens": 894,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 13,
+            "local_suffix_positions": 968,
+            "native_rows": 0,
+            "scheduled_tokens": 968,
+            "padded_tokens": 968,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 13,
+            "local_suffix_positions": 970,
+            "native_rows": 0,
+            "scheduled_tokens": 970,
+            "padded_tokens": 970,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1046,
+            "native_rows": 0,
+            "scheduled_tokens": 1046,
+            "padded_tokens": 1046,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1116,
+            "native_rows": 0,
+            "scheduled_tokens": 1116,
+            "padded_tokens": 1116,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1120,
+            "native_rows": 0,
+            "scheduled_tokens": 1120,
+            "padded_tokens": 1120,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1122,
+            "native_rows": 0,
+            "scheduled_tokens": 1122,
+            "padded_tokens": 1122,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1188,
+            "native_rows": 0,
+            "scheduled_tokens": 1188,
+            "padded_tokens": 1188,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1189,
+            "native_rows": 0,
+            "scheduled_tokens": 1189,
+            "padded_tokens": 1189,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1191,
+            "native_rows": 0,
+            "scheduled_tokens": 1191,
+            "padded_tokens": 1191,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1192,
+            "native_rows": 0,
+            "scheduled_tokens": 1192,
+            "padded_tokens": 1192,
+            "batches": 4
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1193,
+            "native_rows": 0,
+            "scheduled_tokens": 1193,
+            "padded_tokens": 1193,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1194,
+            "native_rows": 0,
+            "scheduled_tokens": 1194,
+            "padded_tokens": 1194,
+            "batches": 3
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1195,
+            "native_rows": 0,
+            "scheduled_tokens": 1195,
+            "padded_tokens": 1195,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1196,
+            "native_rows": 0,
+            "scheduled_tokens": 1196,
+            "padded_tokens": 1196,
+            "batches": 1
+          }
+        ],
+        "remote_last_rank_to_ready_ms_by_suffix_overlap": [
+          {
+            "D": "D0",
+            "where": "during",
+            "n": 672,
+            "mean": 173.70705327380952,
+            "max": 362.987698,
+            "p50": 171.52698,
+            "p95": 307.5408,
+            "p99": 334.796835
+          },
+          {
+            "D": "D0",
+            "where": "outside",
+            "n": 2840,
+            "mean": 25.455396693309858,
+            "max": 375.819811,
+            "p50": 23.033379,
+            "p95": 40.253671,
+            "p99": 47.172925
+          },
+          {
+            "D": "D1",
+            "where": "during",
+            "n": 561,
+            "mean": 193.2549589607843,
+            "max": 412.567529,
+            "p50": 198.449963,
+            "p95": 342.945367,
+            "p99": 370.215224
+          },
+          {
+            "D": "D1",
+            "where": "outside",
+            "n": 2651,
+            "mean": 25.574143722368916,
+            "max": 388.296761,
+            "p50": 23.689203,
+            "p95": 41.488348,
+            "p99": 47.285316
+          }
+        ],
+        "suffix_overlap_scope": "Uses D monotonic time from scheduler dispatch through the later host worker return. This interval is not pure NPU kernel service."
+      }
+    },
+    "choice-25": {
+      "policy": "combined",
+      "Gbps_per_TX_port": 25.0,
+      "treatment_exposure": "verified",
+      "service": {
+        "attempts": 8064,
+        "status": {
+          "ok": 8064
+        },
+        "success": 8064,
+        "complete_prompt_tokens": 17582122,
+        "finish": {
+          "stop": 8064
+        },
+        "output": 16128,
+        "output_length_hist": {
+          "2": 8064
+        },
+        "first_planned_s": 0.0,
+        "drained_s": 105.40330588200595,
+        "output_tokens_s": 153.01227855276701,
+        "correct": 7374,
+        "correct_per_s": 69.95985503770486,
+        "TTFT_from_ready_s": {
+          "n": 8064,
+          "mean": 1.1392708376910925,
+          "max": 3.549821344029624,
+          "p50": 1.0815736259683035,
+          "p95": 1.8921171100228094,
+          "p99": 2.6312805020133965
+        },
+        "correct_and_timely_at_native_p95": {},
+        "by_path": {
+          "remote": {
+            "requests": 6725,
+            "successful_output_TPS_contribution": 127.60510581192437,
+            "correct": 6390,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 6725,
+              "mean": 1.1210011725789721,
+              "max": 2.7723820039536804,
+              "p50": 1.089230926008895,
+              "p95": 1.7129329610033892,
+              "p99": 2.154440766957123
+            }
+          },
+          "local": {
+            "requests": 1339,
+            "successful_output_TPS_contribution": 25.407172740842636,
+            "correct": 984,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 1339,
+              "mean": 1.2310284910734755,
+              "max": 3.549821344029624,
+              "p50": 1.0180061350110918,
+              "p95": 2.717861470999196,
+              "p99": 3.223943846009206
+            }
+          }
+        },
+        "within_local_path": {
+          "paid_cold": {
+            "requests": 2,
+            "successful_output_TPS_contribution": 0.03794947384741245,
+            "correct": 2,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 2,
+              "mean": 0.9178288386707816,
+              "max": 0.9313798149814829,
+              "p50": 0.9042778623600801,
+              "p95": 0.9313798149814829,
+              "p99": 0.9313798149814829
+            }
+          },
+          "other_local": {
+            "requests": 1337,
+            "successful_output_TPS_contribution": 25.369223266995224,
+            "correct": 982,
+            "on_time_correct": {},
+            "TTFT_from_ready_s": {
+              "n": 1337,
+              "mean": 1.2314970021466283,
+              "max": 3.549821344029624,
+              "p50": 1.0187231799936853,
+              "p95": 2.717861470999196,
+              "p99": 3.223943846009206
+            }
+          }
+        }
+      },
+      "coverage_checks": {
+        "both_policies_observed_as_requested": true,
+        "same_frozen_case": true,
+        "all_original_requests_successful": true,
+        "method_manifest_matches_policy_cap_and_inputs": true,
+        "no_detailed_profiler_in_timed_trial": true,
+        "empty_store_and_eight_8_GiB_segments": true,
+        "both_hosts_all_four_ports_at_assigned_cap": true,
+        "both_hosts_restored_exact_original": true,
+        "all_successful_remote_transfers_joined": true,
+        "all_native_P_pages_released": true,
+        "one_paid_cold_seed_per_D_and_other_local_inputs_hit_complete_2048": true,
+        "local_with_no_remote_reads_or_P_prefill": true,
+        "local_set_within_eligibility": true,
+        "actual_local_routes_as_expected": true
+      },
+      "initial_store": {
+        "key_count": 0,
+        "segment_capacity_bytes": [
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0,
+          8589934592.0
+        ]
+      },
+      "D_page_supply_windows": {
+        "full_offer_to_drain": {
+          "begin_after_first_offer_s": 0.0,
+          "end_after_first_offer_s": 105.40330588200595,
+          "by_D": {
+            "D0": {
+              "allocations": 3333,
+              "allocations_per_s": 31.621399083356426,
+              "engine_ready": 3333,
+              "engine_ready_per_s": 31.621399083356426,
+              "mean_outstanding_missing_page_requests": 6.6364882977684365,
+              "mean_external_tokens_per_allocated_request": 159.15841584158414
+            },
+            "D1": {
+              "allocations": 3392,
+              "allocations_per_s": 32.18115382260576,
+              "engine_ready": 3392,
+              "engine_ready_per_s": 32.18115382260576,
+              "mean_outstanding_missing_page_requests": 6.7958670047589615,
+              "mean_external_tokens_per_allocated_request": 144.29775943396226
+            },
+            "total": {
+              "allocations": 6725,
+              "allocations_per_s": 63.80255290596219,
+              "engine_ready": 6725,
+              "engine_ready_per_s": 63.80255290596219,
+              "mean_outstanding_missing_page_requests": 13.432355302527398,
+              "mean_external_tokens_per_allocated_request": 151.6628996282528
+            }
+          }
+        },
+        "fixed_15_to_45_s": {
+          "begin_after_first_offer_s": 15.0,
+          "end_after_first_offer_s": 45.0,
+          "by_D": {
+            "D0": {
+              "allocations": 974,
+              "allocations_per_s": 32.46666666666667,
+              "engine_ready": 976,
+              "engine_ready_per_s": 32.53333333333333,
+              "mean_outstanding_missing_page_requests": 6.5815246408,
+              "mean_external_tokens_per_allocated_request": 165.5513347022587
+            },
+            "D1": {
+              "allocations": 1030,
+              "allocations_per_s": 34.333333333333336,
+              "engine_ready": 1027,
+              "engine_ready_per_s": 34.233333333333334,
+              "mean_outstanding_missing_page_requests": 7.1767851381,
+              "mean_external_tokens_per_allocated_request": 147.3757281553398
+            },
+            "total": {
+              "allocations": 2004,
+              "allocations_per_s": 66.8,
+              "engine_ready": 2003,
+              "engine_ready_per_s": 66.76666666666667,
+              "mean_outstanding_missing_page_requests": 13.7583097789,
+              "mean_external_tokens_per_allocated_request": 156.20958083832335
+            }
+          }
+        }
+      },
+      "store_reads_locality_unknown": {
+        "P": {
+          "calls": 0,
+          "logical_payload_bytes": 0,
+          "negative_returns": 0,
+          "source_placement_bucket": "unknown"
+        },
+        "D": {
+          "calls": 0,
+          "logical_payload_bytes": 0,
+          "negative_returns": 0,
+          "source_placement_bucket": "unknown"
+        }
+      },
+      "native_whole_page_audit": {
+        "transfer": "native_whole_page",
+        "attention_page_tokens": 2048,
+        "whole_attention_page_bytes_both_ranks": 41943040,
+        "GDN_conv_bytes_both_ranks": 64389120,
+        "native_handoffs": 6725,
+        "completed_rank_submissions": 13450,
+        "rank_submissions_with_contiguous_Attention_pages": 2,
+        "native_handoffs_by_whole_page_count": {
+          "1": 6620,
+          "2": 79,
+          "3": 8,
+          "4": 14,
+          "5": 2,
+          "8": 2
+        },
+        "native_handoffs_by_payload_bytes": {
+          "106332160": 6620,
+          "148275200": 79,
+          "190218240": 8,
+          "232161280": 14,
+          "274104320": 2,
+          "399933440": 2
+        },
+        "matched_descriptor_bytes": 721752719360,
+        "Coder_archive_SHA256": {
+          "P": "76d66839eb492dc82183675536839c2809badeec940278838916a74a84b650e3",
+          "D": "3963f849cb7906bc2ee1d5a597da1b9be64ce6b4171549c32d1b50e6becca8bd"
+        }
+      },
+      "choice_routes": {
+        "eligible": 1344,
+        "local": 1339,
+        "remote": 6725,
+        "paid_seeds": [
+          "swe-00-000",
+          "swe-02-000"
+        ],
+        "fallback_by_replica_and_reason": [
+          {
+            "D": "D0",
+            "reason": "checkpoint_not_published",
+            "requests": 1
+          },
+          {
+            "D": "D1",
+            "reason": "checkpoint_not_published",
+            "requests": 4
+          }
+        ],
+        "actual_hot_suffix_tokens": 99635,
+        "paid_local_cold_prompt_tokens": 4245
+      },
+      "exclusive_stages": {
+        "by_path_ms": {
+          "local": {
+            "ready_to_proxy_arrival": {
+              "n": 1339,
+              "mean": 15.909993576549663,
+              "max": 239.890091,
+              "p50": 7.433588,
+              "p95": 49.930163,
+              "p99": 88.675204
+            },
+            "proxy_arrival_to_local_route": {
+              "n": 1339,
+              "mean": 6.0441893017177,
+              "max": 126.679029,
+              "p50": 2.645397,
+              "p95": 20.481852,
+              "p99": 48.445653
+            },
+            "local_route_to_D_HTTP_start": {
+              "n": 1339,
+              "mean": 3.0668611008215088,
+              "max": 82.077891,
+              "p50": 0.764035,
+              "p95": 13.125635,
+              "p99": 28.448544
+            },
+            "D_HTTP_start_to_first_D_APC_lookup": {
+              "n": 1339,
+              "mean": 814.2538394973861,
+              "max": 3098.840776,
+              "p50": 596.155157,
+              "p95": 2299.461115,
+              "p99": 2793.39307
+            },
+            "first_D_APC_lookup_to_first_D_output": {
+              "n": 1339,
+              "mean": 378.8496634286781,
+              "max": 857.399596,
+              "p50": 375.463329,
+              "p95": 415.309936,
+              "p99": 429.523178
+            },
+            "first_D_output_to_client_first": {
+              "n": 1339,
+              "mean": 12.903944168035848,
+              "max": 64.704089,
+              "p50": 11.720385,
+              "p95": 28.314723,
+              "p99": 47.90963
+            },
+            "client_first_to_client_end": {
+              "n": 1339,
+              "mean": 57.79600167363704,
+              "max": 407.482696,
+              "p50": 44.202746,
+              "p95": 84.656278,
+              "p99": 393.457545
+            }
+          },
+          "remote": {
+            "ready_to_proxy_arrival": {
+              "n": 6725,
+              "mean": 15.37243764401487,
+              "max": 239.336028,
+              "p50": 7.343077,
+              "p95": 50.662578,
+              "p99": 81.849329
+            },
+            "proxy_arrival_to_P_HTTP_start": {
+              "n": 6725,
+              "mean": 5.751287545576208,
+              "max": 158.626466,
+              "p50": 2.351195,
+              "p95": 19.297325,
+              "p99": 42.382054
+            },
+            "P_HTTP_start_to_P_HTTP_end": {
+              "n": 6725,
+              "mean": 728.5056790279554,
+              "max": 2290.036194,
+              "p50": 706.512161,
+              "p95": 1218.868845,
+              "p99": 1541.485842
+            },
+            "P_HTTP_end_to_D_HTTP_start": {
+              "n": 6725,
+              "mean": 5.664650102007435,
+              "max": 85.809575,
+              "p50": 3.835585,
+              "p95": 16.087214,
+              "p99": 23.613433
+            },
+            "D_HTTP_start_to_D_paged_arrival": {
+              "n": 6725,
+              "mean": 76.45988556565055,
+              "max": 443.159717,
+              "p50": 31.943366,
+              "p95": 313.90719,
+              "p99": 369.084057
+            },
+            "D_paged_arrival_to_D_alloc": {
+              "n": 6725,
+              "mean": 6.992020759702602,
+              "max": 431.037289,
+              "p50": 1.55617,
+              "p95": 41.601469,
+              "p99": 104.578827
+            },
+            "D_alloc_to_last_enqueue": {
+              "n": 6725,
+              "mean": 35.621275749144985,
+              "max": 411.26937,
+              "p50": 25.705166,
+              "p95": 44.398007,
+              "p99": 372.891132
+            },
+            "last_enqueue_to_last_handle_begin": {
+              "n": 6725,
+              "mean": 88.43846717204461,
+              "max": 771.763463,
+              "p50": 69.012666,
+              "p95": 250.265029,
+              "p99": 382.642716
+            },
+            "last_handle_begin_to_last_submit": {
+              "n": 6725,
+              "mean": 0.6173420846096654,
+              "max": 13.663038,
+              "p50": 0.521103,
+              "p95": 1.078407,
+              "p99": 1.821282
+            },
+            "last_submit_to_last_handle_end": {
+              "n": 6725,
+              "mean": 27.182424211301115,
+              "max": 625.795758,
+              "p50": 31.031151,
+              "p95": 36.351635,
+              "p99": 44.581689
+            },
+            "last_handle_end_to_D_engine_ready": {
+              "n": 6725,
+              "mean": 58.67055095657992,
+              "max": 412.219757,
+              "p50": 28.228062,
+              "p95": 301.025518,
+              "p99": 354.00723
+            },
+            "D_engine_ready_to_first_D_output": {
+              "n": 6725,
+              "mean": 60.74979076267658,
+              "max": 479.453962,
+              "p50": 55.973472,
+              "p95": 86.360719,
+              "p99": 348.116322
+            },
+            "first_D_output_to_client_first": {
+              "n": 6725,
+              "mean": 10.975360997620818,
+              "max": 164.635195,
+              "p50": 7.878161,
+              "p95": 25.770937,
+              "p99": 52.61953
+            },
+            "client_first_to_client_end": {
+              "n": 6725,
+              "mean": 29.3964356267658,
+              "max": 197.85177,
+              "p50": 28.278003,
+              "p95": 51.582393,
+              "p99": 73.227524
+            }
+          }
+        },
+        "omitted_incomplete_or_unordered_chains": {},
+        "rank_timestamp_clip_count_within_alloc_ready": {
+          "last_enqueue": 0,
+          "last_handle_begin": 0,
+          "last_submit": 0,
+          "last_handle_end": 0
+        },
+        "note": "Quantiles of exclusive stages are separate distributions; add their means on covered requests. Local D HTTP to first APC lookup includes transport and scheduler wait, and lookup to first D output also includes execution."
+      },
+      "manifest": {
+        "plan_sha256": "fe2e52918933c7cdc99331844b10261ab961b457cec6c43953de652499cc43ff",
+        "workload_sha256": "22cc15972917fa766a191e8bb5b5a43299cc0f85cb7d91c1bb691aa9bf4e1b34",
+        "selected_requests": 8064,
+        "max_output_tokens": 8192,
+        "generation": "temperature=0, natural EOS",
+        "per_port_Mbps": 25000
+      },
+      "P_page_lifetimes": {
+        "native_sources_retained_and_released": 6725,
+        "successful_native": 6725,
+        "source_hold_ms": {
+          "n": 6725,
+          "mean": 405.8628559424535,
+          "max": 1236.788751,
+          "p50": 406.559291,
+          "p95": 731.319509,
+          "p99": 911.241893
+        },
+        "P_HTTP_components_ms": {
+          "P_HTTP_send_to_first_dispatch_ms": {
+            "n": 6725,
+            "mean": 294.76446499739774,
+            "max": 1760.9568465,
+            "p50": 246.30149649999998,
+            "p95": 681.1755135,
+            "p99": 1018.1047605
+          },
+          "P_first_dispatch_to_retain_ms": {
+            "n": 6725,
+            "mean": 412.817502103197,
+            "max": 1866.941373,
+            "p50": 410.140022,
+            "p95": 599.409304,
+            "p99": 777.157782
+          },
+          "P_retain_to_HTTP_return_ms": {
+            "n": 6725,
+            "mean": 20.923711927360603,
+            "max": 111.39256249999994,
+            "p50": 19.76395650000001,
+            "p95": 34.553978500000056,
+            "p99": 45.43109449999997
+          },
+          "P_HTTP_outside_observed_P_service_ms": {
+            "n": 6725,
+            "mean": 315.68817692475835,
+            "max": 1777.27862,
+            "p50": 268.183996,
+            "p95": 708.8043560000001,
+            "p99": 1047.670123
+          }
+        }
+      },
+      "accounting": {
+        "successful_remote": 6725,
+        "successful_local": 1339,
+        "joined_remote": 6725,
+        "matched_rank_descriptor_bytes": 721752719360,
+        "remote_stage_ms": {
+          "alloc_to_ready_ms": {
+            "n": 6725,
+            "mean": 210.5300601736803,
+            "max": 951.716926,
+            "p50": 167.975667,
+            "p95": 439.122151,
+            "p99": 680.519532
+          },
+          "last_rank_queue_ms": {
+            "n": 6725,
+            "mean": 88.43846717204461,
+            "max": 771.763463,
+            "p50": 69.012666,
+            "p95": 250.265029,
+            "p99": 382.642716
+          },
+          "submit_to_end_ms": {
+            "n": 6725,
+            "mean": 27.182424211301115,
+            "max": 625.795758,
+            "p50": 31.031151,
+            "p95": 36.351635,
+            "p99": 44.581689
+          },
+          "last_end_to_ready_ms": {
+            "n": 6725,
+            "mean": 58.67055095657992,
+            "max": 412.219757,
+            "p50": 28.228062,
+            "p95": 301.025518,
+            "p99": 354.00723
+          },
+          "ready_to_client_first_ms": {
+            "n": 6725,
+            "mean": 71.72515176042748,
+            "max": 603.5697449697182,
+            "p50": 65.44430402573198,
+            "p95": 111.6584719857201,
+            "p99": 355.8961119852029
+          },
+          "ready_to_engine_first_ms": {
+            "n": 6725,
+            "mean": 60.74979076267658,
+            "max": 479.453962,
+            "p50": 55.973472,
+            "p95": 86.360719,
+            "p99": 348.116322
+          }
+        },
+        "local_APC_match_n_by_value": {
+          "2048": 1337,
+          "0": 2
+        },
+        "local_hybrid_checkpoint_audit": {
+          "by_replica": {
+            "D0": {
+              "paid_cold_requests": [
+                "swe-00-000"
+              ],
+              "seed_prompt_tokens": 2123,
+              "seed_prefix_2048_sha256": "21a5d63804afd933c54ccd2cc8321a52d55d4b81ae3167aa39e2e15266bb704b",
+              "seed_cold_lookup_before_first_output": true,
+              "seed_ready_markers": [
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 483592530666604,
+                  "replica": "D0",
+                  "matched": 2048,
+                  "group_count": 4,
+                  "groups": [
+                    [
+                      1
+                    ],
+                    [
+                      2
+                    ],
+                    [
+                      3
+                    ],
+                    [
+                      4
+                    ]
+                  ],
+                  "salt": "swe-local-complete-hybrid-v1",
+                  "refs_before": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "refs_after": [
+                    2,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "published_four_group_checkpoint_after_seed_output": true,
+              "seed_dispatch": [
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 483591673515569,
+                  "offset": 0,
+                  "n": 2048,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 483591674674697,
+                  "offset": 2048,
+                  "n": 75,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 483592191384609,
+                  "offset": 2123,
+                  "n": 1,
+                  "published": false
+                },
+                {
+                  "id": "swe-00-000",
+                  "at_ns": 483592531977983,
+                  "offset": 2124,
+                  "n": 1,
+                  "published": true
+                }
+              ],
+              "paid_seed_prefill_boundaries_before_first_output": [
+                2048,
+                2123
+              ],
+              "seed_actually_computed_0_to_2048_then_to_complete_prompt": true,
+              "seed_ready_acquired_one_reference_per_page": true,
+              "private_salt_at_seed_and_publication": true,
+              "hot_with_private_salt_and_all_checkpoint_refs_positive": 685,
+              "lease_release_events": [],
+              "lease_release_decremented_each_page_after_last_lookup": null,
+              "hot_requests": 685,
+              "hot_2048_same_input_and_same_four_groups": 685,
+              "hot_all_lookups_2048_and_four_non_null_groups": 685,
+              "nonseed_requests_with_a_zero_lookup": [],
+              "zero_lookup_requests_with_observed_output": 0,
+              "failed_hot_ids": [],
+              "missing_route_seed_flag": 0
+            },
+            "D1": {
+              "paid_cold_requests": [
+                "swe-02-000"
+              ],
+              "seed_prompt_tokens": 2122,
+              "seed_prefix_2048_sha256": "21a5d63804afd933c54ccd2cc8321a52d55d4b81ae3167aa39e2e15266bb704b",
+              "seed_cold_lookup_before_first_output": true,
+              "seed_ready_markers": [
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 483592541566115,
+                  "replica": "D1",
+                  "matched": 2048,
+                  "group_count": 4,
+                  "groups": [
+                    [
+                      1
+                    ],
+                    [
+                      2
+                    ],
+                    [
+                      3
+                    ],
+                    [
+                      4
+                    ]
+                  ],
+                  "salt": "swe-local-complete-hybrid-v1",
+                  "refs_before": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "refs_after": [
+                    2,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "published_four_group_checkpoint_after_seed_output": true,
+              "seed_dispatch": [
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 483591701039357,
+                  "offset": 0,
+                  "n": 2048,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 483591702261775,
+                  "offset": 2048,
+                  "n": 74,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 483592199610942,
+                  "offset": 2122,
+                  "n": 1,
+                  "published": false
+                },
+                {
+                  "id": "swe-02-000",
+                  "at_ns": 483592543109075,
+                  "offset": 2123,
+                  "n": 1,
+                  "published": true
+                }
+              ],
+              "paid_seed_prefill_boundaries_before_first_output": [
+                2048,
+                2122
+              ],
+              "seed_actually_computed_0_to_2048_then_to_complete_prompt": true,
+              "seed_ready_acquired_one_reference_per_page": true,
+              "private_salt_at_seed_and_publication": true,
+              "hot_with_private_salt_and_all_checkpoint_refs_positive": 652,
+              "lease_release_events": [],
+              "lease_release_decremented_each_page_after_last_lookup": null,
+              "hot_requests": 652,
+              "hot_2048_same_input_and_same_four_groups": 652,
+              "hot_all_lookups_2048_and_four_non_null_groups": 652,
+              "nonseed_requests_with_a_zero_lookup": [],
+              "zero_lookup_requests_with_observed_output": 0,
+              "failed_hot_ids": [],
+              "missing_route_seed_flag": 0
+            }
+          },
+          "verified": true,
+          "meaning": "Each paid cold seed is an original request. Its dispatch must cross 2048 and reach the full prompt before first output. The published private prefix must acquire one extra reference on each non-null page. All later local lookups must use the same 2048-token digest, salt and page IDs on that D, with live references. These receipts do not hash physical tensor contents. A missing shutdown marker is recorded separately from confirmed treatment."
+        },
+        "engine_output_observation_coverage": {
+          "remote": 6725,
+          "local": 1339
+        },
+        "per_request_generation_coverage": {
+          "remote": {
+            "group_totals_equal_client_output": 6725,
+            "first_event_and_each_later_event_are_single_token": 6725
+          },
+          "local": {
+            "group_totals_equal_client_output": 1339,
+            "first_event_and_each_later_event_are_single_token": 1339
+          }
+        },
+        "single_token_intervals_ms": {
+          "D0": {
+            "remote": {
+              "n": 3333,
+              "mean": 26.712447841284128,
+              "max": 50.94504,
+              "p50": 27.274256,
+              "p95": 38.235327,
+              "p99": 46.907133
+            },
+            "local": {
+              "n": 686,
+              "mean": 49.61112578279884,
+              "max": 387.082734,
+              "p50": 38.384158,
+              "p95": 54.186051,
+              "p99": 368.943986
+            }
+          },
+          "D1": {
+            "remote": {
+              "n": 3392,
+              "mean": 27.80674895518868,
+              "max": 59.411765,
+              "p50": 29.464441,
+              "p95": 39.520616,
+              "p99": 49.698741
+            },
+            "local": {
+              "n": 653,
+              "mean": 46.942842748851454,
+              "max": 367.070875,
+              "p50": 30.257945,
+              "p95": 62.318813,
+              "p99": 367.070875
+            }
+          }
+        }
+      },
+      "ports": {
+        "P": {
+          "wire": {
+            "3": {
+              "TX": {
+                "mean_Gbps": 13.660468899431933,
+                "wire_bytes": 179982322737.30664,
+                "fixed_15_to_45_s_Gbps": 13.868884000578126,
+                "peak_30s_Gbps": 15.084565108365625
+              },
+              "RX": {
+                "mean_Gbps": 0.0015976896131005463,
+                "wire_bytes": 21050220.874267578,
+                "fixed_15_to_45_s_Gbps": 0.0016183039997233074,
+                "peak_30s_Gbps": 0.0017599110130696615
+              }
+            },
+            "4": {
+              "TX": {
+                "mean_Gbps": 13.663388507274933,
+                "wire_bytes": 180020789777.12305,
+                "fixed_15_to_45_s_Gbps": 13.813437808565624,
+                "peak_30s_Gbps": 15.14826103092552
+              },
+              "RX": {
+                "mean_Gbps": 0.0015980125919950697,
+                "wire_bytes": 21054476.254669186,
+                "fixed_15_to_45_s_Gbps": 0.0016090538478922525,
+                "peak_30s_Gbps": 0.001771142525374349
+              }
+            },
+            "5": {
+              "TX": {
+                "mean_Gbps": 14.126119087960294,
+                "wire_bytes": 186117456394.24023,
+                "fixed_15_to_45_s_Gbps": 15.421692029442188,
+                "peak_30s_Gbps": 15.517028201628124
+              },
+              "RX": {
+                "mean_Gbps": 0.0016527044185209849,
+                "wire_bytes": 21775063.66973877,
+                "fixed_15_to_45_s_Gbps": 0.001801481766731771,
+                "peak_30s_Gbps": 0.0018150621564941407
+              }
+            },
+            "6": {
+              "TX": {
+                "mean_Gbps": 14.127181855295664,
+                "wire_bytes": 186131458793.05664,
+                "fixed_15_to_45_s_Gbps": 15.320081415302605,
+                "peak_30s_Gbps": 15.490494387397396
+              },
+              "RX": {
+                "mean_Gbps": 0.001652510544202057,
+                "wire_bytes": 21772509.29547119,
+                "fixed_15_to_45_s_Gbps": 0.0017904671845865884,
+                "peak_30s_Gbps": 0.0018124785494954428
+              }
+            }
+          },
+          "start": {
+            "3": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "4": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "5": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "6": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            }
+          },
+          "end": {
+            "3": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "4": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "5": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "6": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            }
+          },
+          "original": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_readback": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_exactly": true,
+          "both_readbacks_at_expected_cap": true,
+          "independent_postflight_equals_original": null,
+          "postflight_four_NPUs_and_suite_processes_clear": null,
+          "prompt_source_counter_delta_by_replica": {
+            "P0": {
+              "local_compute": 482997.0,
+              "local_cache_hit": 6764544.0,
+              "external_kv_transfer": 0.0
+            },
+            "P1": {
+              "local_compute": 481640.0,
+              "local_cache_hit": 7004160.0,
+              "external_kv_transfer": 0.0
+            }
+          },
+          "prompt_source_counter_delta_total": {
+            "local_compute": 964637.0,
+            "local_cache_hit": 13768704.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        "D": {
+          "wire": {
+            "3": {
+              "TX": {
+                "mean_Gbps": 0.0016123884213862579,
+                "wire_bytes": 21243883.747497555,
+                "fixed_15_to_45_s_Gbps": 0.001658053013753255,
+                "peak_30s_Gbps": 0.0017526580650553385
+              },
+              "RX": {
+                "mean_Gbps": 13.796376801185794,
+                "wire_bytes": 181772965504.8496,
+                "fixed_15_to_45_s_Gbps": 14.213590669026562,
+                "peak_30s_Gbps": 15.02183612630052
+              }
+            },
+            "4": {
+              "TX": {
+                "mean_Gbps": 0.0016124955443823107,
+                "wire_bytes": 21245295.137237553,
+                "fixed_15_to_45_s_Gbps": 0.0016599397947835287,
+                "peak_30s_Gbps": 0.0017418266771077474
+              },
+              "RX": {
+                "mean_Gbps": 13.797573348002958,
+                "wire_bytes": 181788730503.6211,
+                "fixed_15_to_45_s_Gbps": 14.237228011373437,
+                "peak_30s_Gbps": 14.937718879844791
+              }
+            },
+            "5": {
+              "TX": {
+                "mean_Gbps": 0.0016381469198679909,
+                "wire_bytes": 21583262.609313965,
+                "fixed_15_to_45_s_Gbps": 0.001747637420288086,
+                "peak_30s_Gbps": 0.0017996276416422526
+              },
+              "RX": {
+                "mean_Gbps": 14.001737352626122,
+                "wire_bytes": 184478675632.29495,
+                "fixed_15_to_45_s_Gbps": 14.968870976019792,
+                "peak_30s_Gbps": 15.412186335470833
+              }
+            },
+            "6": {
+              "TX": {
+                "mean_Gbps": 0.001638209173760868,
+                "wire_bytes": 21584082.830078125,
+                "fixed_15_to_45_s_Gbps": 0.0017605291717692057,
+                "peak_30s_Gbps": 0.0017984165853352865
+              },
+              "RX": {
+                "mean_Gbps": 14.002420324352324,
+                "wire_bytes": 184487674067.01562,
+                "fixed_15_to_45_s_Gbps": 15.08282056335573,
+                "peak_30s_Gbps": 15.39973574919375
+              }
+            }
+          },
+          "start": {
+            "3": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "4": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "5": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "6": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            }
+          },
+          "end": {
+            "3": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "4": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "5": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            },
+            "6": {
+              "configured_Mbps": 25000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 25000
+            }
+          },
+          "original": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_readback": {
+            "3": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "4": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "5": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            },
+            "6": {
+              "configured_Mbps": 200000,
+              "maximum_Mbps": 200000,
+              "current_Mbps": 200000
+            }
+          },
+          "restored_exactly": true,
+          "both_readbacks_at_expected_cap": true,
+          "independent_postflight_equals_original": null,
+          "postflight_four_NPUs_and_suite_processes_clear": null,
+          "prompt_source_counter_delta_by_replica": {
+            "D0": {
+              "local_compute": 56511.0,
+              "local_cache_hit": 8194048.0,
+              "external_kv_transfer": 530475.0
+            },
+            "D1": {
+              "local_compute": 54094.0,
+              "local_cache_hit": 8257536.0,
+              "external_kv_transfer": 489458.0
+            }
+          },
+          "prompt_source_counter_delta_total": {
+            "local_compute": 110605.0,
+            "local_cache_hit": 16451584.0,
+            "external_kv_transfer": 1019933.0
+          }
+        }
+      },
+      "last_session": {
+        "swe-67": {
+          "requests": 84,
+          "remote": 73,
+          "local": 11,
+          "paid_cold": 0,
+          "last_request": "swe-67-083",
+          "root_offer_s": 1.3958333333333333,
+          "root_and_inter_request_release_gaps_s": 0.0,
+          "sum_ready_to_end_s": 104.00747254867262,
+          "stage_sum_s": {
+            "other_client_proxy_and_transport": 3.3524597889999974,
+            "P_HTTP": 53.196756441999995,
+            "remote_D_before_alloc": 6.881689998000001,
+            "remote_D_alloc_to_engine_ready": 14.970752754999992,
+            "remote_ready_to_first_D_output": 4.697475632000001,
+            "client_first_to_end": 2.9832154749999997,
+            "local_D_HTTP_to_APC_lookup": 13.676436991,
+            "local_APC_lookup_to_first_D_output": 4.248685467
+          },
+          "unresolved_stage_requests": 0,
+          "finish_after_first_offer_s": 105.40330588200595,
+          "rank_from_last": 1
+        }
+      },
+      "D_local_scheduler": {
+        "admission_to_first_dispatch_ms": {
+          "D0_hot": {
+            "n": 685,
+            "mean": 775.0510915051095,
+            "max": 2811.492717,
+            "p50": 583.481484,
+            "p95": 2280.754604,
+            "p99": 2609.047408
+          },
+          "D0_seed": {
+            "n": 1,
+            "mean": 1.216368,
+            "max": 1.216368,
+            "p50": 1.216368,
+            "p95": 1.216368,
+            "p99": 1.216368
+          },
+          "D1_hot": {
+            "n": 652,
+            "mean": 780.8965191595092,
+            "max": 3072.342125,
+            "p50": 536.473721,
+            "p95": 2160.93664,
+            "p99": 2874.821967
+          },
+          "D1_seed": {
+            "n": 1,
+            "mean": 1.270698,
+            "max": 1.270698,
+            "p50": 1.270698,
+            "p95": 1.270698,
+            "p99": 1.270698
+          }
+        },
+        "forward_batches_by_actual_mode": [
+          {
+            "D": "D0",
+            "mode": "FULL",
+            "batches": 170
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "batches": 90
+          },
+          {
+            "D": "D1",
+            "mode": "FULL",
+            "batches": 174
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "batches": 91
+          }
+        ],
+        "rank_forward_receipts": {
+          "D0": 520,
+          "D1": 530
+        },
+        "suffix_batch_shapes": [
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 72,
+            "native_rows": 0,
+            "scheduled_tokens": 72,
+            "padded_tokens": 72,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 74,
+            "padded_tokens": 74,
+            "batches": 5
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 75,
+            "padded_tokens": 75,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 75,
+            "padded_tokens": 75,
+            "batches": 9
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 81,
+            "padded_tokens": 81,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 87,
+            "padded_tokens": 87,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 148,
+            "native_rows": 0,
+            "scheduled_tokens": 148,
+            "padded_tokens": 148,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 150,
+            "native_rows": 0,
+            "scheduled_tokens": 150,
+            "padded_tokens": 150,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 223,
+            "native_rows": 0,
+            "scheduled_tokens": 223,
+            "padded_tokens": 223,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 224,
+            "native_rows": 0,
+            "scheduled_tokens": 224,
+            "padded_tokens": 224,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 225,
+            "native_rows": 0,
+            "scheduled_tokens": 225,
+            "padded_tokens": 225,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 298,
+            "native_rows": 0,
+            "scheduled_tokens": 298,
+            "padded_tokens": 298,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 299,
+            "native_rows": 0,
+            "scheduled_tokens": 299,
+            "padded_tokens": 299,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 373,
+            "native_rows": 0,
+            "scheduled_tokens": 373,
+            "padded_tokens": 373,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 374,
+            "native_rows": 0,
+            "scheduled_tokens": 374,
+            "padded_tokens": 374,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 447,
+            "native_rows": 0,
+            "scheduled_tokens": 447,
+            "padded_tokens": 447,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 448,
+            "native_rows": 0,
+            "scheduled_tokens": 448,
+            "padded_tokens": 448,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 449,
+            "native_rows": 0,
+            "scheduled_tokens": 449,
+            "padded_tokens": 449,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 524,
+            "native_rows": 0,
+            "scheduled_tokens": 524,
+            "padded_tokens": 524,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 593,
+            "native_rows": 0,
+            "scheduled_tokens": 593,
+            "padded_tokens": 593,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 594,
+            "native_rows": 0,
+            "scheduled_tokens": 594,
+            "padded_tokens": 594,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 595,
+            "native_rows": 0,
+            "scheduled_tokens": 595,
+            "padded_tokens": 595,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 596,
+            "native_rows": 0,
+            "scheduled_tokens": 596,
+            "padded_tokens": 596,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 599,
+            "native_rows": 0,
+            "scheduled_tokens": 599,
+            "padded_tokens": 599,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 667,
+            "native_rows": 0,
+            "scheduled_tokens": 667,
+            "padded_tokens": 667,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 673,
+            "native_rows": 0,
+            "scheduled_tokens": 673,
+            "padded_tokens": 673,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 674,
+            "native_rows": 0,
+            "scheduled_tokens": 674,
+            "padded_tokens": 674,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 746,
+            "native_rows": 0,
+            "scheduled_tokens": 746,
+            "padded_tokens": 746,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 747,
+            "native_rows": 0,
+            "scheduled_tokens": 747,
+            "padded_tokens": 747,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 748,
+            "native_rows": 0,
+            "scheduled_tokens": 748,
+            "padded_tokens": 748,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 816,
+            "native_rows": 0,
+            "scheduled_tokens": 816,
+            "padded_tokens": 816,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 818,
+            "native_rows": 0,
+            "scheduled_tokens": 818,
+            "padded_tokens": 818,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 819,
+            "native_rows": 0,
+            "scheduled_tokens": 819,
+            "padded_tokens": 819,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 820,
+            "native_rows": 0,
+            "scheduled_tokens": 820,
+            "padded_tokens": 820,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 821,
+            "native_rows": 0,
+            "scheduled_tokens": 821,
+            "padded_tokens": 821,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 822,
+            "native_rows": 0,
+            "scheduled_tokens": 822,
+            "padded_tokens": 822,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 893,
+            "native_rows": 0,
+            "scheduled_tokens": 893,
+            "padded_tokens": 893,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 894,
+            "native_rows": 0,
+            "scheduled_tokens": 894,
+            "padded_tokens": 894,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 895,
+            "native_rows": 0,
+            "scheduled_tokens": 895,
+            "padded_tokens": 895,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 896,
+            "native_rows": 0,
+            "scheduled_tokens": 896,
+            "padded_tokens": 896,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 13,
+            "local_suffix_positions": 971,
+            "native_rows": 0,
+            "scheduled_tokens": 971,
+            "padded_tokens": 971,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 13,
+            "local_suffix_positions": 972,
+            "native_rows": 0,
+            "scheduled_tokens": 972,
+            "padded_tokens": 972,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1043,
+            "native_rows": 0,
+            "scheduled_tokens": 1043,
+            "padded_tokens": 1043,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1119,
+            "native_rows": 0,
+            "scheduled_tokens": 1119,
+            "padded_tokens": 1119,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1187,
+            "native_rows": 0,
+            "scheduled_tokens": 1187,
+            "padded_tokens": 1187,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1188,
+            "native_rows": 0,
+            "scheduled_tokens": 1188,
+            "padded_tokens": 1188,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1189,
+            "native_rows": 0,
+            "scheduled_tokens": 1189,
+            "padded_tokens": 1189,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1190,
+            "native_rows": 0,
+            "scheduled_tokens": 1190,
+            "padded_tokens": 1190,
+            "batches": 2
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1191,
+            "native_rows": 0,
+            "scheduled_tokens": 1191,
+            "padded_tokens": 1191,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1192,
+            "native_rows": 0,
+            "scheduled_tokens": 1192,
+            "padded_tokens": 1192,
+            "batches": 3
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1193,
+            "native_rows": 0,
+            "scheduled_tokens": 1193,
+            "padded_tokens": 1193,
+            "batches": 1
+          },
+          {
+            "D": "D0",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1194,
+            "native_rows": 0,
+            "scheduled_tokens": 1194,
+            "padded_tokens": 1194,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 72,
+            "native_rows": 0,
+            "scheduled_tokens": 72,
+            "padded_tokens": 72,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 73,
+            "native_rows": 0,
+            "scheduled_tokens": 73,
+            "padded_tokens": 73,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 74,
+            "native_rows": 0,
+            "scheduled_tokens": 74,
+            "padded_tokens": 74,
+            "batches": 7
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 75,
+            "padded_tokens": 75,
+            "batches": 8
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 79,
+            "padded_tokens": 79,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 82,
+            "padded_tokens": 82,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 1,
+            "local_suffix_positions": 75,
+            "native_rows": 0,
+            "scheduled_tokens": 89,
+            "padded_tokens": 89,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 148,
+            "native_rows": 0,
+            "scheduled_tokens": 148,
+            "padded_tokens": 148,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 149,
+            "native_rows": 0,
+            "scheduled_tokens": 149,
+            "padded_tokens": 149,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 2,
+            "local_suffix_positions": 150,
+            "native_rows": 0,
+            "scheduled_tokens": 150,
+            "padded_tokens": 150,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 223,
+            "native_rows": 0,
+            "scheduled_tokens": 223,
+            "padded_tokens": 223,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 224,
+            "native_rows": 0,
+            "scheduled_tokens": 224,
+            "padded_tokens": 224,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 3,
+            "local_suffix_positions": 225,
+            "native_rows": 0,
+            "scheduled_tokens": 225,
+            "padded_tokens": 225,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 296,
+            "native_rows": 0,
+            "scheduled_tokens": 296,
+            "padded_tokens": 296,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 297,
+            "native_rows": 0,
+            "scheduled_tokens": 297,
+            "padded_tokens": 297,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 4,
+            "local_suffix_positions": 299,
+            "native_rows": 0,
+            "scheduled_tokens": 299,
+            "padded_tokens": 299,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 371,
+            "native_rows": 0,
+            "scheduled_tokens": 371,
+            "padded_tokens": 371,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 372,
+            "native_rows": 0,
+            "scheduled_tokens": 372,
+            "padded_tokens": 372,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 373,
+            "native_rows": 0,
+            "scheduled_tokens": 373,
+            "padded_tokens": 373,
+            "batches": 3
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 5,
+            "local_suffix_positions": 374,
+            "native_rows": 0,
+            "scheduled_tokens": 374,
+            "padded_tokens": 374,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 445,
+            "native_rows": 0,
+            "scheduled_tokens": 445,
+            "padded_tokens": 445,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 446,
+            "native_rows": 0,
+            "scheduled_tokens": 446,
+            "padded_tokens": 446,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 447,
+            "native_rows": 0,
+            "scheduled_tokens": 447,
+            "padded_tokens": 447,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 6,
+            "local_suffix_positions": 448,
+            "native_rows": 0,
+            "scheduled_tokens": 448,
+            "padded_tokens": 448,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 521,
+            "native_rows": 0,
+            "scheduled_tokens": 521,
+            "padded_tokens": 521,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 7,
+            "local_suffix_positions": 522,
+            "native_rows": 0,
+            "scheduled_tokens": 522,
+            "padded_tokens": 522,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 595,
+            "native_rows": 0,
+            "scheduled_tokens": 595,
+            "padded_tokens": 595,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 596,
+            "native_rows": 0,
+            "scheduled_tokens": 596,
+            "padded_tokens": 596,
+            "batches": 3
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 597,
+            "native_rows": 0,
+            "scheduled_tokens": 597,
+            "padded_tokens": 597,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 8,
+            "local_suffix_positions": 599,
+            "native_rows": 0,
+            "scheduled_tokens": 599,
+            "padded_tokens": 599,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 9,
+            "local_suffix_positions": 670,
+            "native_rows": 0,
+            "scheduled_tokens": 670,
+            "padded_tokens": 670,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 742,
+            "native_rows": 0,
+            "scheduled_tokens": 742,
+            "padded_tokens": 742,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 746,
+            "native_rows": 0,
+            "scheduled_tokens": 746,
+            "padded_tokens": 746,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 10,
+            "local_suffix_positions": 749,
+            "native_rows": 0,
+            "scheduled_tokens": 749,
+            "padded_tokens": 749,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 819,
+            "native_rows": 0,
+            "scheduled_tokens": 819,
+            "padded_tokens": 819,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 820,
+            "native_rows": 0,
+            "scheduled_tokens": 820,
+            "padded_tokens": 820,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 11,
+            "local_suffix_positions": 823,
+            "native_rows": 0,
+            "scheduled_tokens": 823,
+            "padded_tokens": 823,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 891,
+            "native_rows": 0,
+            "scheduled_tokens": 891,
+            "padded_tokens": 891,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 893,
+            "native_rows": 0,
+            "scheduled_tokens": 893,
+            "padded_tokens": 893,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 12,
+            "local_suffix_positions": 897,
+            "native_rows": 0,
+            "scheduled_tokens": 897,
+            "padded_tokens": 897,
+            "batches": 3
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 13,
+            "local_suffix_positions": 970,
+            "native_rows": 0,
+            "scheduled_tokens": 970,
+            "padded_tokens": 970,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1042,
+            "native_rows": 0,
+            "scheduled_tokens": 1042,
+            "padded_tokens": 1042,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1044,
+            "native_rows": 0,
+            "scheduled_tokens": 1044,
+            "padded_tokens": 1044,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 14,
+            "local_suffix_positions": 1047,
+            "native_rows": 0,
+            "scheduled_tokens": 1047,
+            "padded_tokens": 1047,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 15,
+            "local_suffix_positions": 1116,
+            "native_rows": 0,
+            "scheduled_tokens": 1116,
+            "padded_tokens": 1116,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1187,
+            "native_rows": 0,
+            "scheduled_tokens": 1187,
+            "padded_tokens": 1187,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1190,
+            "native_rows": 0,
+            "scheduled_tokens": 1190,
+            "padded_tokens": 1190,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1191,
+            "native_rows": 0,
+            "scheduled_tokens": 1191,
+            "padded_tokens": 1191,
+            "batches": 4
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1192,
+            "native_rows": 0,
+            "scheduled_tokens": 1192,
+            "padded_tokens": 1192,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1193,
+            "native_rows": 0,
+            "scheduled_tokens": 1193,
+            "padded_tokens": 1193,
+            "batches": 2
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1194,
+            "native_rows": 0,
+            "scheduled_tokens": 1194,
+            "padded_tokens": 1194,
+            "batches": 1
+          },
+          {
+            "D": "D1",
+            "mode": "NONE",
+            "local_suffix_rows": 16,
+            "local_suffix_positions": 1196,
+            "native_rows": 0,
+            "scheduled_tokens": 1196,
+            "padded_tokens": 1196,
+            "batches": 1
+          }
+        ],
+        "remote_last_rank_to_ready_ms_by_suffix_overlap": [
+          {
+            "D": "D0",
+            "where": "during",
+            "n": 423,
+            "mean": 254.68457816548462,
+            "max": 410.685747,
+            "p50": 274.089284,
+            "p95": 364.079866,
+            "p99": 391.988956
+          },
+          {
+            "D": "D0",
+            "where": "outside",
+            "n": 2910,
+            "mean": 27.152938493470792,
+            "max": 397.28776,
+            "p50": 25.574825,
+            "p95": 43.931515,
+            "p99": 49.43967
+          },
+          {
+            "D": "D1",
+            "where": "during",
+            "n": 508,
+            "mean": 248.62522823818898,
+            "max": 395.203947,
+            "p50": 269.745635,
+            "p95": 350.503897,
+            "p99": 371.309082
+          },
+          {
+            "D": "D1",
+            "where": "outside",
+            "n": 2884,
+            "mean": 28.263249534674063,
+            "max": 412.219757,
+            "p50": 26.538912,
+            "p95": 45.173842,
+            "p99": 50.556747
+          }
+        ],
+        "suffix_overlap_scope": "Uses D monotonic time from scheduler dispatch through the later host worker return. This interval is not pure NPU kernel service."
+      }
+    }
+  },
+  "method": {
+    "policy": "combined",
+    "policy_label": "c09 short suffix choice with decode priority",
+    "transport": "native_whole_page",
+    "attention_transfer_tokens": 2048,
+    "order_Gbps_per_port": [
+      12.5,
+      25.0
+    ],
+    "plan_sha256": "fe2e52918933c7cdc99331844b10261ab961b457cec6c43953de652499cc43ff",
+    "input_sha256": "22cc15972917fa766a191e8bb5b5a43299cc0f85cb7d91c1bb691aa9bf4e1b34",
+    "recipe_sha256": "e4c1434891df057d4cff3a516fb15c92c791606258e174e53bc6aae162a3dad5",
+    "prefix_tokens": 2048,
+    "prefix_sha256": "21a5d63804afd933c54ccd2cc8321a52d55d4b81ae3167aa39e2e15266bb704b",
+    "local_eligibility": {
+      "rule": "shortest one sixth sorted by (suffix tokens, client request ID)",
+      "old_dose": [
+        1477,
+        8848
+      ],
+      "new_dose": [
+        1344,
+        8064
+      ],
+      "boundary": [
+        75,
+        "swe-83-042"
+      ],
+      "eligible_suffix_tokens": 100156
+    },
+    "checkpoint": "one timed cold seed per D, real four-group reference and both actual native-rank forwards",
+    "native_proxy_sha256": "e7f46058c5dbb846212a834c443d9986dddec78b9e8dab431eeb5e0df7c0f0e6",
+    "native_connector_sha256": "777010367ddeba73cdd53b7e4a1e9e3dcdd8a9c8f31916ea381f54cb30350b23",
+    "stage_sha256": {
+      "choice-proxy.py": "256bc62c2109e08cb30ea3ba8af90e6799b139f4276d59ed2f505c3d2465df8c",
+      "selection.json": "4876296c825ed940ac658697608e94b6a982e69d6e37327a08a8a76ed7dce8fe",
+      "overlay/choice_observations.py": "da47643f67303a7e2aa1294966a7e93f34caf5c7fb350f7fec41d9426d093cc5",
+      "overlay/sitecustomize.py": "513cb2a230b05fdacb462b3ca88b997e72bd24e91bade546f1fa76b42968e198",
+      "overlay/treatment.py": "dabf06259a8d9bf9400a3837e0431ceaa8c9460cb1e841b435597eb36d31561f"
+    }
+  },
+  "restoration": {
+    "P": {
+      "physical_ports": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "firmware_readback": {
+        "3": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "4": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "5": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "6": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        }
+      },
+      "NPU_ids_reporting_no_process": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "D": {
+      "physical_ports": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "firmware_readback": {
+        "3": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "4": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "5": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        },
+        "6": {
+          "configured_Mbps": 200000,
+          "maximum_Mbps": 200000,
+          "current_Mbps": 200000
+        }
+      },
+      "NPU_ids_reporting_no_process": [
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "same_rate_comparisons": {
+    "12.5": {
+      "Gbps_per_port": 12.5,
+      "native_per_arm_equivalent": {
+        "output_tokens_s": 111.80440678024615,
+        "requests_s": 55.90220339012308,
+        "correct_s": 51.07384467717407,
+        "accuracy": 0.9136284722222222,
+        "TTFT_p95_ms": 2130.5816220119596,
+        "drained_s": 144.2519169365114,
+        "actual_output_tokens": 16128.0
+      },
+      "choice_single_arm": {
+        "output_tokens_s": 124.39972805606035,
+        "requests_s": 62.19986402803018,
+        "correct_s": 56.916269427434855,
+        "accuracy": 0.9150545634920635,
+        "TTFT_p95_ms": 2351.3535050442442,
+        "drained_s": 129.6465856640134,
+        "actual_output_tokens": 16128,
+        "client_content_first_arrivals_per_s_15_to_45": {
+          "local": 10.8,
+          "remote": 55.03333333333333
+        }
+      },
+      "relative_choice_vs_native": {
+        "output_tokens_s": 0.11265496270259323,
+        "requests_s": 0.11265496270259323,
+        "correct_s": 0.11439171629215306,
+        "accuracy": 0.001560909399389132,
+        "TTFT_p95_ms": 0.10362047656442486,
+        "drained_s": -0.10124878464475551,
+        "actual_output_tokens": 0.0
+      },
+      "accuracy_change_percentage_points": 0.14260912698412787,
+      "matching_raw_answers_by_native_repeat": {
+        "swe-pro-rdma-paired-b1-50": 7958,
+        "swe-pro-rdma-paired-b2-50": 7957
+      },
+      "native_P_prompt_sources_per_arm": {
+        "local_compute": 1063082.0,
+        "local_cache_hit": 16510976.0,
+        "external_kv_transfer": 0.0
+      },
+      "byte_decomposition_per_native_repeat": {
+        "swe-pro-rdma-paired-b1-50": {
+          "baseline_total_bytes": 864383139840,
+          "choice_remote_bytes": 721730273280,
+          "eliminated_local_routes_native_bytes": 142568980480,
+          "remaining_remote_routes_net_reduction_bytes": 83886080,
+          "net_fraction_saved": 0.16503430016740664,
+          "matched_payload_Gbps_native": 48.01408320610731,
+          "matched_payload_Gbps_with_choice": 44.53524291957248
+        },
+        "swe-pro-rdma-paired-b2-50": {
+          "baseline_total_bytes": 864341196800,
+          "choice_remote_bytes": 721730273280,
+          "eliminated_local_routes_native_bytes": 142568980480,
+          "remaining_remote_routes_net_reduction_bytes": 41943040,
+          "net_fraction_saved": 0.1649937826034211,
+          "matched_payload_Gbps_native": 47.85868422559108,
+          "matched_payload_Gbps_with_choice": 44.53524291957248
+        }
+      },
+      "fixed_tail_sessions_per_native_repeat": {
+        "swe-pro-rdma-paired-b1-50": {
+          "left_last": "swe-63",
+          "right_last": "swe-62",
+          "drain_change_s_right_minus_left": -14.375015020021237,
+          "fixed_session_lower_and_upper_bound_s": [
+            -21.33852700603893,
+            -8.770311322005
+          ],
+          "fixed_sessions": {
+            "swe-62": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-62-083",
+                "root_offer_s": 1.2916666666666667,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 137.12523031935174,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 5.528160885000001,
+                  "P_HTTP": 49.01739101299999,
+                  "remote_D_before_alloc": 2.0508209489999993,
+                  "remote_D_alloc_to_engine_ready": 78.40705998199998,
+                  "client_first_to_end": 2.1217974899999996
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 138.4168969860184,
+                "rank_from_last": 89
+              },
+              "right": {
+                "requests": 84,
+                "remote": 68,
+                "local": 16,
+                "paid_cold": 0,
+                "last_request": "swe-62-083",
+                "root_offer_s": 1.2916666666666667,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 128.35491899734674,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 2.4577854779999995,
+                  "P_HTTP": 39.484693459,
+                  "remote_D_before_alloc": 4.246150269,
+                  "remote_D_alloc_to_engine_ready": 40.25873629100001,
+                  "remote_ready_to_first_D_output": 4.746398588,
+                  "client_first_to_end": 2.2656583419999996,
+                  "local_D_HTTP_to_APC_lookup": 29.141852701,
+                  "local_APC_lookup_to_first_D_output": 5.753643868999999
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 129.6465856640134,
+                "rank_from_last": 1
+              },
+              "finish_change_s": -8.770311322005,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 2.195329320000001,
+                "other_client_proxy_and_transport": -3.0703754070000016,
+                "P_HTTP": -9.532697553999988,
+                "remote_ready_to_first_D_output": 4.746398588,
+                "client_first_to_end": 0.14386085199999998,
+                "local_D_HTTP_to_APC_lookup": 29.141852701,
+                "local_APC_lookup_to_first_D_output": 5.753643868999999,
+                "remote_D_alloc_to_engine_ready": -38.148323690999966
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 68,
+                "remote_to_local": 16
+              }
+            },
+            "swe-63": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-63-083",
+                "root_offer_s": 1.3125,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 142.70910068403464,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 5.498292141000005,
+                  "P_HTTP": 47.62839548599999,
+                  "remote_D_before_alloc": 1.9311414039999995,
+                  "remote_D_alloc_to_engine_ready": 85.49830028900003,
+                  "client_first_to_end": 2.152971364
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 144.02160068403464,
+                "rank_from_last": 1
+              },
+              "right": {
+                "requests": 84,
+                "remote": 66,
+                "local": 18,
+                "paid_cold": 0,
+                "last_request": "swe-63-083",
+                "root_offer_s": 1.3125,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 121.37057367799571,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 2.670385298999999,
+                  "P_HTTP": 41.031882402,
+                  "remote_D_before_alloc": 2.452902122,
+                  "remote_D_alloc_to_engine_ready": 38.16743659300002,
+                  "remote_ready_to_first_D_output": 3.6819215330000006,
+                  "client_first_to_end": 2.739061669,
+                  "local_D_HTTP_to_APC_lookup": 24.233749866,
+                  "local_APC_lookup_to_first_D_output": 6.3932341940000015
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 122.68307367799571,
+                "rank_from_last": 45
+              },
+              "finish_change_s": -21.33852700603893,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 0.5217607180000003,
+                "other_client_proxy_and_transport": -2.8279068420000057,
+                "P_HTTP": -6.596513083999987,
+                "remote_ready_to_first_D_output": 3.6819215330000006,
+                "client_first_to_end": 0.5860903049999999,
+                "local_D_HTTP_to_APC_lookup": 24.233749866,
+                "local_APC_lookup_to_first_D_output": 6.3932341940000015,
+                "remote_D_alloc_to_engine_ready": -47.33086369600001
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 66,
+                "remote_to_local": 18
+              }
+            }
+          }
+        },
+        "swe-pro-rdma-paired-b2-50": {
+          "left_last": "swe-90",
+          "right_last": "swe-62",
+          "drain_change_s_right_minus_left": -14.835647524974775,
+          "fixed_session_lower_and_upper_bound_s": [
+            -28.38491272495594,
+            -11.718697054951917
+          ],
+          "fixed_sessions": {
+            "swe-62": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-62-083",
+                "root_offer_s": 1.2916666666666667,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 140.07361605229866,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 5.422119673999999,
+                  "P_HTTP": 52.751548215,
+                  "remote_D_before_alloc": 1.9942826519999994,
+                  "remote_D_alloc_to_engine_ready": 77.59295222599998,
+                  "client_first_to_end": 2.3127132849999996
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 141.36528271896532,
+                "rank_from_last": 58
+              },
+              "right": {
+                "requests": 84,
+                "remote": 68,
+                "local": 16,
+                "paid_cold": 0,
+                "last_request": "swe-62-083",
+                "root_offer_s": 1.2916666666666667,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 128.35491899734674,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 2.4577854779999995,
+                  "P_HTTP": 39.484693459,
+                  "remote_D_before_alloc": 4.246150269,
+                  "remote_D_alloc_to_engine_ready": 40.25873629100001,
+                  "remote_ready_to_first_D_output": 4.746398588,
+                  "client_first_to_end": 2.2656583419999996,
+                  "local_D_HTTP_to_APC_lookup": 29.141852701,
+                  "local_APC_lookup_to_first_D_output": 5.753643868999999
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 129.6465856640134,
+                "rank_from_last": 1
+              },
+              "finish_change_s": -11.718697054951917,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 2.2518676170000007,
+                "other_client_proxy_and_transport": -2.964334196,
+                "P_HTTP": -13.266854756,
+                "remote_ready_to_first_D_output": 4.746398588,
+                "client_first_to_end": -0.047054943000000016,
+                "local_D_HTTP_to_APC_lookup": 29.141852701,
+                "local_APC_lookup_to_first_D_output": 5.753643868999999,
+                "remote_D_alloc_to_engine_ready": -37.33421593499997
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 68,
+                "remote_to_local": 16
+              }
+            },
+            "swe-90": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-90-083",
+                "root_offer_s": 1.875,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 142.60723318898818,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 5.676576239000002,
+                  "P_HTTP": 51.641108587,
+                  "remote_D_before_alloc": 2.2790793389999977,
+                  "remote_D_alloc_to_engine_ready": 80.91347421100002,
+                  "client_first_to_end": 2.0969948130000007
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 144.48223318898818,
+                "rank_from_last": 1
+              },
+              "right": {
+                "requests": 84,
+                "remote": 80,
+                "local": 4,
+                "paid_cold": 0,
+                "last_request": "swe-90-083",
+                "root_offer_s": 1.875,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 114.22232046403224,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 1.9638370979999997,
+                  "P_HTTP": 48.881119069,
+                  "remote_D_before_alloc": 4.504273093999998,
+                  "remote_D_alloc_to_engine_ready": 45.10036080100003,
+                  "remote_ready_to_first_D_output": 5.175330849999999,
+                  "client_first_to_end": 2.2633709189999984,
+                  "local_D_HTTP_to_APC_lookup": 4.927731486999999,
+                  "local_APC_lookup_to_first_D_output": 1.406297146
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 116.09732046403224,
+                "rank_from_last": 82
+              },
+              "finish_change_s": -28.38491272495594,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 2.2251937550000007,
+                "other_client_proxy_and_transport": -3.712739141000002,
+                "P_HTTP": -2.7599895179999976,
+                "remote_ready_to_first_D_output": 5.175330849999999,
+                "client_first_to_end": 0.16637610599999775,
+                "local_D_HTTP_to_APC_lookup": 4.927731486999999,
+                "local_APC_lookup_to_first_D_output": 1.406297146,
+                "remote_D_alloc_to_engine_ready": -35.81311340999999
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 80,
+                "remote_to_local": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    "25.0": {
+      "Gbps_per_port": 25.0,
+      "native_per_arm_equivalent": {
+        "output_tokens_s": 144.1387192520306,
+        "requests_s": 72.0693596260153,
+        "correct_s": 65.97420793145398,
+        "accuracy": 0.9154265873015873,
+        "TTFT_p95_ms": 1720.558779023122,
+        "drained_s": 111.89221108451602,
+        "actual_output_tokens": 16128.0
+      },
+      "choice_single_arm": {
+        "output_tokens_s": 153.01227855276701,
+        "requests_s": 76.50613927638351,
+        "correct_s": 69.95985503770486,
+        "accuracy": 0.9144345238095238,
+        "TTFT_p95_ms": 1892.1171100228094,
+        "drained_s": 105.40330588200595,
+        "actual_output_tokens": 16128,
+        "client_content_first_arrivals_per_s_15_to_45": {
+          "local": 13.4,
+          "remote": 66.76666666666667
+        }
+      },
+      "relative_choice_vs_native": {
+        "output_tokens_s": 0.06156263457024869,
+        "requests_s": 0.06156263457024869,
+        "correct_s": 0.06041220093755273,
+        "accuracy": -0.001083717149823915,
+        "TTFT_p95_ms": 0.0997108224905241,
+        "drained_s": -0.05799246560253224,
+        "actual_output_tokens": 0.0
+      },
+      "accuracy_change_percentage_points": -0.09920634920634885,
+      "matching_raw_answers_by_native_repeat": {
+        "swe-pro-rdma-paired-b1-100": 7961,
+        "swe-pro-rdma-paired-b2-100": 7963
+      },
+      "native_P_prompt_sources_per_arm": {
+        "local_compute": 1063082.0,
+        "local_cache_hit": 16510976.0,
+        "external_kv_transfer": 0.0
+      },
+      "byte_decomposition_per_native_repeat": {
+        "swe-pro-rdma-paired-b1-100": {
+          "baseline_total_bytes": 863963709440,
+          "choice_remote_bytes": 721752719360,
+          "eliminated_local_routes_native_bytes": 142462648320,
+          "remaining_remote_routes_net_reduction_bytes": -251658240,
+          "net_fraction_saved": 0.16460296714566594,
+          "matched_payload_Gbps_native": 61.156459081561884,
+          "matched_payload_Gbps_with_choice": 54.78027189530228
+        },
+        "swe-pro-rdma-paired-b2-100": {
+          "baseline_total_bytes": 864173424640,
+          "choice_remote_bytes": 721752719360,
+          "eliminated_local_routes_native_bytes": 142462648320,
+          "remaining_remote_routes_net_reduction_bytes": -41943040,
+          "net_fraction_saved": 0.1648056989710486,
+          "matched_payload_Gbps_native": 62.41345332925623,
+          "matched_payload_Gbps_with_choice": 54.78027189530228
+        }
+      },
+      "fixed_tail_sessions_per_native_repeat": {
+        "swe-pro-rdma-paired-b1-100": {
+          "left_last": "swe-70",
+          "right_last": "swe-67",
+          "drain_change_s_right_minus_left": -7.613532883988228,
+          "fixed_session_lower_and_upper_bound_s": [
+            -12.95582440297585,
+            -4.8218187899910845
+          ],
+          "fixed_sessions": {
+            "swe-67": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-67-083",
+                "root_offer_s": 1.3958333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 108.82929133866371,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 6.467941614,
+                  "P_HTTP": 82.55199848,
+                  "remote_D_before_alloc": 2.4831204049999998,
+                  "remote_D_alloc_to_engine_ready": 15.016779891000002,
+                  "client_first_to_end": 2.309450949
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 110.22512467199704,
+                "rank_from_last": 74
+              },
+              "right": {
+                "requests": 84,
+                "remote": 73,
+                "local": 11,
+                "paid_cold": 0,
+                "last_request": "swe-67-083",
+                "root_offer_s": 1.3958333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 104.00747254867262,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 3.3524597889999974,
+                  "P_HTTP": 53.196756441999995,
+                  "remote_D_before_alloc": 6.881689998000001,
+                  "remote_D_alloc_to_engine_ready": 14.970752754999992,
+                  "remote_ready_to_first_D_output": 4.697475632000001,
+                  "client_first_to_end": 2.9832154749999997,
+                  "local_D_HTTP_to_APC_lookup": 13.676436991,
+                  "local_APC_lookup_to_first_D_output": 4.248685467
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 105.40330588200595,
+                "rank_from_last": 1
+              },
+              "finish_change_s": -4.8218187899910845,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 4.398569593000001,
+                "other_client_proxy_and_transport": -3.1154818250000025,
+                "P_HTTP": -29.355242038,
+                "remote_ready_to_first_D_output": 4.697475632000001,
+                "client_first_to_end": 0.6737645259999998,
+                "local_D_HTTP_to_APC_lookup": 13.676436991,
+                "local_APC_lookup_to_first_D_output": 4.248685467,
+                "remote_D_alloc_to_engine_ready": -0.04602713600000996
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 73,
+                "remote_to_local": 11
+              }
+            },
+            "swe-70": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-70-083",
+                "root_offer_s": 1.4583333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 111.55850543266085,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 6.509826635999999,
+                  "P_HTTP": 86.18785740400006,
+                  "remote_D_before_alloc": 2.4882714339999987,
+                  "remote_D_alloc_to_engine_ready": 13.980263628999994,
+                  "client_first_to_end": 2.3922863299999992
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 113.01683876599418,
+                "rank_from_last": 1
+              },
+              "right": {
+                "requests": 84,
+                "remote": 69,
+                "local": 15,
+                "paid_cold": 0,
+                "last_request": "swe-70-083",
+                "root_offer_s": 1.4583333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 98.602681029685,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 2.9072311800000024,
+                  "local_D_HTTP_to_APC_lookup": 11.411414471999997,
+                  "local_APC_lookup_to_first_D_output": 5.454543547,
+                  "client_first_to_end": 3.0492766810000003,
+                  "P_HTTP": 50.29103463599999,
+                  "remote_D_before_alloc": 6.838124285,
+                  "remote_D_alloc_to_engine_ready": 14.750394232000009,
+                  "remote_ready_to_first_D_output": 3.900661996999999
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 100.06101436301833,
+                "rank_from_last": 48
+              },
+              "finish_change_s": -12.95582440297585,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 4.349852851000001,
+                "other_client_proxy_and_transport": -3.6025954559999964,
+                "P_HTTP": -35.896822768000064,
+                "local_D_HTTP_to_APC_lookup": 11.411414471999997,
+                "client_first_to_end": 0.656990351000001,
+                "local_APC_lookup_to_first_D_output": 5.454543547,
+                "remote_ready_to_first_D_output": 3.900661996999999,
+                "remote_D_alloc_to_engine_ready": 0.7701306030000143
+              },
+              "route_counts_left_to_right": {
+                "remote_to_local": 15,
+                "remote_to_remote": 69
+              }
+            }
+          }
+        },
+        "swe-pro-rdma-paired-b2-100": {
+          "left_last": "swe-64",
+          "right_last": "swe-67",
+          "drain_change_s_right_minus_left": -5.364277521031909,
+          "fixed_session_lower_and_upper_bound_s": [
+            -12.815645054040942,
+            -3.913623970991466
+          ],
+          "fixed_sessions": {
+            "swe-64": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-64-083",
+                "root_offer_s": 1.3333333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 109.43425006970453,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 6.275359003000003,
+                  "P_HTTP": 84.978863301,
+                  "remote_D_before_alloc": 2.3244636000000005,
+                  "remote_D_alloc_to_engine_ready": 13.584200864999998,
+                  "client_first_to_end": 2.271363300999999
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 110.76758340303786,
+                "rank_from_last": 1
+              },
+              "right": {
+                "requests": 84,
+                "remote": 67,
+                "local": 17,
+                "paid_cold": 0,
+                "last_request": "swe-64-083",
+                "root_offer_s": 1.3333333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 96.61860501566359,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 3.467058969999999,
+                  "P_HTTP": 48.122868881999985,
+                  "remote_D_before_alloc": 4.8235304999999995,
+                  "remote_D_alloc_to_engine_ready": 15.881395719999997,
+                  "remote_ready_to_first_D_output": 3.7794986499999994,
+                  "client_first_to_end": 2.7253346019999993,
+                  "local_D_HTTP_to_APC_lookup": 11.385606012999999,
+                  "local_APC_lookup_to_first_D_output": 6.433311678999999
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 97.95193834899692,
+                "rank_from_last": 73
+              },
+              "finish_change_s": -12.815645054040942,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 2.499066899999999,
+                "other_client_proxy_and_transport": -2.8083000330000036,
+                "P_HTTP": -36.85599441900002,
+                "remote_ready_to_first_D_output": 3.7794986499999994,
+                "client_first_to_end": 0.45397130100000016,
+                "local_D_HTTP_to_APC_lookup": 11.385606012999999,
+                "local_APC_lookup_to_first_D_output": 6.433311678999999,
+                "remote_D_alloc_to_engine_ready": 2.297194854999999
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 67,
+                "remote_to_local": 17
+              }
+            },
+            "swe-67": {
+              "left": {
+                "requests": 84,
+                "remote": 84,
+                "local": 0,
+                "paid_cold": 0,
+                "last_request": "swe-67-083",
+                "root_offer_s": 1.3958333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 107.92109651966409,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 6.0141016050000005,
+                  "P_HTTP": 84.636375422,
+                  "remote_D_before_alloc": 2.238795319999999,
+                  "remote_D_alloc_to_engine_ready": 13.017729318000011,
+                  "client_first_to_end": 2.0140948549999997
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 109.31692985299742,
+                "rank_from_last": 15
+              },
+              "right": {
+                "requests": 84,
+                "remote": 73,
+                "local": 11,
+                "paid_cold": 0,
+                "last_request": "swe-67-083",
+                "root_offer_s": 1.3958333333333333,
+                "root_and_inter_request_release_gaps_s": 0.0,
+                "sum_ready_to_end_s": 104.00747254867262,
+                "stage_sum_s": {
+                  "other_client_proxy_and_transport": 3.3524597889999974,
+                  "P_HTTP": 53.196756441999995,
+                  "remote_D_before_alloc": 6.881689998000001,
+                  "remote_D_alloc_to_engine_ready": 14.970752754999992,
+                  "remote_ready_to_first_D_output": 4.697475632000001,
+                  "client_first_to_end": 2.9832154749999997,
+                  "local_D_HTTP_to_APC_lookup": 13.676436991,
+                  "local_APC_lookup_to_first_D_output": 4.248685467
+                },
+                "unresolved_stage_requests": 0,
+                "finish_after_first_offer_s": 105.40330588200595,
+                "rank_from_last": 1
+              },
+              "finish_change_s": -3.913623970991466,
+              "stage_change_s_right_minus_left": {
+                "remote_D_before_alloc": 4.642894678000001,
+                "other_client_proxy_and_transport": -2.661641816000003,
+                "P_HTTP": -31.439618980000006,
+                "remote_ready_to_first_D_output": 4.697475632000001,
+                "client_first_to_end": 0.96912062,
+                "local_D_HTTP_to_APC_lookup": 13.676436991,
+                "local_APC_lookup_to_first_D_output": 4.248685467,
+                "remote_D_alloc_to_engine_ready": 1.953023436999981
+              },
+              "route_counts_left_to_right": {
+                "remote_to_remote": 73,
+                "remote_to_local": 11
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
