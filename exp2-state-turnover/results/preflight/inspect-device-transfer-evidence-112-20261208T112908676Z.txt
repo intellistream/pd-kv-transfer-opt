@@ -1,0 +1,17 @@
+['host_get_device_pointer', 'pointer_get_attributes']
+['batch_transfer_sync_read', 'get_rpc_port', 'initialize', 'register_memory', 'unregister_memory']
+/usr/local/bin/hccn_tool
+   [-g]        : get the roce context info
+hccn_tool -i devid -stat
+hccn_tool -i devid -process
+   [-g]        : get device process info
+   [-s]                    : set roce port
+       port %d             : roce UDP port, range [4097 ~ 65535]
+       auto                : use random roce UDP port
+   [-g]                    : get roce udp port and ip pair list
+   [-d]                    : delete one configured roce UDP port based on ip pair
+       port %d             : roce UDP port, range [4097 ~ 65535]
+   [-c]                    : clear device's all roce port based on ip pair
+hccn_tool -i devid -status
+hccn_tool -i devid -roce_test
+        ib_read_bw      : roce read bandwidth test

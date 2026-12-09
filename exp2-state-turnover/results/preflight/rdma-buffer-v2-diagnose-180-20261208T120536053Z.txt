@@ -1,0 +1,84 @@
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-v2/D0-rank0
+I1208 12:04:24.253213 46479 utils.cpp:189] [AscendTE] resolving link config, te is created for store=false, HCCL_INTRA_ROCE_ENABLE=(unset)
+I1208 12:04:24.253221 46479 utils.cpp:205] [AscendTE] resolved ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): (none)
+I1208 12:04:24.253227 46479 ascend_direct_transport.cpp:196] [AscendTE] init local segment, te is created for store=false, roce_mode=false, use_fabric_mem=false
+I1208 12:04:24.256078 46479 transfer_executor_base.cpp:257] [AscendTE] init adxl, te is created for store=false, GlobalResourceConfig unset.
+I1208 12:04:25.916824 46479 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c041200000, length:8388608, mem type:device, engine index:0
+    raise RuntimeError(f"Mooncake read returned {result}, pattern mismatch or transfer failed")
+RuntimeError: Mooncake read returned -1, pattern mismatch or transfer failed
+E19999[PID: 46479] 2026-12-08-12:04:59.335.560 (E19999):  Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.3, devPhyId=0], remote=[protocol=roce, addr=IPv4:10.52.65.17, devPhyId=4], type=0, index=0[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ret fail. [HixlClient] Endpoint CreateChannel failed. Dst[id:0x1141340a][FUNC:ExchangeEndpointAndCreateChannel][FILE:hixl_cs_client.cc][LINE:1209]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=49, Target=192.168.0.84:20474[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe4c003bc0, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+       Call client_handler_->Connect(timeout_ms) fail. HixlClient Connect failed[FUNC:Connect][FILE:hixl_client.cc][LINE:141]
+       Call new_client->Connect(timeout_in_millis) fail. Failed to connect client, remote_engine:192.168.0.84:20474, timeout:33064 ms[FUNC:GetOrCreateClient][FILE:client_manager.cc][LINE:89]
+       Call ret fail. [HixlEngine] Failed to auto connect, local_engine:192.168.0.6:20030, remote_engine:192.168.0.84:20474, timeout:33064 ms[FUNC:AutoConnect][FILE:hixl_engine.cc][LINE:379]
+       Call AutoConnect(remote_engine, timeout_in_millis) fail. [HixlEngine] Failed to auto connect before TransferSync, local_engine:192.168.0.6:20030, remote_engine:192.168.0.84:20474[FUNC:TransferSync][FILE:hixl_engine.cc][LINE:196]
+       Call engine_->TransferSync(remote_engine, ToHixlTransferOp(operation), ToHixlTransferOpDescs(op_descs), timeout_in_millis) fail. Failed to transfer sync.[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:153]
+       Call impl_->TransferSync(remote_engine, operation, op_descs, timeout_in_millis) fail. Failed to TransferSync, remote_engine:192.168.0.84:20474, operation:read, op_descs size:1, timeout:33064 ms[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:283]
+       Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.3, devPhyId=0], remote=[protocol=roce, addr=IPv4:10.52.65.17, devPhyId=4], type=0, index=1[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=27, Target=192.168.0.84:20474[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe4c012330, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-v2/D0-rank1
+I1208 12:04:25.451004 46480 utils.cpp:189] [AscendTE] resolving link config, te is created for store=false, HCCL_INTRA_ROCE_ENABLE=(unset)
+I1208 12:04:25.451011 46480 utils.cpp:205] [AscendTE] resolved ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): (none)
+I1208 12:04:25.451018 46480 ascend_direct_transport.cpp:196] [AscendTE] init local segment, te is created for store=false, roce_mode=false, use_fabric_mem=false
+I1208 12:04:25.452663 46480 transfer_executor_base.cpp:257] [AscendTE] init adxl, te is created for store=false, GlobalResourceConfig unset.
+I1208 12:04:27.135663 46480 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c041200000, length:8388608, mem type:device, engine index:0
+    raise RuntimeError(f"Mooncake read returned {result}, pattern mismatch or transfer failed")
+RuntimeError: Mooncake read returned -1, pattern mismatch or transfer failed
+E19999[PID: 46480] 2026-12-08-12:05:01.082.222 (E19999):  Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.2, devPhyId=1], remote=[protocol=roce, addr=IPv4:10.52.65.16, devPhyId=5], type=0, index=0[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ret fail. [HixlClient] Endpoint CreateChannel failed. Dst[id:0x1041340a][FUNC:ExchangeEndpointAndCreateChannel][FILE:hixl_cs_client.cc][LINE:1209]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=49, Target=192.168.0.84:20545[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe4c003bc0, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+       Call client_handler_->Connect(timeout_ms) fail. HixlClient Connect failed[FUNC:Connect][FILE:hixl_client.cc][LINE:141]
+       Call new_client->Connect(timeout_in_millis) fail. Failed to connect client, remote_engine:192.168.0.84:20545, timeout:33064 ms[FUNC:GetOrCreateClient][FILE:client_manager.cc][LINE:89]
+       Call ret fail. [HixlEngine] Failed to auto connect, local_engine:192.168.0.6:20154, remote_engine:192.168.0.84:20545, timeout:33064 ms[FUNC:AutoConnect][FILE:hixl_engine.cc][LINE:379]
+       Call AutoConnect(remote_engine, timeout_in_millis) fail. [HixlEngine] Failed to auto connect before TransferSync, local_engine:192.168.0.6:20154, remote_engine:192.168.0.84:20545[FUNC:TransferSync][FILE:hixl_engine.cc][LINE:196]
+       Call engine_->TransferSync(remote_engine, ToHixlTransferOp(operation), ToHixlTransferOpDescs(op_descs), timeout_in_millis) fail. Failed to transfer sync.[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:153]
+       Call impl_->TransferSync(remote_engine, operation, op_descs, timeout_in_millis) fail. Failed to TransferSync, remote_engine:192.168.0.84:20545, operation:read, op_descs size:1, timeout:33064 ms[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:283]
+       Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.2, devPhyId=1], remote=[protocol=roce, addr=IPv4:10.52.65.16, devPhyId=5], type=0, index=1[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=27, Target=192.168.0.84:20545[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe4c012370, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-v2/D1-rank0
+I1208 12:04:25.269155 46481 utils.cpp:189] [AscendTE] resolving link config, te is created for store=false, HCCL_INTRA_ROCE_ENABLE=(unset)
+I1208 12:04:25.269163 46481 utils.cpp:205] [AscendTE] resolved ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): (none)
+I1208 12:04:25.269171 46481 ascend_direct_transport.cpp:196] [AscendTE] init local segment, te is created for store=false, roce_mode=false, use_fabric_mem=false
+I1208 12:04:25.271347 46481 transfer_executor_base.cpp:257] [AscendTE] init adxl, te is created for store=false, GlobalResourceConfig unset.
+I1208 12:04:27.067368 46481 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c041200000, length:8388608, mem type:device, engine index:0
+    raise RuntimeError(f"Mooncake read returned {result}, pattern mismatch or transfer failed")
+RuntimeError: Mooncake read returned -1, pattern mismatch or transfer failed
+E19999[PID: 46481] 2026-12-08-12:05:00.462.387 (E19999):  Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.9, devPhyId=2], remote=[protocol=roce, addr=IPv4:10.52.65.12, devPhyId=3], type=0, index=0[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ret fail. [HixlClient] Endpoint CreateChannel failed. Dst[id:0xc41340a][FUNC:ExchangeEndpointAndCreateChannel][FILE:hixl_cs_client.cc][LINE:1209]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=49, Target=192.168.0.84:20357[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe38003bc0, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+       Call client_handler_->Connect(timeout_ms) fail. HixlClient Connect failed[FUNC:Connect][FILE:hixl_client.cc][LINE:141]
+       Call new_client->Connect(timeout_in_millis) fail. Failed to connect client, remote_engine:192.168.0.84:20357, timeout:33064 ms[FUNC:GetOrCreateClient][FILE:client_manager.cc][LINE:89]
+       Call ret fail. [HixlEngine] Failed to auto connect, local_engine:192.168.0.6:20204, remote_engine:192.168.0.84:20357, timeout:33064 ms[FUNC:AutoConnect][FILE:hixl_engine.cc][LINE:379]
+       Call AutoConnect(remote_engine, timeout_in_millis) fail. [HixlEngine] Failed to auto connect before TransferSync, local_engine:192.168.0.6:20204, remote_engine:192.168.0.84:20357[FUNC:TransferSync][FILE:hixl_engine.cc][LINE:196]
+       Call engine_->TransferSync(remote_engine, ToHixlTransferOp(operation), ToHixlTransferOpDescs(op_descs), timeout_in_millis) fail. Failed to transfer sync.[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:153]
+       Call impl_->TransferSync(remote_engine, operation, op_descs, timeout_in_millis) fail. Failed to TransferSync, remote_engine:192.168.0.84:20357, operation:read, op_descs size:1, timeout:33064 ms[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:283]
+       Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.9, devPhyId=2], remote=[protocol=roce, addr=IPv4:10.52.65.12, devPhyId=3], type=0, index=1[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=27, Target=192.168.0.84:20357[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe38012370, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-v2/D1-rank1
+I1208 12:04:25.366274 46482 utils.cpp:189] [AscendTE] resolving link config, te is created for store=false, HCCL_INTRA_ROCE_ENABLE=(unset)
+I1208 12:04:25.366282 46482 utils.cpp:205] [AscendTE] resolved ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): (none)
+I1208 12:04:25.366300 46482 ascend_direct_transport.cpp:196] [AscendTE] init local segment, te is created for store=false, roce_mode=false, use_fabric_mem=false
+I1208 12:04:25.368050 46482 transfer_executor_base.cpp:257] [AscendTE] init adxl, te is created for store=false, GlobalResourceConfig unset.
+I1208 12:04:27.110309 46482 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c041200000, length:8388608, mem type:device, engine index:0
+    raise RuntimeError(f"Mooncake read returned {result}, pattern mismatch or transfer failed")
+RuntimeError: Mooncake read returned -1, pattern mismatch or transfer failed
+E19999[PID: 46482] 2026-12-08-12:05:00.515.709 (E19999):  Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.6, devPhyId=7], remote=[protocol=roce, addr=IPv4:10.52.65.15, devPhyId=6], type=0, index=0[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ret fail. [HixlClient] Endpoint CreateChannel failed. Dst[id:0xf41340a][FUNC:ExchangeEndpointAndCreateChannel][FILE:hixl_cs_client.cc][LINE:1209]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=49, Target=192.168.0.84:20646[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe58003bc0, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]
+       Call client_handler_->Connect(timeout_ms) fail. HixlClient Connect failed[FUNC:Connect][FILE:hixl_client.cc][LINE:141]
+       Call new_client->Connect(timeout_in_millis) fail. Failed to connect client, remote_engine:192.168.0.84:20646, timeout:33064 ms[FUNC:GetOrCreateClient][FILE:client_manager.cc][LINE:89]
+       Call ret fail. [HixlEngine] Failed to auto connect, local_engine:192.168.0.6:20779, remote_engine:192.168.0.84:20646, timeout:33064 ms[FUNC:AutoConnect][FILE:hixl_engine.cc][LINE:379]
+       Call AutoConnect(remote_engine, timeout_in_millis) fail. [HixlEngine] Failed to auto connect before TransferSync, local_engine:192.168.0.6:20779, remote_engine:192.168.0.84:20646[FUNC:TransferSync][FILE:hixl_engine.cc][LINE:196]
+       Call engine_->TransferSync(remote_engine, ToHixlTransferOp(operation), ToHixlTransferOpDescs(op_descs), timeout_in_millis) fail. Failed to transfer sync.[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:153]
+       Call impl_->TransferSync(remote_engine, operation, op_descs, timeout_in_millis) fail. Failed to TransferSync, remote_engine:192.168.0.84:20646, operation:read, op_descs size:1, timeout:33064 ms[FUNC:TransferSync][FILE:adxl_engine_impl.cc][LINE:283]
+       Call ret fail. [Channel] Create failed, local=[protocol=roce, addr=IPv4:10.52.65.6, devPhyId=7], remote=[protocol=roce, addr=IPv4:10.52.65.15, devPhyId=6], type=0, index=1[FUNC:CreateChannel][FILE:endpoint.cc][LINE:224]
+       Call ExchangeEndpointAndCreateChannel(timeout_ms) fail. [HixlClient] Exchange endpoint info failed. fd=27, Target=192.168.0.84:20646[FUNC:Connect][FILE:hixl_cs_client.cc][LINE:1162]
+       Call ret fail. HixlCSClientConnect failed, client_handle is 0xfffe58012370, timeout:33064 ms[FUNC:HixlCSClientConnect][FILE:hixl_cs.cc][LINE:219]

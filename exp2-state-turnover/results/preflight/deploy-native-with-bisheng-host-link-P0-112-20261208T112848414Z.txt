@@ -1,0 +1,87 @@
+f0ea53d3a3120030f9b1e785bac8a0cbfb8f39e475b9e6d8df380efaddf4e7f7  /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/bin/bisheng
+1cb33347c991d8ec143c0ba080ca126d9cc84167c4edea3e4953ff5865c5f60a  /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/tools/bisheng_compiler/bin/bisheng
+warning: overriding the module target triple with aarch64-unknown-linux-gnu [-Woverride-module]
+1 warning generated.
+native_runtime_host_ir_link_passed
+instance=P0 pid=77835 host=192.168.0.84 port=8100
+API server exited during startup
+(EngineCore pid=78097)            ^^^^^^^^^^^^^^^^
+(EngineCore pid=78097)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+(EngineCore pid=78097)     return self.__get_result()
+(EngineCore pid=78097)            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=78097)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+(EngineCore pid=78097)     raise self._exception
+(EngineCore pid=78097)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+(EngineCore pid=78097)     response = self.aggregate(self.get_response())
+(EngineCore pid=78097)                               ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=78097)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 437, in get_response
+(EngineCore pid=78097)     raise RuntimeError(
+(EngineCore pid=78097) RuntimeError: Worker failed with error 'Mooncake memory registration failed.', please check the stack trace above for the root cause
+(APIServer pid=77835) Traceback (most recent call last):
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/bin/vllm", line 10, in <module>
+(APIServer pid=77835)     sys.exit(main())
+(APIServer pid=77835)              ^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 97, in main
+(APIServer pid=77835)     args.dispatch_function(args)
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 153, in cmd
+(APIServer pid=77835)     uvloop.run(run_server(args))
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=77835)     return __asyncio.run(
+(APIServer pid=77835)            ^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 195, in run
+(APIServer pid=77835)     return runner.run(main)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=77835)     return self._loop.run_until_complete(task)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=77835)     return await main
+(APIServer pid=77835)            ^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+(APIServer pid=77835)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+(APIServer pid=77835)     async with build_async_engine_client(
+(APIServer pid=77835)                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=77835)     return await anext(self.gen)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 58, in build_async_engine_client
+(APIServer pid=77835)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=77835)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=77835)     return await anext(self.gen)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+(APIServer pid=77835)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=77835)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 226, in from_vllm_config
+(APIServer pid=77835)     return cls(
+(APIServer pid=77835)            ^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 160, in __init__
+(APIServer pid=77835)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=77835)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=77835)     return func(*args, **kwargs)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 163, in make_async_mp_client
+(APIServer pid=77835)     return AsyncMPClient(
+(APIServer pid=77835)            ^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=77835)     return func(*args, **kwargs)
+(APIServer pid=77835)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1060, in __init__
+(APIServer pid=77835)     super().__init__(
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 656, in __init__
+(APIServer pid=77835)     with launch_core_engines(
+(APIServer pid=77835)          ^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=77835)     next(self.gen)
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1240, in launch_core_engines
+(APIServer pid=77835)     wait_for_engine_startup(
+(APIServer pid=77835)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1320, in wait_for_engine_startup
+(APIServer pid=77835)     raise RuntimeError(
+(APIServer pid=77835) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+(APIServer pid=77835) [ERROR] 2026-12-08-11:32:10 (PID:77835, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

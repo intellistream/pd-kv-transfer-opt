@@ -1,0 +1,20 @@
+### Ascend protocol selection and config readers
+mooncake-transfer-engine/src/multi_transport.cpp:32:#ifdef USE_ASCEND_DIRECT
+mooncake-transfer-engine/src/multi_transport.cpp:35:#if defined(USE_ASCEND) && !defined(USE_ASCEND_DIRECT)
+mooncake-transfer-engine/src/multi_transport.cpp:331:#ifdef USE_ASCEND_DIRECT
+mooncake-transfer-engine/src/multi_transport.cpp:332:    else if (std::string(proto) == "ascend") {
+mooncake-transfer-engine/src/multi_transport.cpp:337:    else if (std::string(proto) == "ascend") {
+mooncake-transfer-engine/src/multi_transport.cpp:342:    else if (std::string(proto) == "ascend") {
+mooncake-transfer-engine/src/multi_transport.cpp:445:        proto = "ascend";
+mooncake-transfer-engine/src/multi_transport.cpp:479:        preferred_proto = "ascend";
+mooncake-transfer-engine/src/transport/ascend_transport/ascend_allocator.cpp:238:    if (protocol == "ascend") {
+mooncake-transfer-engine/src/transport/ascend_transport/hccl_transport/hccl_transport.cpp:328:    std::ifstream fin("/etc/hccn.conf");
+mooncake-transfer-engine/src/transport/ascend_transport/hccl_transport/hccl_transport.cpp:330:        LOG(ERROR) << "can't open conf 文件：/etc/hccn.conf";
+mooncake-transfer-engine/src/transport/ascend_transport/hccl_transport/hccl_transport.cpp:592:    desc->protocol = "ascend";
+mooncake-transfer-engine/src/transport/ascend_transport/CMakeLists.txt:12:if (USE_ASCEND_DIRECT OR USE_UBSHMEM)
+mooncake-transfer-engine/src/transport/ascend_transport/ascend_direct_transport/ascend_direct_transport.cpp:149:    desc->protocol = "ascend";
+mooncake-transfer-engine/src/transport/CMakeLists.txt:33:if (USE_ASCEND_DIRECT)
+mooncake-transfer-engine/src/transfer_engine_impl.cpp:207:        multi_transports_->installTransport("ascend", local_topology_);
+mooncake-transfer-engine/src/transfer_engine_impl.cpp:266:            multi_transports_->installTransport("ascend", local_topology_);
+### Accessible official driver configuration locations
+### Wheel dependencies and instructions

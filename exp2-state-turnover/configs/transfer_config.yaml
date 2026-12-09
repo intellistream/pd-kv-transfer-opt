@@ -1,0 +1,12 @@
+common:
+  kv_connector: MooncakeConnectorV1
+  kv_buffer_device: npu
+  kv_parallel_size: 1
+  kv_load_failure_policy: fail
+role:
+  prefill: {kv_role: kv_producer, kv_rank: 0}
+  decode: {kv_role: kv_consumer, kv_rank: 1}
+extra_config_parallelism_from_engine_cli: true
+expected_transport: ascend
+handshake: P2PHANDSHAKE
+read_failure_policy: fail

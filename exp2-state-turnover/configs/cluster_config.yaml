@@ -1,0 +1,10 @@
+topology: current_topology.yaml
+control_interface: bond1
+instances:
+  P0: {node: prefill, logical_devices: [1, 2], http_port: 8100, kv_port: 20000}
+  P1: {node: prefill, logical_devices: [0, 3], http_port: 8101, kv_port: 21000}
+  D0: {node: decode, logical_devices: [0, 1], http_port: 8200, kv_port: 22000}
+  D1: {node: decode, logical_devices: [2, 3], http_port: 8201, kv_port: 23000}
+pairs:
+  pair0: {prefill: P0, decode: D0, proxy_node: prefill, proxy_port: 8000}
+  pair1: {prefill: P1, decode: D1, proxy_node: prefill, proxy_port: 8001}

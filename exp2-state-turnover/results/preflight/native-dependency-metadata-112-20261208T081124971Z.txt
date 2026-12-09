@@ -1,0 +1,79 @@
+['vllm==0.10.1; extra == "vllm"', 'sphinx>=8.1.3; extra == "docs"', 'sphinx-copybutton; extra == "docs"', 'sphinx-rtd-theme; extra == "docs"', 'lm_eval[api,ifeval]==0.4.8; extra == "test"', 'pandas; extra == "test"', 'pytest; extra == "test"', 'sentence_transformers; extra == "test"', 'vllm==0.9.2; extra == "embedding"', 'protobuf==5.29.5; extra == "embedding"', 'rich; extra == "dynasor"', 'prompt_toolkit; extra == "dynasor"', 'pydantic; extra == "dynasor"', 'datasets; extra == "dynasor"', 'latex2sympy2; extra == "dynasor"', 'transformers; extra == "dynasor"', 'word2number; extra == "dynasor"']
+arctic_inference-0.1.1.tar.gz 36857e2fbe3ead34821a04be98dfab95086050c1e38199c8fdfe308234fdcf63
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "wheel",
+    "ninja",
+    "cmake>=3.12",
+    "nanobind==2.9.2",
+    # uv pip install vllm==0.9.1 --dry-run 2>&1 | grep protobuf | sed 's/^ + //'
+    "protobuf==5.29.5",
+    "grpcio-tools",
+    "torch == 2.7.0",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arctic_inference"
+version = "0.1.1"
+description = "Snowflake LLM inference library"
+
+[project.entry-points."vllm.general_plugins"]
+arctic_inference = "arctic_inference.vllm.plugin:arctic_inference_plugin"
+
+[tool.setuptools]
+packages = [
+    "arctic_inference",
+    "arctic_inference.common",
+    "arctic_inference.common.swiftkv",
+    "arctic_inference.dynasor",
+    "arctic_inference.op_builder",
+    "arctic_inference.suffix_decoding",
+    "arctic_inference.vllm",
+    "arctic_inference.vllm.swiftkv",
+    "arctic_inference.vllm.spec_dec",
+    "arctic_inference.embedding",
+    "arctic_inference.csrc",
+]
+
+[tool.setuptools.package-dir]
+"arctic_inference.csrc" = "csrc"
+
+[tool.setuptools.package-data]
+"arctic_inference.embedding" = ["arctic_inference/embedding/proto/*.proto"]
+
+[project.optional-dependencies]
+vllm = [
+    'vllm==0.10.1',
+]
+
+docs = [
+    "sphinx>=8.1.3",
+    "sphinx-copybutton",
+    "sphinx-rtd-theme",
+]
+
+test = [
+    "lm_eval[api,ifeval]==0.4.8",
+    "pandas",
+    "pytest",
+    "sentence_transformers"
+]
+
+embedding = [
+    "vllm==0.9.2",
+    # uv pip install vllm==0.9.2 --dry-run 2>&1 | grep protobuf | sed 's/^ + //'
+    "protobuf==5.29.5",
+]
+
+dynasor = [
+    "rich",
+    "prompt_toolkit",
+    "pydantic",
+    "datasets",
+    "latex2sympy2",
+    "transformers",
+    "word2number",
+
+### Git worktrees

@@ -1,0 +1,156 @@
+
+### identity
+host-192-168-0-6
+2026-12-08T07:30:50Z
+Linux 5.10.0-153.12.0.92.oe2203sp2.aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+VERSION_ID="22.04"
+Filesystem                                             Type     Size  Used Avail Use% Mounted on
+overlay                                                overlay  439G  343G   79G  82% /
+/dev/longhorn/pvc-a5acd655-82bf-4295-852e-1d87da09fa84 ext4      20G   49M   20G   1% /root
+/dev/sda2                                              ext4     439G  343G   79G  82% /models
+Cpus_allowed_list:	0-191
+Mems_allowed_list:	0-7
+cgroup_type=devices
+cgroup_type=cpu,cpuacct
+
+### allocation
+crw-rw-rw- 1 root root 511, 2 Dec  8 06:21 /dev/davinci2
+crw-rw-rw- 1 root root 511, 3 Dec  8 06:21 /dev/davinci3
+crw-rw-rw- 1 root root 511, 4 Dec  8 06:21 /dev/davinci4
+crw-rw-rw- 1 root root 511, 5 Dec  8 06:21 /dev/davinci5
+c 511:5 rw
+c 511:4 rw
+c 511:3 rw
+c 511:2 rw
+c 510:0 rw
+c 509:0 rw
+c 234:0 rw
+c 231:195 rwm
+c 231:194 rwm
+c 231:3 rwm
+c 231:2 rwm
+	NPU ID                         Chip ID                        Chip Logic ID                  Chip Name                     
+	2                              0                              0                              Ascend 910B2
+	2                              1                              -                              Mcu                           
+	3                              0                              1                              Ascend 910B2
+	3                              1                              -                              Mcu                           
+	4                              0                              2                              Ascend 910B2
+	4                              1                              -                              Mcu                           
+	5                              0                              3                              Ascend 910B2
+	5                              1                              -                              Mcu                           
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 91.3                 36                      0    / 0                |
+| 0                         | 0000:81:00.0  | 0                    0    / 0                3412 / 65536            |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 99.4                 39                      0    / 0                |
+| 0                         | 0000:82:00.0  | 0                    0    / 0                3416 / 65536            |
++===========================+===============+======================================================================+
+| 4     910B2               | OK            | 97.0                 42                      0    / 0                |
+| 0                         | 0000:01:00.0  | 0                    0    / 0                3416 / 65536            |
++===========================+===============+======================================================================+
+| 5     910B2               | OK            | 92.7                 43                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3412 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 4                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 5                                                                              |
++===========================+===============+======================================================================+
+	   NPU2       NPU3       NPU4       NPU5       CPU Affinity
+NPU2       X          HCCS       HCCS       HCCS       96-119
+NPU3       HCCS       X          HCCS       HCCS       96-119
+NPU4       HCCS       HCCS       X          HCCS       0-23
+NPU5       HCCS       HCCS       HCCS       X          0-23
+
+Legend:
+
+  X    = Self
+  SYS  = Path traversing PCIe and NUMA nodes. Nodes are connected through SMP, such as QPI, UPI.
+  PHB  = Path traversing PCIe and the PCIe host bridge of a CPU.
+  PIX  = Path traversing a single PCIe switch
+  PXB  = Path traversing multipul PCIe switches
+  HCCS = Connection traversing HCCS.
+  NA   = Unknown relationship.
+### RoCE and firmware physical card 2
+ipaddr:10.52.65.9
+netmask:255.255.255.0
+link status: UP
+	PCIe Bus Info                  : 0000:81:00.0
+	Firmware Version               : 9.0.0.9.220
+### RoCE and firmware physical card 3
+ipaddr:10.52.65.4
+netmask:255.255.255.0
+link status: UP
+	PCIe Bus Info                  : 0000:82:00.0
+	Firmware Version               : 9.0.0.9.220
+### RoCE and firmware physical card 4
+ipaddr:10.52.65.7
+netmask:255.255.255.0
+link status: UP
+	PCIe Bus Info                  : 0000:01:00.0
+	Firmware Version               : 9.0.0.9.220
+### RoCE and firmware physical card 5
+ipaddr:10.52.65.8
+netmask:255.255.255.0
+link status: UP
+	PCIe Bus Info                  : 0000:02:00.0
+	Firmware Version               : 9.0.0.9.220
+
+### runtime_candidates
+/usr/bin/python3
+/usr/bin/curl
+/usr/bin/wget
+present=/usr/local/Ascend
+absent=/usr/local/Ascend/ascend-toolkit/latest
+absent=/usr/local/Ascend/cann-9.1.0
+absent=/usr/local/python3.12.13/bin/python
+absent=/root/.local/bin/python3.12
+absent=/var/run/docker.sock
+absent=/run/containerd/containerd.sock
+Version=26.1.1
+ascendhal_version=7.35.23
+Innerversion=V100R001C10SPC009B220
+
+### python_and_model
+python /usr/bin/python3 3.10.12 /usr
+package torch None
+package torch_npu None
+package transformers None
+package tokenizers None
+package vllm None
+package vllm_ascend None
+package mooncake None
+model_config {"architectures": ["Qwen2ForCausalLM"], "dtype": null, "head_dim": null, "hidden_size": 5120, "max_position_embeddings": 32768, "model_type": "qwen2", "num_attention_heads": 40, "num_hidden_layers": 48, "num_key_value_heads": 8, "quantization_config": null, "rope_scaling": null, "torch_dtype": "bfloat16"}
+effective_head_dim 128
+metadata_file config.json 663 0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e
+metadata_file generation_config.json 242 ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9
+metadata_file merges.txt 1671839 599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3
+metadata_file model.safetensors.index.json 47472 46627f7a9e851d9cede6a7a4c49999082148ced9c22d2b9cfaaa5ba8b65dc68f
+bash: line 121: $'\r': command not found
+metadata_file tokenizer.json 7031645 c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+metadata_file tokenizer_config.json 7305 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+metadata_file vocab.json 2776833 ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+weight_shard model-00001-of-00008.safetensors 3885154816 07efbfa54c0421c411c00f77cd870b4d0762a4b329da78f646b115fed022dcbb
+weight_shard model-00002-of-00008.safetensors 3995327992 4b5444f16e24fc2983e181bbf1e71c60c92428261b859432bfbe0a8f036d70cc
+weight_shard model-00003-of-00008.safetensors 3995328080 7501946242571f8d6a2f70a9f0b50ab084013124b9d06671ee441b6496989741
+weight_shard model-00004-of-00008.safetensors 3995338432 889da504668b4dda2ca8b332955968a7dc6b1bec5d23ec7055e7a542f3a135b5
+weight_shard model-00005-of-00008.safetensors 3979624824 1891d5a19f02cb472ac73a4d2da9d3dad81acaa7709f026fbd71e05972be5a42
+weight_shard model-00006-of-00008.safetensors 3995328080 2ce7d7974c4fb24f85ec29a05a363c5160db938aa7ec50aa757438861e2b73b2
+weight_shard model-00007-of-00008.safetensors 3995328080 5890bde0f88caad9e60354eea0cf9b664006a7248514a1964d5afb5321656cda
+weight_shard model-00008-of-00008.safetensors 1698703696 c2939c46a4db9df2223bedc9c15477940967106b750143bb4a54b6ee1f5be172
+model_components {"headers_sha256": "4b334d76be23ff467573a8efdd462d87f3de6896be5b3d46ed8f17da59407752", "shards": 8, "size": 29540134000, "tensor_count": 579, "tensor_payload": {"BF16": 29540067328}}
+checkpoint_path /models/Qwen2.5-14B-Instruct
+
+EXP2_PREFLIGHT_END

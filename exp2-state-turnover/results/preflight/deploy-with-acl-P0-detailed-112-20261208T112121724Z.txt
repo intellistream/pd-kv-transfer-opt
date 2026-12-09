@@ -1,0 +1,36 @@
+Tue Dec  8 11:21:34 UTC 2026
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/triton/backends/ascend/utils.py", line 670, in _build_npu_ext
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944]     cxx = _get_cxx()
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944]           ^^^^^^^^^^
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/triton/backends/ascend/utils.py", line 655, in _get_cxx
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944]     raise RuntimeError("Failed to find C++ compiler")
+(Worker pid=74734) ERROR 12-08 11:21:07 [multiproc_executor.py:944] RuntimeError: Failed to find C++ compiler
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430] EngineCore failed to start.
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430] Traceback (most recent call last):
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1392, in run_engine_core
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     return func(*args, **kwargs)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1149, in __init__
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     super().__init__(
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 134, in __init__
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 116, in __init__
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     super().__init__(vllm_config)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     return func(*args, **kwargs)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 110, in __init__
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     self._init_executor()
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 214, in _init_executor
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 808, in wait_for_ready
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430]     raise e from None
+(EngineCore pid=74562) ERROR 12-08 11:21:12 [core.py:1430] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(EngineCore pid=74562) Traceback (most recent call last):
+(APIServer pid=74323) Traceback (most recent call last):
+(APIServer pid=74323) [ERROR] 2026-12-08-11:21:15 (PID:74323, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

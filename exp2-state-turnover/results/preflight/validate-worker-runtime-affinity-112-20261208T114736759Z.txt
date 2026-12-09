@@ -1,0 +1,18 @@
+Tue Dec  8 11:47:47 UTC 2026
+Topology from npu-smi
+	   NPU3       NPU4       NPU5       NPU6       CPU Affinity
+NPU3       X          HCCS       HCCS       HCCS       96-119
+NPU4       HCCS       X          HCCS       HCCS       0-23
+NPU5       HCCS       HCCS       X          HCCS       0-23
+NPU6       HCCS       HCCS       HCCS       X          48-71
+
+Legend:
+
+  X    = Self
+  SYS  = Path traversing PCIe and NUMA nodes. Nodes are connected through SMP, such as QPI, UPI.
+  PHB  = Path traversing PCIe and the PCIe host bridge of a CPU.
+  PIX  = Path traversing a single PCIe switch
+  PXB  = Path traversing multipul PCIe switches
+  HCCS = Connection traversing HCCS.
+  NA   = Unknown relationship.
+Current experiment worker affinity

@@ -1,0 +1,94 @@
+d4442d35e3e6676a46032b574c2cb7e3e0ed27352b132a71b4b2e519f5b79b16  cluster_config.yaml
+3c1790a60dd31d5a36e2ed7dc34262a7aa42bdae9627ce9e2724bca6352a0a03  current_topology.yaml
+b59e4e9d90850255da04d572bde411cda898f1dd9a01ab8f9413f89749b83e77  engine_config.yaml
+7a80793f14bf0ad23d0a4af78effb75dabe27b0aa0c3b2dcaf3468fdbe8f6e9e  measurement_config.yaml
+26f96014440a1ab4d82d14fabb87b69ac82f891c7f9e77bfa63867f71b0b6edd  transfer_config.yaml
+7f53d49d4376058319b868236d5deabc194455fa935bea317ca8b2cab6cbf360  workload_config.yaml
+INFO 12-08 11:34:07 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:34:07 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:34:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:34:08 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:34:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-08 11:34:23,125 - 33257 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.1.post1.dev103+ga67f6a5dd.empty: default 1
+INFO 12-08 11:34:27 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:34:27 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:34:28 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:34:28 [model.py:2031] Using max model len 32768
+INFO 12-08 11:34:28 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-08 11:34:28 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:34:28 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:34:28 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:34:28 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:34:28 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:34:28 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:34:28 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:34:28 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+INFO 12-08 11:34:28 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --enable-prompt-tokens-details --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --compilation-config '{\"cudagraph_mode\": \"FULL_DECODE_ONLY\"}' --host 192.168.0.6 --port 8200 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_consumer\", \"kv_rank\": 1, \"kv_port\": 22000, \"kv_ip\": \"192.168.0.6\", \"engine_id\": \"D0\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 0,
+      "smi_logical_id": 0,
+      "device_ip": "10.52.65.3",
+      "numa": 6
+    },
+    {
+      "physical_id": 1,
+      "smi_logical_id": 1,
+      "device_ip": "10.52.65.2",
+      "numa": 6
+    }
+  ],
+  "available_static_tcp_ports": [
+    8200,
+    22000,
+    22001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}
+INFO 12-08 11:34:53 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:34:53 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:34:53 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:34:54 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:34:54 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-08 11:35:09,217 - 33546 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.1.post1.dev103+ga67f6a5dd.empty: default 1
+INFO 12-08 11:35:13 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:35:14 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:35:14 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:35:14 [model.py:2031] Using max model len 32768
+INFO 12-08 11:35:14 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-08 11:35:14 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:35:15 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:35:15 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:35:15 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:35:15 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:35:15 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:35:15 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:35:15 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+INFO 12-08 11:35:15 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --enable-prompt-tokens-details --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --compilation-config '{\"cudagraph_mode\": \"FULL_DECODE_ONLY\"}' --host 192.168.0.6 --port 8201 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_consumer\", \"kv_rank\": 1, \"kv_port\": 23000, \"kv_ip\": \"192.168.0.6\", \"engine_id\": \"D1\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 2,
+      "smi_logical_id": 2,
+      "device_ip": "10.52.65.9",
+      "numa": 4
+    },
+    {
+      "physical_id": 7,
+      "smi_logical_id": 3,
+      "device_ip": "10.52.65.6",
+      "numa": 2
+    }
+  ],
+  "available_static_tcp_ports": [
+    8201,
+    23000,
+    23001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}

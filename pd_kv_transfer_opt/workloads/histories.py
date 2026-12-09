@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import PurePosixPath
 
 
-def request_histories(steps, history_mode="reasoning"):
+def request_histories(steps, history_mode="reasoning", *, unlinked_observations_as_tools=False):
     """Project observed messages/calls/results without inventing missing content."""
     if history_mode not in ("reasoning", "visible"):
         raise ValueError("Unknown historical reasoning policy")
@@ -43,6 +43,8 @@ def request_histories(steps, history_mode="reasoning"):
                     messages.append(
                         {"role": "tool", "tool_call_id": call_id, "content": content}
                     )
+                elif unlinked_observations_as_tools:
+                    messages.append({"role": "tool", "content": content})
                 else:
                     # Do not guess which command an unlabelled result belongs to.
                     messages.append({"role": "user", "content": content})

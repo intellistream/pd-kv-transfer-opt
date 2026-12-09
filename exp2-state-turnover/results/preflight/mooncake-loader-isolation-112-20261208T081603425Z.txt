@@ -1,0 +1,52 @@
+libascendcl.so
+dlopen_exit=0 libascendcl.so
+libcann_hixl.so
+dlopen_exit=0 libcann_hixl.so
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+dlopen_exit=1 ascend_transport.so
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/mooncake/libetcd_wrapper.so
+dlopen_exit=0 libetcd_wrapper.so
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: /var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/mooncake/ascend_transport.so: undefined symbol: _ZTIN8mooncake9TransportE
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/mooncake/libtransfer_engine.so
+corrupted size vs. prev_size
+timeout: the monitored command dumped core
+dlopen_exit=134 libtransfer_engine.so
+bash: line 7: 30894 Aborted                 timeout 15 python -uc 'import ctypes, sys; h=ctypes.CDLL(sys.argv[1]); print(h._name)' "$item"
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/mooncake/engine.so
+corrupted size vs. prev_size
+timeout: the monitored command dumped core
+bash: line 7: 30914 Aborted                 timeout 15 python -uc 'import ctypes, sys; h=ctypes.CDLL(sys.argv[1]); print(h._name)' "$item"
+dlopen_exit=134 engine.so
+module_exit=134
+bash: line 11: 30958 Aborted                 LD_DEBUG=files timeout 15 python -uc 'from mooncake.engine import TransferEngine; print(TransferEngine.__module__)' > "$base/mooncake-loader-output.txt" 2> "$base/mooncake-loader-files.txt"
+mooncake.engine
+     30959:	
+     30959:	closing file=/usr/local/Ascend/driver/lib64/driver/libascend_hal.so; direct_opencount=2
+     30959:	
+     30959:	calling fini: /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/lib64/libmetadef.so [0]
+     30959:	
+     30959:	
+     30959:	calling fini: /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/lib64/liberror_manager.so [0]
+     30959:	
+     30959:	
+     30959:	calling fini: /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/lib64/libascend_protobuf.so.3.13.0.0 [0]
+     30959:	
+     30959:	
+     30959:	calling fini: /usr/local/Ascend/driver/lib64/driver/libascend_hal.so [0]
+     30959:	
+     30959:	
+     30959:	calling fini: /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/lib64/libascend_watchdog.so [0]
+     30959:	
+     30959:	
+     30959:	calling fini: /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/lib64/libunified_dlog.so [0]
+     30959:	
+corrupted size vs. prev_size
+timeout: the monitored command dumped core
+
+### Mooncake release metadata
+v0.3.11.post1 main
+('mooncake_transfer_engine_npu-0.3.11.post1-cp312-cp312-manylinux_2_38_aarch64.whl', 235472675, 'sha256:9255585e82d79ce3373a0bed3220af1df9f9a6e313126dd628f1b3669d5586a6')

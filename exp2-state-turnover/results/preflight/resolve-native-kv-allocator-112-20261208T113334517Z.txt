@@ -1,0 +1,188 @@
+d4442d35e3e6676a46032b574c2cb7e3e0ed27352b132a71b4b2e519f5b79b16  cluster_config.yaml
+3c1790a60dd31d5a36e2ed7dc34262a7aa42bdae9627ce9e2724bca6352a0a03  current_topology.yaml
+b59e4e9d90850255da04d572bde411cda898f1dd9a01ab8f9413f89749b83e77  engine_config.yaml
+7a80793f14bf0ad23d0a4af78effb75dabe27b0aa0c3b2dcaf3468fdbe8f6e9e  measurement_config.yaml
+26f96014440a1ab4d82d14fabb87b69ac82f891c7f9e77bfa63867f71b0b6edd  transfer_config.yaml
+7f53d49d4376058319b868236d5deabc194455fa935bea317ca8b2cab6cbf360  workload_config.yaml
+INFO 12-08 11:34:07 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:34:07 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:34:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:34:07 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:34:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-08 11:34:22,601 - 79726 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.1.post1.dev103+ga67f6a5dd.empty: default 1
+INFO 12-08 11:34:27 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:34:27 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:34:28 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:34:28 [model.py:2031] Using max model len 32768
+INFO 12-08 11:34:28 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-08 11:34:28 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 11:34:28 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 11:34:28 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:34:28 [vllm.py:1596] Cudagraph is disabled under eager mode
+INFO 12-08 11:34:28 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:34:28 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:34:28 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:34:28 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:34:28 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:34:28 [platform.py:1091] Compilation disabled, using eager mode by default
+INFO 12-08 11:34:28 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:34:28 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+INFO 12-08 11:34:28 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --enable-prompt-tokens-details --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --enforce-eager --host 192.168.0.84 --port 8100 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_producer\", \"kv_rank\": 0, \"kv_port\": 20000, \"kv_ip\": \"192.168.0.84\", \"engine_id\": \"P0\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 4,
+      "smi_logical_id": 1,
+      "device_ip": "10.52.65.17",
+      "numa": 0
+    },
+    {
+      "physical_id": 5,
+      "smi_logical_id": 2,
+      "device_ip": "10.52.65.16",
+      "numa": 0
+    }
+  ],
+  "available_static_tcp_ports": [
+    8000,
+    8001,
+    8100,
+    20000,
+    20001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}
+INFO 12-08 11:34:52 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:34:52 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:34:52 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:34:53 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:34:53 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-08 11:35:07,645 - 79921 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.1.post1.dev103+ga67f6a5dd.empty: default 1
+INFO 12-08 11:35:12 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:35:12 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:35:13 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:35:13 [model.py:2031] Using max model len 32768
+INFO 12-08 11:35:13 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-08 11:35:13 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 11:35:13 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 11:35:13 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:35:13 [vllm.py:1596] Cudagraph is disabled under eager mode
+INFO 12-08 11:35:13 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:35:13 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:35:13 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:35:13 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:35:13 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:35:13 [platform.py:1091] Compilation disabled, using eager mode by default
+INFO 12-08 11:35:13 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:35:13 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+INFO 12-08 11:35:13 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --enable-prompt-tokens-details --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --enforce-eager --host 192.168.0.84 --port 8101 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_producer\", \"kv_rank\": 0, \"kv_port\": 21000, \"kv_ip\": \"192.168.0.84\", \"engine_id\": \"P1\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 3,
+      "smi_logical_id": 0,
+      "device_ip": "10.52.65.12",
+      "numa": 4
+    },
+    {
+      "physical_id": 6,
+      "smi_logical_id": 3,
+      "device_ip": "10.52.65.15",
+      "numa": 2
+    }
+  ],
+  "available_static_tcp_ports": [
+    8000,
+    8001,
+    8101,
+    21000,
+    21001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}
+instance=P0 pid=80160 host=192.168.0.84 port=8100
+HTTP /health 200
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12ce05800000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12ce3a700000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12ce6f600000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cea4500000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12ced9400000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf0e300000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf43200000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=80563) WARNING 12-08 11:37:59 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf78100000. Registration will use logical numel * element_size.
+I1208 11:37:59.766942 80563 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c5c0000000, length:42630905856, mem type:device, engine index:0
+(Worker_TP0 pid=80563) INFO 12-08 11:37:59 [mooncake_connector.py:310] KVCacheSendingThread started listening on path: tcp://192.168.0.84:20000. Thread: tp_rank=0, pp_rank=0, pcp_rank=0
+(Worker_TP1 pid=80564) INFO 12-08 11:38:02 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:02 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:02 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:02 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0 pid=80563) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:12 [kernel_warmup.py:33] penalties Triton warmup complete in 9.723s.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:12 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP1 pid=80564) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:12 [kernel_warmup.py:33] penalties Triton warmup complete in 9.724s.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:12 [kernel_warmup.py:49] Triton kernel warmup finished in 9.724s.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:12 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:12 [kernel_warmup.py:49] Triton kernel warmup finished in 9.726s.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:12 [worker.py:917] Free memory on device (60.55/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.73 GiB for peak activation, 0.48 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42477468160` (39.56 GiB) to fit into requested memory, or `--kv-cache-memory=48583305728` (45.25 GiB) to fully utilize NPU free memory. Current KV cache memory: 39.71 GiB. After warmup: torch reserved memory 53.86 GiB, torch allocated memory 53.73 GiB.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:12 [worker.py:917] Free memory on device (60.6/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.73 GiB for peak activation, 0.48 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42477177344` (39.56 GiB) to fit into requested memory, or `--kv-cache-memory=48641018368` (45.3 GiB) to fully utilize NPU free memory. Current KV cache memory: 39.71 GiB. After warmup: torch reserved memory 53.86 GiB, torch allocated memory 53.73 GiB.
+(Worker_TP1 pid=80564) INFO 12-08 11:38:14 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=1 visible_npus=[1, 2]
+(Worker_TP1 pid=80564) WARNING 12-08 11:38:14 [worker.py:935] Bind cpus failed in rank1: CPUs available in 'Cpus_allowed_list' conflict with NUMA affinity. Skip binding cpu.
+(Worker_TP0 pid=80563) INFO 12-08 11:38:14 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[1, 2]
+(Worker_TP0 pid=80563) WARNING 12-08 11:38:14 [worker.py:935] Bind cpus failed in rank0: CPUs available in 'Cpus_allowed_list' conflict with NUMA affinity. Skip binding cpu.
+(EngineCore pid=80376) INFO 12-08 11:38:14 [core.py:387] init engine (profile, create kv cache, warmup model) took 24.07 s
+(EngineCore pid=80376) INFO 12-08 11:38:14 [factory.py:62] Creating v1 connector with name: MooncakeConnector and engine_id: P0-4ecf82ff20a84b79a855c4d5cac6dec0
+(EngineCore pid=80376) INFO 12-08 11:38:14 [ascend_config.py:161] Dynamic EPLB is False
+(EngineCore pid=80376) INFO 12-08 11:38:14 [ascend_config.py:162] The number of redundant experts is 0
+(EngineCore pid=80376) INFO 12-08 11:38:14 [mooncake_connector.py:1738] Initializing Mooncake Scheduler P0-4ecf82ff20a84b79a855c4d5cac6dec0
+(EngineCore pid=80376) INFO 12-08 11:38:14 [preemption.py:135] Preemption policy initialized: policy=builtin enabled=False
+(EngineCore pid=80376) INFO 12-08 11:38:14 [batch_admission.py:144] Batch admission policy initialized: policy=builtin configured=False enabled=False
+(EngineCore pid=80376) INFO 12-08 11:38:14 [mooncake_connector.py:2091] MooncakeConnector set_xfer_handshake_metadata: worker_count=2, updated={'0': {'host': '192.168.0.84', 'engine_id': 'P0-4ecf82ff20a84b79a855c4d5cac6dec0', 'handshake_port': 20000}, '1': {'host': '192.168.0.84', 'engine_id': 'P0-4ecf82ff20a84b79a855c4d5cac6dec0', 'handshake_port': 20001}}, multi_nodes_meta_mapping={'0': {'host': '192.168.0.84', 'engine_id': 'P0-4ecf82ff20a84b79a855c4d5cac6dec0', 'handshake_port': 20000}, '1': {'host': '192.168.0.84', 'engine_id': 'P0-4ecf82ff20a84b79a855c4d5cac6dec0', 'handshake_port': 20001}}
+(EngineCore pid=80376) WARNING 12-08 11:38:15 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=80376) WARNING 12-08 11:38:15 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=80376) INFO 12-08 11:38:15 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=80376) INFO 12-08 11:38:15 [vllm.py:1596] Cudagraph is disabled under eager mode
+(EngineCore pid=80376) INFO 12-08 11:38:16 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=80376) INFO 12-08 11:38:16 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=80376) INFO 12-08 11:38:16 [platform.py:1091] Compilation disabled, using eager mode by default
+(EngineCore pid=80376) INFO 12-08 11:38:16 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=80376) INFO 12-08 11:38:16 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+(EngineCore pid=80376) INFO 12-08 11:38:16 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=80160) INFO 12-08 11:38:16 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=80160) INFO 12-08 11:38:16 [factories.py:83] Scale-out endpoints are disabled. Set VLLM_ENABLE_SCALE_OUT_ENDPOINTS=1 to enable them.
+(APIServer pid=80160) INFO 12-08 11:38:17 [hf.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=80160) WARNING 12-08 11:38:17 [model.py:1769] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=80160) INFO 12-08 11:38:17 [entry.py:139] Starting vLLM server on http://192.168.0.84:8100
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:61] Available routes are:
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /docs, Methods: HEAD, GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=80160) INFO 12-08 11:38:17 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=80160) INFO:     Started server process [80160]
+(APIServer pid=80160) INFO:     Waiting for application startup.
+(APIServer pid=80160) INFO:     Application startup complete.

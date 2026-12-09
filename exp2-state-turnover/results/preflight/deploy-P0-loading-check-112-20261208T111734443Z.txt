@@ -1,0 +1,56 @@
+Tue Dec  8 11:17:45 UTC 2026
+ERROR 12-08 11:17:19 [multiproc_executor.py:944]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/worker/worker.py", line 78, in <module>
+ERROR 12-08 11:17:19 [multiproc_executor.py:944]     from vllm_ascend.device_allocator.camem import CaMemAllocator
+ERROR 12-08 11:17:19 [multiproc_executor.py:944]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/device_allocator/camem.py", line 27, in <module>
+ERROR 12-08 11:17:19 [multiproc_executor.py:944]     from acl.rt import memcpy  # type: ignore # noqa: F401
+ERROR 12-08 11:17:19 [multiproc_executor.py:944]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-08 11:17:19 [multiproc_executor.py:944] ModuleNotFoundError: No module named 'acl'
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430] EngineCore failed to start.
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430] Traceback (most recent call last):
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1392, in run_engine_core
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     return func(*args, **kwargs)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1149, in __init__
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     super().__init__(
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 134, in __init__
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 116, in __init__
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     super().__init__(vllm_config)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     return func(*args, **kwargs)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 110, in __init__
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     self._init_executor()
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 214, in _init_executor
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 808, in wait_for_ready
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430]     raise e from None
+(EngineCore pid=73548) ERROR 12-08 11:17:22 [core.py:1430] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(EngineCore pid=73548) Traceback (most recent call last):
+(EngineCore pid=73548)     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=73548)   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 808, in wait_for_ready
+(EngineCore pid=73548) Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(APIServer pid=73346) Traceback (most recent call last):
+(APIServer pid=73346) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+(APIServer pid=73346) [ERROR] 2026-12-08-11:17:24 (PID:73346, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3414 / 65536            |
++===========================+===============+======================================================================+
+| 6     910B2               | OK            | 94.3                 40                      0    / 0                |
+| 0                         | 0000:41:00.0  | 0                    0    / 0                3412 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 4                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 5                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 6                                                                              |
++===========================+===============+======================================================================+

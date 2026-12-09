@@ -1,0 +1,43 @@
+Tue Dec  8 11:26:15 UTC 2026
+INFO 12-08 11:26:01 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:26:01 [ascend_config.py:162] The number of redundant experts is 0
+WARNING 12-08 11:26:01 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL gra
+INFO 12-08 11:26:02 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:26:02 [ascend_config.py:162] The number of redundant experts is 0
+(Worker pid=76353) INFO 12-08 11:26:03 [parallel_state.py:1798] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_1b278fbc71034163ae6474c2538820d0 backend=hccl
+(Worker pid=76352) INFO 12-08 11:26:04 [parallel_state.py:1798] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_1b278fbc71034163ae6474c2538820d0 backend=hccl
+(Worker pid=76352) INFO 12-08 11:26:04 [parallel_state.py:2142] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+[rank0]:[W1208 11:26:04.579163498 NPUCachingAllocator.cpp:177] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank1]:[W1208 11:26:04.579163538 NPUCachingAllocator.cpp:177] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+(Worker pid=76352) INFO 12-08 11:26:04 [platform.py:1380] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=76353) INFO 12-08 11:26:04 [platform.py:1380] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP0 pid=76352) INFO 12-08 11:26:04 [model_runner_v1.py:3945] Starting to load model /models/Qwen2.5-14B-Instruct...
+(Worker_TP1 pid=76353) INFO 12-08 11:26:05 [model_runner_v1.py:3945] Starting to load model /models/Qwen2.5-14B-Instruct...
+(Worker_TP0 pid=76352) INFO 12-08 11:26:05 [platform.py:1380] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP1 pid=76353) INFO 12-08 11:26:05 [platform.py:1380] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP0 pid=76352) INFO 12-08 11:26:06 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 27.51 GiB. Available RAM: 737.33 GiB.
+(Worker_TP0 pid=76352) INFO 12-08 11:26:06 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  12% Completed | 1/8 [00:00<00:03,  2.29it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  25% Completed | 2/8 [00:01<00:03,  1.73it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  38% Completed | 3/8 [00:01<00:03,  1.64it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  50% Completed | 4/8 [00:02<00:02,  1.62it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  62% Completed | 5/8 [00:03<00:01,  1.62it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  75% Completed | 6/8 [00:03<00:01,  1.62it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards:  88% Completed | 7/8 [00:04<00:00,  1.43it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:04<00:00,  1.66it/s]
+(Worker_TP0 pid=76352) 
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:04<00:00,  1.64it/s]
+(Worker_TP0 pid=76352) 
+(Worker_TP0 pid=76352) INFO 12-08 11:26:11 [default_loader.py:430] Loading weights took 4.93 seconds
+(Worker_TP0 pid=76352) INFO 12-08 11:26:12 [model_runner_v1.py:4032] Loading model weights took 13.7798 GB
+(Worker_TP0 pid=76352) INFO 12-08 11:26:12 [model_runner_v1.py:4085] Model runner load_model total time: 7.60 seconds

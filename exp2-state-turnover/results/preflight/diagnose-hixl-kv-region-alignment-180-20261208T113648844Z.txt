@@ -1,0 +1,38 @@
+INFO 12-08 11:37:21 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:37:21 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:37:21 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:37:21 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:37:22 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+[W1208 11:37:36.350993164 NPUCachingAllocator.cpp:177] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1208 11:37:37.950749 34716 transfer_engine_py.cpp:120] Using default malloc/free for protocol: ascend
+I1208 11:37:37.950858 34716 transfer_engine_impl.cpp:1046] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1208 11:37:37.950877 34716 transfer_engine_impl.cpp:116] Transfer Engine parseHostNameWithPort. server_name: 192.168.0.6 port: 12001
+I1208 11:37:37.950914 34716 transfer_engine_impl.cpp:183] Transfer Engine RPC using P2P handshake, listening on 192.168.0.6:15974
+I1208 11:37:37.951043 34716 ascend_direct_transport.cpp:118] install AscendDirectTransport for: 192.168.0.6:15974
+I1208 11:37:37.951067 34716 utils.cpp:189] [AscendTE] resolving link config, te is created for store=false, HCCL_INTRA_ROCE_ENABLE=(unset)
+I1208 11:37:37.951076 34716 utils.cpp:205] [AscendTE] resolved ASCEND_GLOBAL_RESOURCE_CONFIG (protocol_desc): (none)
+I1208 11:37:37.951081 34716 ascend_direct_transport.cpp:196] [AscendTE] init local segment, te is created for store=false, roce_mode=false, use_fabric_mem=false
+I1208 11:37:37.951112 34716 utils.cpp:270] Find available between 20700 and 20800
+I1208 11:37:37.951167 34716 transfer_executor_base.cpp:153] AutoConnect enabled by capability probe
+I1208 11:37:37.952432 34716 transfer_executor_base.cpp:221] Client-Server mode enabled, set LocalCommRes to {"version":"1.3"}
+I1208 11:37:37.952452 34716 transfer_executor_base.cpp:226] Set AutoConnect to: 1
+I1208 11:37:37.952461 34716 transfer_executor_base.cpp:257] [AscendTE] init adxl, te is created for store=false, GlobalResourceConfig unset.
+I1208 11:37:39.283429 34716 transfer_executor_base.cpp:285] Success to initialize adxl engine:192.168.0.6:20754, pid:34716
+region 0 42844815360 ({'location': {'id': 0, 'type': 1}, 'page_size': 2097152, 'rsv': [0, 0, 0, 0]}, 0)
+registration 0 0
+I1208 11:37:39.300330 34716 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c180000000, length:42844815360, mem type:device, engine index:0
+unregister 0
+region 114688 42844815360 ({'location': {'id': 0, 'type': 1}, 'page_size': 2097152, 'rsv': [0, 0, 0, 0]}, 0)
+E1208 11:37:39.327510 34716 transfer_executor_base.cpp:523] Register mem ret: 503900, errmsg: [PID: 34716] 2026-12-08-11:37:39.326.703 Invalid_Argument(EL0003): The argument is invalid.
+        Solution: Try again with a valid argument.
+TraceBack (most recent call last):
+        rtsIpcMemGetExportKey execution failed, reason=driver error:internal error[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:69]
+        Call endpoint->RegisterMem(mem_tag, *mem, ep_mem_handle) fail. Failed to register mem.[FUNC:RegisterMem][FILE:hixl_cs_server.cc][LINE:331]
+        Call server->RegisterMem(mem_tag, mem, mem_handle) fail. Failed to register server mem[FUNC:HixlCSServerRegMem][FILE:hixl_cs.cc][LINE:57]
+        Call HixlCSServerRegMem(server_handle_, nullptr, &hccl_mem, &mem_handle) fail. Failed to register mem, addr:0x12c18001c000, size:42844815360, type:0.[FUNC:RegisterMem][FILE:hixl_server.cc][LINE:131]
+        Call server_.RegisterMem(mem, type, mem_handle) fail. [HixlEngine] Failed to register mem, type:device, addr:0x12c18001c000, size:42844815360[FUNC:RegisterMem][FILE:hixl_engine.cc][LINE:112]
+        Call engine_->RegisterMem(ToHixlMemDesc(mem), static_cast<hixl::MemType>(type), mem_handle) fail. Failed to register mem[FUNC:RegisterMem][FILE:adxl_engine_impl.cc][LINE:123]
+        Failed to register mem, type:0, addr:0x12c18001c000, size:42844815360[FUNC:RegisterMem][FILE:adxl_engine_impl.cc][LINE:234]
+registration 114688 -1
+I1208 11:37:41.042340 34716 ascend_direct_transport.cpp:104] AscendDirectTransport destructor called

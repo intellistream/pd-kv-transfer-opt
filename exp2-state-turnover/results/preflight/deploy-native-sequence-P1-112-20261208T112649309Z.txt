@@ -1,0 +1,83 @@
+waiting_for_instance=P0
+instance=P1 pid=81920 host=192.168.0.84 port=8101
+HTTP /health 200
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:20 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cea4500000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:20 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12ced9400000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:20 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf0e300000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:20 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf43200000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:20 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3388, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf78100000. Registration will use logical numel * element_size.
+I1208 11:41:20.879792 82797 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c5c0000000, length:42630905856, mem type:device, engine index:0
+(Worker_TP0 pid=82797) INFO 12-08 11:41:20 [mooncake_connector.py:310] KVCacheSendingThread started listening on path: tcp://192.168.0.84:21000. Thread: tp_rank=0, pp_rank=0, pcp_rank=0
+(Worker_TP0 pid=82797) INFO 12-08 11:41:23 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:23 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:23 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:23 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+E1208 11:41:29.099095 83693 common.h:477] readString: too large length from socket: 8387229930220700999
+E1208 11:41:29.099893 83694 common.h:477] readString: too large length from socket: 8387229930220700999
+(Worker_TP0 pid=82797) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP0 pid=82797) ERROR 12-08 11:41:29 [mooncake_connector.py:407] Connection listener encountered exception during message processing. Exception type: ValidationError. Error: Expected `array`, got `int`. Context: Processing frames from socket. Check: Review message handling logic and socket state.
+(Worker_TP1 pid=82798) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:33 [kernel_warmup.py:33] penalties Triton warmup complete in 9.724s.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:33 [kernel_warmup.py:33] penalties Triton warmup complete in 9.724s.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:33 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:33 [kernel_warmup.py:49] Triton kernel warmup finished in 9.725s.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:33 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:33 [kernel_warmup.py:49] Triton kernel warmup finished in 9.725s.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:33 [worker.py:917] Free memory on device (60.61/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.73 GiB for peak activation, 0.48 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42477316608` (39.56 GiB) to fit into requested memory, or `--kv-cache-memory=48649357824` (45.31 GiB) to fully utilize NPU free memory. Current KV cache memory: 39.71 GiB. After warmup: torch reserved memory 53.86 GiB, torch allocated memory 53.73 GiB.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:33 [worker.py:917] Free memory on device (60.54/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.73 GiB for peak activation, 0.48 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42477402624` (39.56 GiB) to fit into requested memory, or `--kv-cache-memory=48579951104` (45.24 GiB) to fully utilize NPU free memory. Current KV cache memory: 39.71 GiB. After warmup: torch reserved memory 53.86 GiB, torch allocated memory 53.73 GiB.
+(Worker_TP1 pid=82798) INFO 12-08 11:41:35 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=1 visible_npus=[0, 3]
+(Worker_TP1 pid=82798) WARNING 12-08 11:41:35 [worker.py:935] Bind cpus failed in rank1: CPUs available in 'Cpus_allowed_list' conflict with NUMA affinity. Skip binding cpu.
+(Worker_TP0 pid=82797) INFO 12-08 11:41:35 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0, 3]
+(Worker_TP0 pid=82797) WARNING 12-08 11:41:35 [worker.py:935] Bind cpus failed in rank0: CPUs available in 'Cpus_allowed_list' conflict with NUMA affinity. Skip binding cpu.
+(EngineCore pid=82244) INFO 12-08 11:41:35 [core.py:387] init engine (profile, create kv cache, warmup model) took 28.44 s
+(EngineCore pid=82244) INFO 12-08 11:41:36 [factory.py:62] Creating v1 connector with name: MooncakeConnector and engine_id: P1-ce3ad81ea2f4400db2b74d93bdf9358f
+(EngineCore pid=82244) INFO 12-08 11:41:36 [ascend_config.py:161] Dynamic EPLB is False
+(EngineCore pid=82244) INFO 12-08 11:41:36 [ascend_config.py:162] The number of redundant experts is 0
+(EngineCore pid=82244) INFO 12-08 11:41:36 [mooncake_connector.py:1738] Initializing Mooncake Scheduler P1-ce3ad81ea2f4400db2b74d93bdf9358f
+(EngineCore pid=82244) INFO 12-08 11:41:36 [preemption.py:135] Preemption policy initialized: policy=builtin enabled=False
+(EngineCore pid=82244) INFO 12-08 11:41:36 [batch_admission.py:144] Batch admission policy initialized: policy=builtin configured=False enabled=False
+(EngineCore pid=82244) INFO 12-08 11:41:36 [mooncake_connector.py:2091] MooncakeConnector set_xfer_handshake_metadata: worker_count=2, updated={'0': {'host': '192.168.0.84', 'engine_id': 'P1-ce3ad81ea2f4400db2b74d93bdf9358f', 'handshake_port': 21000}, '1': {'host': '192.168.0.84', 'engine_id': 'P1-ce3ad81ea2f4400db2b74d93bdf9358f', 'handshake_port': 21001}}, multi_nodes_meta_mapping={'0': {'host': '192.168.0.84', 'engine_id': 'P1-ce3ad81ea2f4400db2b74d93bdf9358f', 'handshake_port': 21000}, '1': {'host': '192.168.0.84', 'engine_id': 'P1-ce3ad81ea2f4400db2b74d93bdf9358f', 'handshake_port': 21001}}
+(EngineCore pid=82244) WARNING 12-08 11:41:36 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=82244) WARNING 12-08 11:41:36 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=82244) INFO 12-08 11:41:36 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=82244) INFO 12-08 11:41:36 [vllm.py:1596] Cudagraph is disabled under eager mode
+(EngineCore pid=82244) INFO 12-08 11:41:37 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=82244) INFO 12-08 11:41:37 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=82244) INFO 12-08 11:41:37 [platform.py:1091] Compilation disabled, using eager mode by default
+(EngineCore pid=82244) INFO 12-08 11:41:37 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=82244) INFO 12-08 11:41:37 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+(EngineCore pid=82244) INFO 12-08 11:41:37 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=81920) INFO 12-08 11:41:37 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=81920) INFO 12-08 11:41:37 [factories.py:83] Scale-out endpoints are disabled. Set VLLM_ENABLE_SCALE_OUT_ENDPOINTS=1 to enable them.
+(APIServer pid=81920) INFO 12-08 11:41:38 [hf.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=81920) WARNING 12-08 11:41:38 [model.py:1769] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=81920) INFO 12-08 11:41:38 [entry.py:139] Starting vLLM server on http://192.168.0.84:8101
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:61] Available routes are:
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /docs, Methods: HEAD, GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=81920) INFO 12-08 11:41:38 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=81920) INFO:     Started server process [81920]
+(APIServer pid=81920) INFO:     Waiting for application startup.
+(APIServer pid=81920) INFO:     Application startup complete.

@@ -1,0 +1,110 @@
+### Current software and pinned Mooncake
+d3bf6f7607dd041bc4a08e7de4ac405267e5fa307d375889790278b49e5a1fda  /var/tmp/exp2-state-turnover-20261208/runtime/python-vendor-freeze.txt
+No broken requirements found.
+mooncake.engine
+corrupted size vs. prev_size
+timeout: the monitored command dumped core
+bash: line 166:  7637 Aborted                 timeout 30 python -uc 'from mooncake.engine import TransferEngine; print(TransferEngine.__module__)'
+pinned_mooncake_exit=134
+### Current NPU assignment, card mapping and TP2
+| No running processes found in NPU 3                                                                              |
+| No running processes found in NPU 4                                                                              |
+| No running processes found in NPU 5                                                                              |
+| No running processes found in NPU 6                                                                              |
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+{"python": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/bin/python", "modules": {"torch": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/__init__.py", "version": "2.13.0+cpu"}, "torch_npu": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch_npu/__init__.py", "version": "2.13.0rc1"}, "transformers": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/transformers/__init__.py", "version": "5.14.1"}}}
+[W1208 09:49:28.427801754 NPUCachingAllocator.cpp:177] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+{"user_id": 0, "logical_id": 0, "physical_id": 3, "affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191], "copy": "passed", "bf16": "passed"}
+{"user_id": 1, "logical_id": 1, "physical_id": 4, "affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191], "copy": "passed", "bf16": "passed"}
+{"user_id": 2, "logical_id": 2, "physical_id": 5, "affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191], "copy": "passed", "bf16": "passed"}
+{"user_id": 3, "logical_id": 3, "physical_id": 6, "affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191], "copy": "passed", "bf16": "passed"}
+| No running processes found in NPU 3                                                                              |
+| No running processes found in NPU 4                                                                              |
+| No running processes found in NPU 5                                                                              |
+| No running processes found in NPU 6                                                                              |
+tp2_pair=4,5 user_mask=1,2
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+<frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Traceback (most recent call last):
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py", line 88, in <module>
+    main()
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py", line 56, in main
+    logical, physical = ids_for(runtime, user_id)
+{"python": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/bin/python", "modules": {"torch": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/__init__.py", "version": "2.13.0+cpu"}, "torch_npu": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch_npu/__init__.py", "version": "2.13.0rc1"}, "transformers": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/transformers/__init__.py", "version": "5.14.1"}}}
+[ERROR] 2026-12-08-09:49:53 (PID:8003, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py", line 25, in ids_for
+    raise RuntimeError(f"{name} failed with ACL status {status}")
+RuntimeError: aclrtGetPhyDevIdByLogicDevId failed with ACL status 107001
+Traceback (most recent call last):
+{"python": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/bin/python", "modules": {"torch": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/__init__.py", "version": "2.13.0+cpu"}, "torch_npu": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch_npu/__init__.py", "version": "2.13.0rc1"}, "transformers": {"file": "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/transformers/__init__.py", "version": "5.14.1"}}}
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py", line 88, in <module>
+[ERROR] 2026-12-08-09:49:54 (PID:8002, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+    main()
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py", line 58, in main
+    raise RuntimeError(f"User device {user_id} maps to card {physical}, expected {args.physical_ids[user_id]}")
+RuntimeError: User device 0 maps to card 5, expected 4
+W1208 09:49:55.618000 7893 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 8002 closing signal SIGTERM
+E1208 09:49:55.835000 7893 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 1 (pid: 8003) of binary: /var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/run.py", line 1032, in <module>
+    main()
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/run.py", line 1028, in main
+    run(args)
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/run.py", line 1019, in run
+    elastic_launch(
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+[ERROR] 2026-12-08-09:49:55 (PID:7893, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+============================================================
+/var/tmp/exp2-state-turnover-20261208/runtime/validate_environment.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-08_09:49:55
+  host      : host-192-168-0-84
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 8002)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 8002
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-08_09:49:55
+  host      : host-192-168-0-84
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 8003) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

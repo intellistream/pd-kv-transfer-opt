@@ -17,6 +17,7 @@ from pd_kv_transfer_opt.common import read_json, write_json
 ROLES = ("P", "D")
 PROFILE_CONFIG = {"profiler": "torch", "torch_profiler_with_stack": False, "torch_profiler_with_memory": False}
 STORE_RANK_GIB_BY_TP = {2: 16, 4: 8}
+STORE_ALLOWED_RANK_GIB_BY_TP = {2: (16, 32, 64), 4: (8,)}
 STORE_LOCAL_OPTIONS = {
     "local_buffer_size": 32 * 1024**2,
     "preferred_segment": True,
@@ -29,10 +30,13 @@ def store_pool_options(config):
     rank_gib = STORE_RANK_GIB_BY_TP[tp_size]
     expected = {"global_segment_size": rank_gib * 1024**3, **STORE_LOCAL_OPTIONS}
     options = config.get("store_pool", expected)
+    allowed_sizes = tuple(size * 1024**3 for size in STORE_ALLOWED_RANK_GIB_BY_TP[tp_size])
     if (not isinstance(options, dict) or options.keys() != expected.keys()
+            or type(options["global_segment_size"]) is not int
+            or options["global_segment_size"] not in allowed_sizes
             or any(type(options[key]) is not type(value) or options[key] != value
-                   for key, value in expected.items())):
-        raise ValueError(f"store_pool must match the TP{tp_size} layout: {expected}")
+                   for key, value in STORE_LOCAL_OPTIONS.items())):
+        raise ValueError(f"store_pool must match the TP{tp_size} layout with a segment size in {allowed_sizes}")
     return options.copy()
 
 
@@ -73,6 +77,8 @@ def read_deployment(path):
             raise ValueError(f"Invalid or conflicting {role} ports.")
     if len(config["P"]["devices"][0]) != len(config["D"]["devices"][0]):
         raise ValueError("P and D must use the same TP size.")
+    if type(config.get("enable_expert_parallel", True)) is not bool:
+        raise ValueError("enable_expert_parallel must be a boolean when specified.")
     config["store_pool"] = store_pool_options(config)
     return config
 
@@ -97,7 +103,8 @@ def store_environment(store, run_dir):
 
 
 def model_commands(config, role, run_dir, *, observe=False, profile_decode_steps=False,
-                   decode_language_model_only=False, decode_native_profiler=False):
+                   decode_language_model_only=False, decode_native_profiler=False,
+                   profile_workers_only=False):
     local = config[role]
     tp_size = len(local["devices"][0])
     producer = role == "P"
@@ -129,7 +136,7 @@ def model_commands(config, role, run_dir, *, observe=False, profile_decode_steps
         argv = ["vllm", "serve", local["model_path"], "--host", local["host"], "--port", str(api_port),
                 "--api-server-count", str(config["api_server_count"]), "--served-model-name", config["model_name"],
                 "--dtype", "bfloat16", "--tensor-parallel-size", str(tp_size), "--data-parallel-size", "1",
-                "--enable-expert-parallel", "--distributed-executor-backend", "mp",
+                "--distributed-executor-backend", "mp",
                 "--max-model-len", "262144", "--max-num-seqs", str(local.get("max_num_seqs", 16)),
                 "--max-num-batched-tokens", str(local.get("max_num_batched_tokens", 4096)),
                 "--gpu-memory-utilization", str(local.get("gpu_memory_utilization", 0.8)),
@@ -137,13 +144,15 @@ def model_commands(config, role, run_dir, *, observe=False, profile_decode_steps
                 "--block-size", "128", "--mamba-cache-mode", "align",
                 "--additional-config", json.dumps(additional_config),
                 "--kv-transfer-config", json.dumps(transfer), "--compilation-config", json.dumps(graph)]
+        if config.get("enable_expert_parallel", True):
+            argv.append("--enable-expert-parallel")
         if "enable_prefix_caching" in local:
             argv.append("--enable-prefix-caching" if local["enable_prefix_caching"] else "--no-enable-prefix-caching")
         if decode_language_model_only:
             argv.append("--language-model-only")
         if observe or decode_native_profiler:
             profiler = dict(PROFILE_CONFIG, torch_profiler_dir=str(run_dir / "native-process-profile" / label))
-            if profile_decode_steps or decode_native_profiler:
+            if profile_decode_steps or decode_native_profiler or profile_workers_only:
                 profiler["ignore_frontend"] = True
             argv.extend(["--profiler-config", json.dumps(profiler)])
         cpu_sets = local.get("cpu_sets")
@@ -302,6 +311,8 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--observe", action="store_true", help="Enable method and NPU event observations for profiling runs.")
+    parser.add_argument("--profile-workers-only", action="store_true",
+                        help="Keep native profiling on model workers when multiple API processes are serving.")
     parser.add_argument("--observe-kv-io", action="store_true", help="Record Store I/O and KV handoffs without device profiling.")
     parser.add_argument("--profile-kv-lifetime", action="store_true",
                         help="Observe scheduler page demand and connector-owned page lifetimes.")
@@ -326,6 +337,8 @@ def main():
     config = read_deployment(args.config)
     run_dir = args.run_dir.resolve()
     observe = args.observe or args.same_head_kv
+    if args.profile_workers_only and not (observe or args.decode_native_profiler):
+        parser.error("--profile-workers-only requires --observe or --decode-native-profiler")
     if args.profile_decode_steps and (args.role != "D" or not (args.observe or args.decode_native_profiler)):
         parser.error("--profile-decode-steps requires --decode-native-profiler or --observe on D")
     if args.decode_step_stride < 1 or (args.decode_step_stride != 16 and not args.profile_decode_steps):
@@ -335,12 +348,15 @@ def main():
     store, commands = model_commands(config, args.role, run_dir, observe=observe,
                                     profile_decode_steps=args.profile_decode_steps,
                                     decode_language_model_only=args.decode_language_model_only,
-                                    decode_native_profiler=args.decode_native_profiler)
+                                    decode_native_profiler=args.decode_native_profiler,
+                                    profile_workers_only=args.profile_workers_only)
     state = {"run_id": args.run_id, "role": args.role, "instances": commands, "store_config": store,
              "store_pool_layout": store_pool_layout(config),
              "store_environment": store_environment(store, run_dir),
              "observations_enabled": observe, "decode_language_model_only": args.decode_language_model_only,
              "decode_native_profiler": args.decode_native_profiler}
+    if args.profile_workers_only:
+        state["profile_workers_only"] = True
     if args.profile_kv_lifetime:
         state["page_observations_enabled"] = True
     if args.observe_kv_io:

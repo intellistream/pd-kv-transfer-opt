@@ -1,0 +1,96 @@
+waiting_for_instance=P1
+instance=D0 pid=36136 host=192.168.0.6 port=8200
+HTTP /health 200
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:23 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3415, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cef6740000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:23 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3415, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf2bd00000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:23 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3415, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf612c0000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:23 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3415, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cf96880000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:23 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3415, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12cfcbe40000. Registration will use logical numel * element_size.
+I1208 11:45:23.254251 36634 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c600000000, length:42970644480, mem type:device, engine index:0
+(Worker_TP1 pid=36635) INFO 12-08 11:45:23 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:23 [kernel_warmup.py:41] Starting Triton kernel warmup.
+(Worker_TP1 pid=36635) INFO 12-08 11:45:23 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:23 [kernel_warmup.py:33] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP1 pid=36635) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP1 pid=36635) INFO 12-08 11:45:32 [kernel_warmup.py:33] penalties Triton warmup complete in 9.332s.
+(Worker_TP0 pid=36634) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. The compiler keeps AutoBlockify disabled for this kernel.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:32 [kernel_warmup.py:33] penalties Triton warmup complete in 9.332s.
+(Worker_TP1 pid=36635) INFO 12-08 11:45:32 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP1 pid=36635) INFO 12-08 11:45:32 [kernel_warmup.py:49] Triton kernel warmup finished in 9.332s.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:32 [kernel_warmup.py:33] rms Triton warmup complete in 0.000s.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:32 [kernel_warmup.py:49] Triton kernel warmup finished in 9.332s.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:32 [gpu_model_runner.py:6958] Rank 0: Torch profiler disabled for CUDA graph capture
+(Worker_TP0 pid=36634) 
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/11 [00:00<?, ?it/s]
+Capturing CUDA graphs (decode, FULL):   9%|▉         | 1/11 [00:00<00:04,  2.18it/s]
+Capturing CUDA graphs (decode, FULL):  18%|█▊        | 2/11 [00:00<00:03,  2.59it/s]
+Capturing CUDA graphs (decode, FULL):  27%|██▋       | 3/11 [00:01<00:02,  2.75it/s]
+Capturing CUDA graphs (decode, FULL):  36%|███▋      | 4/11 [00:01<00:02,  2.85it/s]
+Capturing CUDA graphs (decode, FULL):  45%|████▌     | 5/11 [00:01<00:02,  2.88it/s]
+Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 6/11 [00:02<00:01,  2.88it/s]
+Capturing CUDA graphs (decode, FULL):  64%|██████▎   | 7/11 [00:02<00:01,  2.76it/s]
+Capturing CUDA graphs (decode, FULL):  73%|███████▎  | 8/11 [00:02<00:01,  2.70it/s]
+Capturing CUDA graphs (decode, FULL):  82%|████████▏ | 9/11 [00:03<00:00,  2.74it/s]
+Capturing CUDA graphs (decode, FULL):  91%|█████████ | 10/11 [00:03<00:00,  2.83it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 11/11 [00:08<00:00,  1.89s/it]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 11/11 [00:08<00:00,  1.22it/s]
+(Worker_TP1 pid=36635) INFO 12-08 11:45:43 [worker.py:917] Free memory on device (60.61/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.41 GiB for peak activation, 0.48 GiB for non-torch memory, 0.38 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42414326784` (39.5 GiB) to fit into requested memory, or `--kv-cache-memory=48586376192` (45.25 GiB) to fully utilize NPU free memory. Current KV cache memory: 40.02 GiB. After warmup: torch reserved memory 54.39 GiB, torch allocated memory 54.05 GiB.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:43 [gpu_model_runner.py:7004] Graph capturing finished in 11 secs, took 0.37 GiB
+(Worker_TP0 pid=36634) INFO 12-08 11:45:43 [worker.py:917] Free memory on device (60.54/60.96 GiB) on startup. Desired GPU memory utilization is (0.9, 54.86 GiB). Actual usage: 13.94 GiB for weights, 0.41 GiB for peak activation, 0.48 GiB for non-torch memory, 0.37 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=42414711808` (39.5 GiB) to fit into requested memory, or `--kv-cache-memory=48517198848` (45.19 GiB) to fully utilize NPU free memory. Current KV cache memory: 40.02 GiB. After warmup: torch reserved memory 54.39 GiB, torch allocated memory 54.05 GiB.
+(Worker_TP1 pid=36635) INFO 12-08 11:45:44 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=1 visible_npus=[0, 1]
+(Worker_TP1 pid=36635) INFO 12-08 11:45:44 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP1 pid=36635) INFO 12-08 11:45:44 [cpu_binding.py:637] NPU1: main=[170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189]  acl=[190]  release=[[191]]
+(Worker_TP1 pid=36635) INFO 12-08 11:45:44 [cpu_binding.py:648] The 'migratepages' command is not available, skipping memory binding.
+(Worker_TP0 pid=36634) INFO 12-08 11:45:44 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0, 1]
+(Worker_TP0 pid=36634) INFO 12-08 11:45:44 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP0 pid=36634) INFO 12-08 11:45:44 [cpu_binding.py:637] NPU0: main=[146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165]  acl=[166]  release=[[167]]
+(Worker_TP0 pid=36634) INFO 12-08 11:45:44 [cpu_binding.py:648] The 'migratepages' command is not available, skipping memory binding.
+(Worker_TP0 pid=36634) WARNING 12-08 11:45:44 [cpu_binding.py:702] /proc/irq is not writable. If running in Docker, start the container with '--privileged=true'.
+(EngineCore pid=36405) INFO 12-08 11:45:44 [core.py:380] init engine (profile, create kv cache, warmup model) took 78.80 s (compilation: 48.49 s)
+(EngineCore pid=36405) INFO 12-08 11:45:45 [factory.py:62] Creating v1 connector with name: MooncakeConnector and engine_id: D0-7bfd401fac18457aa648d44f4ea1edfd
+(EngineCore pid=36405) INFO 12-08 11:45:45 [ascend_config.py:161] Dynamic EPLB is False
+(EngineCore pid=36405) INFO 12-08 11:45:45 [ascend_config.py:162] The number of redundant experts is 0
+(EngineCore pid=36405) INFO 12-08 11:45:45 [mooncake_connector.py:1738] Initializing Mooncake Scheduler D0-7bfd401fac18457aa648d44f4ea1edfd
+(EngineCore pid=36405) INFO 12-08 11:45:45 [preemption.py:135] Preemption policy initialized: policy=builtin enabled=False
+(EngineCore pid=36405) INFO 12-08 11:45:45 [batch_admission.py:144] Batch admission policy initialized: policy=builtin configured=False enabled=False
+(EngineCore pid=36405) INFO 12-08 11:45:45 [mooncake_connector.py:2091] MooncakeConnector set_xfer_handshake_metadata: worker_count=2, updated={'0': {'host': '192.168.0.6', 'engine_id': 'D0-7bfd401fac18457aa648d44f4ea1edfd', 'handshake_port': 22000}, '1': {'host': '192.168.0.6', 'engine_id': 'D0-7bfd401fac18457aa648d44f4ea1edfd', 'handshake_port': 22001}}, multi_nodes_meta_mapping={'0': {'host': '192.168.0.6', 'engine_id': 'D0-7bfd401fac18457aa648d44f4ea1edfd', 'handshake_port': 22000}, '1': {'host': '192.168.0.6', 'engine_id': 'D0-7bfd401fac18457aa648d44f4ea1edfd', 'handshake_port': 22001}}
+(EngineCore pid=36405) INFO 12-08 11:45:45 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=36405) INFO 12-08 11:45:46 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=36405) INFO 12-08 11:45:46 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=36405) INFO 12-08 11:45:46 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=36405) INFO 12-08 11:45:46 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:False
+(EngineCore pid=36405) INFO 12-08 11:45:46 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=36136) INFO 12-08 11:45:46 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=36136) INFO 12-08 11:45:47 [factories.py:83] Scale-out endpoints are disabled. Set VLLM_ENABLE_SCALE_OUT_ENDPOINTS=1 to enable them.
+(APIServer pid=36136) INFO 12-08 11:45:47 [hf.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=36136) WARNING 12-08 11:45:47 [model.py:1769] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=36136) INFO 12-08 11:45:47 [entry.py:139] Starting vLLM server on http://192.168.0.6:8200
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:61] Available routes are:
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=36136) INFO 12-08 11:45:47 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=36136) INFO:     Started server process [36136]
+(APIServer pid=36136) INFO:     Waiting for application startup.
+(APIServer pid=36136) INFO:     Application startup complete.

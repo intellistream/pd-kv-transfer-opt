@@ -1,0 +1,12 @@
+### Vendor setenv location and prefix
+/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/set_env.sh
+57:    local version_dirpath install_dirpath my_ld_library_path my_path driver_install_path_param dep_hal_path
+63:    version_dirpath="/usr/local/Ascend/cann-9.1.0"
+88:        driver_install_path_param="$(grep -iw driver_install_path_param $dep_info_file | cut --only-delimited -d"=" -f2-)"
+89:        if [ ! -z "${driver_install_path_param}" ]; then
+90:            my_path="${driver_install_path_param}/driver/lib64"
+119:    prepend_env "LD_LIBRARY_PATH" "$version_dirpath/lib64:$version_dirpath/lib64/plugin/opskernel:$version_dirpath/lib64/plugin/nnengine:$version_dirpath/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/$architecture:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver"
+130:    export ASCEND_HOME_PATH="$version_dirpath"
+before=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+after=/usr/local/Ascend/cann-9.1.0
+opp=/usr/local/Ascend/cann-9.1.0/opp
