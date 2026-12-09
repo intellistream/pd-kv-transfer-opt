@@ -28,7 +28,8 @@ METRICS = re.compile(
 
 
 class Replay:
-    def __init__(self, root, arm, workload, client, manifest, prompts):
+    def __init__(self, root, arm, workload, client, manifest, prompts, *,
+                 run_id="exp2-b-20261209-r1", reset_external=False):
         self.arm = arm
         self.client = client
         self.manifest = manifest
@@ -36,6 +37,8 @@ class Replay:
         self.params = workload["request"]
         self.timeout = workload["request_timeout_seconds"]
         self.endpoint = workload["api"]
+        self.run_id = run_id
+        self.reset_external = reset_external
         self.sequence = 0
         self.active = set()
         self.sent = {}
@@ -50,10 +53,12 @@ class Replay:
     async def reset(self):
         async def reset_one(name, url):
             for attempt in range(1, 16):
-                response = await self.client.post(url + "/reset_prefix_cache")
+                params = {"reset_external": "true"} if self.reset_external else None
+                response = await self.client.post(url + "/reset_prefix_cache", params=params)
                 response.raise_for_status()
                 result = response.json()
-                self.event("cache_reset", engine=name, result=result, attempt=attempt)
+                self.event("cache_reset", engine=name, result=result, attempt=attempt,
+                           reset_external=self.reset_external)
                 if result == {"success": True}:
                     return
                 await asyncio.sleep(2)
@@ -85,7 +90,7 @@ class Replay:
         phase = "measured" if now >= formal_start else "warmup"
         if self.arm == "smoke":
             phase = "smoke"
-        ident = (f"exp2-b-20261209-r1-{self.arm}-{pair}-{len(prompt)}-42-"
+        ident = (f"{self.run_id}-{self.arm}-{pair}-{len(prompt)}-42-"
                  f"{phase}-{self.sequence}")
         self.event(
             "sent", request_id=ident, session_id=sid, pair=pair, phase=phase, source_id=trace_id,
@@ -277,6 +282,8 @@ async def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("workload", type=Path, help="Frozen A.1 workload YAML")
     parser.add_argument("arm", choices=("smoke", "B1", "B2", "B3"))
+    parser.add_argument("--run-id", default="exp2-b-20261209-r1")
+    parser.add_argument("--reset-external", action="store_true")
     args = parser.parse_args()
     manifest = json.loads((args.root / "replay_manifest.json").read_bytes())
     archive = args.root / "prompt_ids.jsonl.zst"
@@ -296,7 +303,8 @@ async def main():
     result.mkdir(exist_ok=True)
     limits = httpx.Limits(max_connections=40, max_keepalive_connections=36)
     async with httpx.AsyncClient(trust_env=False, timeout=httpx.Timeout(30, read=600), limits=limits) as client:
-        replay = Replay(result, args.arm, workload, client, manifest, prompts)
+        replay = Replay(result, args.arm, workload, client, manifest, prompts,
+                        run_id=args.run_id, reset_external=args.reset_external)
         try:
             if args.arm == "smoke":
                 await replay.smoke()

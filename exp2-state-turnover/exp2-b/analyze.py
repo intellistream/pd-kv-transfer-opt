@@ -20,6 +20,8 @@ TRACE_FIELDS = {
     "cache_hit_tokens", "allocated", "rank_id", "batch_id", "device_duration_ms", "status",
     "transfer_id", "transfer_bytes", "prefill_block_ids", "decode_block_ids",
     "scheduled_tokens", "logical_hashes", "resident_beyond_contiguous_hit", "evicted_and_missing",
+    "connector", "selected_tokens", "instance_role",
+    "job_id", "direction", "remote_cache_tokens",
 }
 REQUEST_EVENTS = {
     "prefill_queue_enter", "prefill_scheduled", "prefill_forward_device_span",
@@ -29,6 +31,9 @@ REQUEST_EVENTS = {
     "decode_request_arrival", "decode_request_preempted", "transfer_queue_enter", "transfer_api_enter",
     "transfer_api_return",
     "prefill_kv_released", "decode_kv_released", "prefill_request_finished", "decode_request_finished",
+    "kv_load_selected", "prefill_wait_remote_kv_start", "prefill_kv_ready",
+    "dram_job_planned",
+    "proxy_request_arrival", "prefill_request_send", "prefill_response_received", "decode_request_send",
 }
 STAGES = ("p_queue_ms", "p_forward_ms", "remote_wait_ms", "d_allocation_ms",
           "d_queue_after_ready_ms", "d_forward_ms")
@@ -71,15 +76,18 @@ def read_trace(root):
     requests, pool = defaultdict(lambda: defaultdict(list)), defaultdict(list)
     identity = defaultdict(lambda: defaultdict(list))
     noncapacity = defaultdict(set)
+    dma_jobs = defaultdict(list)
     batches = defaultdict(dict)
-    translated = re.compile(r"^(exp2-b-20261209-r1-\w+-pair[01]-\d+-42-\w+-\d+)")
+    translated = re.compile(r"^(exp2-[bc]-\d{8}-r\d+-\w+-pair[01]-\d+-42-\w+-\d+)")
     for node, engines in LAYOUT.items():
         for engine in engines:
             events = (event for path in (root / "nodes" / node / engine / "trace").glob("events-*.jsonl")
                       for event in lines(path))
             for event in events:
                 kind = event["event_type"]
-                if kind.endswith("_pool_sample"):
+                if kind == "request_preempted" and event.get("instance_role") in ("prefill", "decode"):
+                    kind = f"{event['instance_role']}_{kind}"
+                if kind in ("prefill_pool_sample", "decode_pool_sample"):
                     pool[engine].append(event)
                 if kind.endswith("_pool_delta"):
                     evictions = 0
@@ -99,6 +107,8 @@ def read_trace(root):
                             "timestamp_wall_ns": event["timestamp_wall_ns"], "host_id": event["host_id"],
                         })
                 if kind in REQUEST_EVENTS:
+                    if kind == "dram_job_planned" and event["direction"] != "H2D":
+                        continue
                     request = event["request_id"].removeprefix("cmpl-")
                     match = translated.match(request)
                     if match:
@@ -107,6 +117,11 @@ def read_trace(root):
                         captured = requests[match[1]][kind]
                         if kind != "decode_scheduled" or not captured or requests[match[1]]["decode_request_preempted"]:
                             captured.append(compact)
+                if kind == "dram_dma_complete" and event["direction"] == "H2D":
+                    dma_jobs[engine, event["job_id"]].append({
+                        key: value for key, value in event.items()
+                        if key in TRACE_FIELDS and value is not None
+                    })
                 if kind.endswith("_forward_submit") and event.get("rank_id") == 0:
                     entry = batches[engine].setdefault(event["batch_id"], [{
                         "timestamp_wall_ns": event["timestamp_wall_ns"], "host_id": event["host_id"],
@@ -115,6 +130,10 @@ def read_trace(root):
     for physical_blocks in identity.values():
         for events in physical_blocks.values():
             events.sort()
+    for ident, by_event in requests.items():
+        for plan in by_event.get("dram_job_planned", ()):
+            name = ("P" if plan["instance_role"] == "prefill" else "D") + ident.split("-")[5][-1]
+            by_event["dram_load_complete"].extend(dma_jobs.get((name, plan["job_id"]), ()))
     return requests, pool, identity, batches, noncapacity
 
 
@@ -157,11 +176,36 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
         value = finished[field]
         return (value - finished["request_start_ns"]) / 1e6 if value is not None else None
 
+    def restore_windows(side):
+        key = "timestamp_monotonic_ns"
+        completed = defaultdict(list)
+        for event in trace.get("dram_load_complete", ()):
+            if event["instance_role"] == side:
+                completed[event["job_id"]].append(event)
+        begins = sorted(trace.get(f"{side}_wait_remote_kv_start", ()), key=lambda row: row[key])
+        ends = sorted(trace.get(f"{side}_kv_ready", ()), key=lambda row: row[key])
+        results = []
+        for start in begins:
+            ready = next((end for end in ends if end[key] >= start[key]), None)
+            if ready is None:
+                continue
+            ranks_ready = any({t["rank_id"] for t in events if start[key] <= t[key] <= ready[key]} == {0, 1}
+                              for events in completed.values())
+            if ranks_ready:
+                results.append((start, ready, start is begins[0]))
+        return results
+
     lookups = {side: first(f"{side}_block_lookup") for side in ("prefill", "decode")}
     dfirst = first("decode_scheduled")
     no_read_seen = (lookups["decode"] and not first("decode_wait_remote_kv_start")
                     and not first("transfer_api_enter"))
     dready = first("decode_kv_ready") or (dfirst if no_read_seen else None)
+    p_restores = restore_windows("prefill")
+    d_restores = restore_windows("decode")
+    p_dram_selected = bool(p_restores and p_restores[0][2])
+    d_dram_selected = bool(d_restores and d_restores[0][2])
+    p_dram_tokens = p_restores[0][0].get("remote_cache_tokens", 0) if p_dram_selected else 0
+    d_dram_tokens = d_restores[0][0].get("remote_cache_tokens", 0) if d_dram_selected else 0
     dalloc = [event for event in trace.get("decode_kv_allocation_complete", ()) if event.get("allocated")]
     dalloc = min(dalloc, key=lambda row: row["timestamp_monotonic_ns"], default=None)
     reads = [event for event in trace.get("transfer_api_return", ())
@@ -178,6 +222,9 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
     for name, lookup in ((prefill_name, p_lookup), (decode_name, d_lookup)):
         evicted[name] = {index for index in lookup["evicted_and_missing"]
                          if lookup["logical_hashes"][index] not in noncapacity[name]} if lookup else None
+    p_covered_tokens = (p_lookup["cache_hit_tokens"] if p_lookup else 0) + p_dram_tokens
+    p_recomputed_blocks = (sum(index * BLOCK >= p_covered_tokens for index in evicted[prefill_name])
+                           if p_lookup else None)
     byte_categories = Counter()
     if p_lookup and d_lookup and pmeta:
         prefix_positions = {logical: idx for idx, logical in enumerate(p_lookup["logical_hashes"])}
@@ -212,6 +259,19 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
     remote_wait = duration(first("decode_wait_remote_kv_start"), dready)
     if dready and dready is dfirst and remote_wait is None:
         remote_wait = 0.0
+    p_queue_start, p_queue_end = first("prefill_queue_enter"), first("prefill_scheduled")
+    p_queue = duration(p_queue_start, p_queue_end)
+    p_restore = sum(duration(a, b) for a, b, _ in p_restores) if p_restores else None
+    p_queue_other = p_queue
+    if p_dram_selected:
+        p_queue_other = None
+        if p_queue is not None and p_restore is not None:
+            p_restore_start, p_restore_end, _ = p_restores[0]
+            key = "timestamp_monotonic_ns"
+            overlap = min(p_queue_end[key], p_restore_end[key]) - max(p_queue_start[key], p_restore_start[key])
+            p_queue_other = p_queue - max(0, overlap) / 1e6
+    proxy_parts = (duration(first("proxy_request_arrival"), first("prefill_request_send")),
+                   duration(first("prefill_response_received"), first("decode_request_send")))
     exposed_read = None
     if None not in (duration(first("decode_wait_remote_kv_start"), start), duration(read_end, dready)):
         exposed_read = read_window
@@ -244,7 +304,8 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
         "ttft_ms": ttft, "ttst_ms": ttst, "e2e_ms": e2e,
         "tpot_ms": rate(e2e - ttft, finished["output_count"] - 1) if ttft is not None else None,
         "mean_itl_ms": mean(intervals) if intervals and completely_token_timed else None,
-        "p_queue_ms": duration(first("prefill_queue_enter"), first("prefill_scheduled")),
+        "p_queue_ms": p_queue, "p_queue_excluding_dram_ms": p_queue_other,
+        "proxy_ms": sum(proxy_parts) if None not in proxy_parts else None,
         "p_forward_ms": forwards("prefill"), "d_forward_ms": forwards("decode"),
         "d_allocation_ms": duration(first("decode_kv_allocation_start"), dalloc),
         "d_queue_after_ready_ms": duration(dready, dfirst),
@@ -253,7 +314,7 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
         "remote_wait_ms": remote_wait, "read_window_ms": read_window, "exposed_read_api_ms": exposed_read,
         "transfer_queue_ms": duration(first("transfer_queue_enter"), start),
         "rank_skew_ms": duration(min(reads, key=lambda row: row["timestamp_monotonic_ns"], default=None), read_end),
-        "payload_bytes": payload if reads or dready and dready is dfirst else None,
+        "payload_bytes": payload if reads or d_dram_selected or dready and dready is dfirst else None,
         "payload_gbps": rate(payload * 8 / 1e6, read_window),
         "successful_read_ranks": len({event.get("rank_id") for event in reads}),
         "state_share_ttft": rate(remote_wait, ttft), "state_share_ready": rate(remote_wait, ready),
@@ -261,12 +322,20 @@ def request_row(sent, finished, chunks, trace, clock, identity, noncapacity):
         "prefill_scheduled_tokens": sum(event["scheduled_tokens"] for event in trace.get("prefill_scheduled", ())),
         "p_hit_tokens": p_lookup["cache_hit_tokens"] if p_lookup else None,
         "d_hit_tokens": d_lookup["cache_hit_tokens"] if d_lookup else None,
+        "p_dram_hit_tokens": p_dram_tokens if p_lookup else None,
+        "d_dram_hit_tokens": d_dram_tokens if d_lookup else None,
+        "p_dram_wait_ms": p_restore,
+        "d_dram_wait_ms": sum(duration(a, b) for a, b, _ in d_restores) if d_restores else None,
+        "d_dram_after_first_ready_tokens": sum(a.get("remote_cache_tokens", 0) for a, _, initial in d_restores
+                                               if not initial),
+        "d_rdma_wait_ms": remote_wait if reads else None,
         "first_replayed_round": sent["rounds_index"] == 0,
         "reference_vs_generated_prefix_tokens": (
             max(0, sent["reference_context_lcp_tokens"] - sent["generated_context_lcp_tokens"])
             if None not in (sent["reference_context_lcp_tokens"], sent["generated_context_lcp_tokens"]) else None
         ),
         "p_evicted_revisited_blocks": len(evicted[prefill_name]) if p_lookup else None,
+        "p_evicted_recomputed_full_block_tokens": p_recomputed_blocks * BLOCK if p_lookup else None,
         "d_evicted_revisited_blocks": len(evicted[decode_name]) if d_lookup else None,
         "preemptions": sum(len(trace.get(f"{side}_request_preempted", ())) for side in ("prefill", "decode")),
         "resumes_after_preemption": resumes,
@@ -472,7 +541,9 @@ def cohort_evidence(run, rows, resources):
         result[f"{side}_requests_with_evicted_revisit"] = sum(
             (row[f"{side}_evicted_revisited_blocks"] or 0) > 0 for row in group
         )
-    result["observed_prefill_recomputed_tokens_after_eviction"] = result["p_evicted_revisited"] * BLOCK
+    result["observed_prefill_recomputed_tokens_after_eviction"] = sum(
+        row["p_evicted_recomputed_full_block_tokens"] or 0 for row in group
+    )
     result["engines"] = {}
     for engine in ("P0", "P1", "D0", "D1"):
         samples = [row for row in series if f"{engine}_capacity_blocks" in row]
