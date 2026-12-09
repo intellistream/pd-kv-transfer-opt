@@ -1,0 +1,77 @@
+Processing /var/tmp/exp2-state-turnover-20261208/runtime/native-wheelhouse/arctic_inference-0.1.1-cp312-cp312-linux_aarch64.whl
+Collecting cmake==3.31.6
+  Using cached cmake-3.31.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.3 kB)
+Collecting ninja
+  Using cached ninja-1.13.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (5.4 kB)
+Collecting setuptools==80.10.2
+  Using cached setuptools-80.10.2-py3-none-any.whl.metadata (6.6 kB)
+Collecting setuptools-scm>=8.0
+  Using cached setuptools_scm-10.3.4-py3-none-any.whl.metadata (6.7 kB)
+Collecting wheel
+  Using cached wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting googleapis-common-protos
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting vcs-versioning<3,>=2.5.0.dev0 (from setuptools-scm>=8.0)
+  Using cached vcs_versioning-2.6.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting packaging>=20 (from setuptools-scm>=8.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting protobuf<8.0.0,>=6.33.5 (from googleapis-common-protos)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl.metadata (595 bytes)
+Using cached cmake-3.31.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (27.2 MB)
+Using cached setuptools-80.10.2-py3-none-any.whl (1.1 MB)
+Using cached ninja-1.13.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (177 kB)
+Using cached setuptools_scm-10.3.4-py3-none-any.whl (33 kB)
+Using cached wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl (344 kB)
+Using cached vcs_versioning-2.6.0-py3-none-any.whl (123 kB)
+Installing collected packages: arctic-inference, setuptools, protobuf, packaging, ninja, cmake, wheel, vcs-versioning, googleapis-common-protos, setuptools-scm
+Successfully installed arctic-inference-0.1.1 cmake-3.31.6 googleapis-common-protos-1.76.0 ninja-1.13.2 packaging-26.4 protobuf-7.36.2 setuptools-80.10.2 setuptools-scm-10.3.4 vcs-versioning-2.6.0 wheel-0.48.0
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+ms-service-profiler 26.0.0 requires loguru, which is not installed.
+ms-service-profiler 26.0.0 requires matplotlib, which is not installed.
+ms-service-profiler 26.0.0 requires msguard, which is not installed.
+ms-service-profiler 26.0.0 requires openpyxl, which is not installed.
+ms-service-profiler 26.0.0 requires opentelemetry-exporter-otlp-proto-grpc==1.33.1, which is not installed.
+ms-service-profiler 26.0.0 requires opentelemetry-exporter-otlp-proto-http==1.33.1, which is not installed.
+ms-service-profiler 26.0.0 requires pandas~=2.2, but you have pandas 3.0.6 which is incompatible.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Processing /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [15 lines of output]
+      Traceback (most recent call last):
+        File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/setuptools/build_meta.py", line 378, in prepare_metadata_for_build_wheel
+          self.run_setup()
+        File "/var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+        File "<string>", line 33, in <module>
+      ModuleNotFoundError: No module named 'build_version'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> See above for output.
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

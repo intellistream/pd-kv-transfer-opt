@@ -1,0 +1,56 @@
+### official CANN candidate image manifest
+image_ref 9.1.0-910b-ubuntu22.04-py3.12 sha256:cfa76a9bcd84dd81c487d6d26edb8b95e2140525891009ccb6009e5cd2544d8e
+arm64_digest sha256:0033becbf14a72a2fcfd4614b242709184986652a3cd807cf3b7813aadb65116 sha256:0033becbf14a72a2fcfd4614b242709184986652a3cd807cf3b7813aadb65116
+layers 6 compressed_bytes 4641016981
+layer sha256:119d19e001bafa21919289095e1dbfac64f1e16d2469dd14c2d2a520039d26d9 27613184
+layer sha256:832ab0a8427e40b2911fff42fc9825b9d800475c7581518d2df1dd833c15d957 150902572
+layer sha256:ba284733d5f289b2722a450dbb872c03b9e4de91d45cac48654d796faee0e2a3 181526803
+layer sha256:5ce2f058f092e9bd6b371773ce68cafdb1acb577038dcbdf4798d8097661a687 4280972307
+layer sha256:cbad9efdb96d7cc102a3afa380c2bd912e1719fb36173021a21632901fa8e3d3 216
+layer sha256:f4cfc171c67ad97e95d06c9e39ff6892b48a64be355e1b0c45ad0142e80efb53 1899
+config_digest sha256:b7d6f920e86935cd55312fae4efa91c51b8dabca31c53d6897fccdb1cea7e208 arch arm64
+layer_action /bin/sh -c #(nop)  ARG RELEASE
+layer_action /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH
+layer_action /bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04
+layer_action /bin/sh -c #(nop) ADD file:a517741c956f6a7e4b7cb0efd9bc418ce3cc54eb49b5314080ff606a7430ac2a in / 
+layer_action /bin/sh -c #(nop)  CMD ["/bin/bash"]
+layer_action ENV PATH=/usr/local/python3.12.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+layer_action ENV LD_LIBRARY_PATH=/usr/local/python3.12.13/lib:
+layer_action ENV ASCEND_TOOLKIT_HOME=/usr/local/Ascend/cann-9.1.0
+layer_action ENV ASCEND_TOOLKIT_LATEST_HOME=/usr/local/Ascend/ascend-toolkit/latest
+layer_action ENV PYTHONPATH=/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+layer_action ENV PYTHONPATH=/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/op
+layer_action ENV PATH=/usr/local/Ascend/cann-9.1.0/bin:/usr/local/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/profiler/bin:/usr/local/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/usr/local/python3.12.13/
+layer_action ENV PATH=/usr/local/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/usr/local/Ascend/cann-9.1.0/tools/msobjdump:/usr/local/Ascend/cann-9.1.0/bin:/usr/local/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/too
+layer_action ENV PATH=/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/show_kernel
+layer_action ENV ASCEND_AICPU_PATH=/usr/local/Ascend/cann-9.1.0
+layer_action ENV ASCEND_OPP_PATH=/usr/local/Ascend/cann-9.1.0/opp
+layer_action ENV TOOLCHAIN_HOME=/usr/local/Ascend/cann-9.1.0/toolkit
+layer_action ENV ASCEND_HOME_PATH=/usr/local/Ascend/cann-9.1.0
+layer_action ENV CMAKE_PREFIX_PATH=/usr/local/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.1.0/lib64/cmake
+layer_action ENV ATB_HOME_PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1
+layer_action ENV LD_LIBRARY_PATH=/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest
+layer_action ENV LD_LIBRARY_PATH=/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64
+layer_action ENV LD_LIBRARY_PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/lat
+layer_action ENV LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/exa
+layer_action ENV LD_LIBRARY_PATH=/usr/local/Ascend/cann-9.1.0/lib64:/usr/local/Ascend/cann-9.1.0/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.1.0/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling:
+layer_action ENV PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compile
+layer_action ENV ATB_STREAM_SYNC_EVERY_KERNEL_ENABLE=0
+layer_action ENV ATB_STREAM_SYNC_EVERY_RUNNER_ENABLE=0
+layer_action ENV ATB_STREAM_SYNC_EVERY_OPERATION_ENABLE=0
+layer_action ENV ATB_OPSRUNNER_KERNEL_CACHE_LOCAL_COUNT=1
+layer_action ENV ATB_OPSRUNNER_KERNEL_CACHE_GLOABL_COUNT=5
+layer_action ENV ATB_WORKSPACE_MEM_ALLOC_ALG_TYPE=1
+layer_action ENV ATB_COMPARE_TILING_EVERY_KERNEL=0
+layer_action ENV ATB_SHARE_MEMORY_NAME_SUFFIX=
+layer_action ENV ATB_MATMUL_SHUFFLE_K_ENABLE=1
+layer_action ENV LCCL_DETERMINISTIC=0
+layer_action ENV LCCL_PARALLEL=0
+layer_action ENV ATB_CXX_ABI=1
+layer_action SHELL [/bin/bash -c]
+layer_action RUN /bin/bash -c apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y         apt-transport-https         ca-certificates         bash         libc6         libsqlite3-dev         gcc    
+layer_action COPY /usr/local/python3.12.13 /usr/local/python3.12.13 # buildkit
+layer_action COPY /usr/local/Ascend /usr/local/Ascend # buildkit
+layer_action COPY /etc/Ascend /etc/Ascend # buildkit
+layer_action RUN /bin/bash -c CANN_TOOLKIT_ENV_FILE="/usr/local/Ascend/ascend-toolkit/set_env.sh" &&     CANN_BISHENG_ENV_FILE="/usr/local/Ascend/cann-9.1.0/share/info/ascendnpu-ir/bin/set_env.sh" &&     CANN_NNAL_ENV_FILE="/usr/local/Ascend/n
+layer_action ENTRYPOINT ["/bin/bash" "-c" "    source /usr/local/Ascend/ascend-toolkit/set_env.sh &&     source /usr/local/Ascend/cann-9.1.0/share/info/ascendnpu-ir/bin/set_env.sh &&     source /usr/local/Ascend/nnal/atb/set_env.sh --cxx_abi=$

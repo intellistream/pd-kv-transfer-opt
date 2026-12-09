@@ -1,0 +1,55 @@
+(Worker_TP1 pid=55061) INFO 12-08 12:29:29 [caching.py:343] reconstructed serializable fn from standalone compile artifacts. num_artifacts=0 num_submods=0
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055] WorkerProc hit an exception.
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055] Traceback (most recent call last):
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1047, in _execute_worker_rpc
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     output = func(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]              ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return func(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/worker/worker.py", line 580, in determine_available_memory
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     self.model_runner.profile_run()
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/worker/model_runner_v1.py", line 3930, in profile_run
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     super().profile_run()
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6599, in profile_run
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     hidden_states, last_hidden_states = self._dummy_run(
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]                                         ^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return func(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/worker/model_runner_v1.py", line 3862, in _dummy_run
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     outputs = self._model_forward(
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]               ^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/worker/model_runner_v1.py", line 2992, in _model_forward
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     hidden_states = run_model()
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]                     ^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm_ascend/compilation/acl_graph.py", line 145, in __call__
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return self.runnable(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return self._call_impl(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return forward_call(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 506, in forward
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     hidden_states = self.model(
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]                     ^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 575, in __call__
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     output = self.aot_compiled_fn(self, *args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/torch/_dynamo/aot_compile.py", line 244, in __call__
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return self.fn(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 401, in forward
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     def forward(
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/compilation/caching.py", line 225, in __call__
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]     return self.optimized_call(*args, **kwargs)
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055]   File "<string>", line 5, in execution_fn
+(Worker_TP0 pid=55060) ERROR 12-08 12:29:29 [multiproc_executor.py:1055] TypeError: 'NoneType' object is not callable
+/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/bin/vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --enable-prompt-tokens-details --disable-uvicorn-access-log --additional-config '{"enable_cpu_binding": true}' --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY"}' --host 192.168.0.6 --port 8200 --kv-transfer-config '{"kv_connector": "MooncakeConnectorV1", "kv_buffer_device": "npu", "kv_parallel_size": 1, "kv_load_failure_policy": "fail", "kv_role": "kv_consumer", "kv_rank": 1, "kv_port": 22000, "kv_ip": "192.168.0.6", "engine_id": "D0", "kv_connector_extra_config": {"prefill": {"tp_size": 2, "dp_size": 1, "pp_size": 1}, "decode": {"tp_size": 2, "dp_size": 1, "pp_size": 1}}}'
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/D0/launch_commands.txt
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/D1/launch_commands.txt
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-isolated/profile-v2-D0-rank0
+/var/tmp/exp2-state-turnover-20261208/runtime/exp2-a1-config/evidence/rdma-validation-lbhnc-isolated/profile-D0-rank0

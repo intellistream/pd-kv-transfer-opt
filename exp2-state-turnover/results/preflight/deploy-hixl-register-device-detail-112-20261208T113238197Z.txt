@@ -1,0 +1,57 @@
+(Worker_TP0 pid=78290) WARNING 12-08 11:31:52 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3405, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12e00699c000. Registration will use logical numel * element_size.
+(Worker_TP0 pid=78290) WARNING 12-08 11:31:52 [utils.py:380] Mooncake register_buffer got a non-contiguous KV cache tensor: shape=(3405, 2, 128, 512), dtype=torch.bfloat16, data_ptr=0x12e03bcdc000. Registration will use logical numel * element_size.
+E1208 11:31:52.457203 78290 transfer_executor_base.cpp:523] Register mem ret: 503900, errmsg: [PID: 78290] 2026-12-08-11:31:52.456.456 Invalid_Argument(EL0003): The argument is invalid.
+        Solution: Try again with a valid argument.
+TraceBack (most recent call last):
+        rtsIpcMemGetExportKey execution failed, reason=driver error:internal error[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:69]
+        Call endpoint->RegisterMem(mem_tag, *mem, ep_mem_handle) fail. Failed to register mem.[FUNC:RegisterMem][FILE:hixl_cs_server.cc][LINE:331]
+        Call server->RegisterMem(mem_tag, mem, mem_handle) fail. Failed to register server mem[FUNC:HixlCSServerRegMem][FILE:hixl_cs.cc][LINE:57]
+        Call HixlCSServerRegMem(server_handle_, nullptr, &hccl_mem, &mem_handle) fail. Failed to register mem, addr:0x12d67741c000, size:42844815360, type:0.[FUNC:RegisterMem][FILE:hixl_server.cc][LINE:131]
+        Call server_.RegisterMem(mem, type, mem_handle) fail. [HixlEngine] Failed to register mem, type:device, addr:0x12d67741c000, size:42844815360[FUNC:RegisterMem][FILE:hixl_engine.cc][LINE:112]
+        Call engine_->RegisterMem(ToHixlMemDesc(mem), static_cast<hixl::MemType>(type), mem_handle) fail. Failed to register mem[FUNC:RegisterMem][FILE:adxl_engine_impl.cc][LINE:123]
+        Failed to register mem, type:0, addr:0x12d67741c000, size:42844815360[FUNC:RegisterMem][FILE:adxl_engine_impl.cc][LINE:234]
+(Worker_TP0 pid=78290) ERROR 12-08 11:31:52 [multiproc_executor.py:1055] WorkerProc hit an exception.
+(Worker_TP0 pid=78290) ERROR 12-08 11:31:52 [multiproc_executor.py:1055] Traceback (most recent call last):
+(Worker_TP0 pid=78290) ERROR 12-08 11:31:52 [multiproc_executor.py:1055]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1047, in _execute_worker_rpc
+(Worker_TP0 pid=78290) ERROR 12-08 11:31:52 [multiproc_executor.py:1055]     output = func(*args, **kwargs)
+(Worker_TP0 pid=78290) ERROR 12-08 11:31:52 [multiproc_executor.py:1055]              ^^^^^^^^^^^^^^^^^^^^^
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.097 [endpoint.cc:159][HIXL] 78290 RegisterMem: ErrorNo: 503900 HcommMemReg failed, hccl_ret 15
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.125 [hixl_cs_server.cc:331][HIXL] 78290 RegisterMem: ErrorNo: 503900 Failed to register mem.
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.142 [hixl_cs.cc:57][HIXL] 78290 HixlCSServerRegMem: ErrorNo: 503900 Failed to register server mem
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.155 [hixl_server.cc:131][HIXL] 78290 RegisterMem: ErrorNo: 503900 Failed to register mem, addr:0x12d67741c000, size:42844815360, type:0.
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.168 [hixl_engine.cc:112][HIXL] 78290 RegisterMem: ErrorNo: 503900 [HixlEngine] Failed to register mem, type:device, addr:0x12d67741c000, size:42844815360
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.185 [adxl_engine_impl.cc:123][HIXL] 78290 RegisterMem: ErrorNo: 503900 Failed to register mem
+[ERROR] GE(78290,):2026-12-08-11:31:52.457.195 [adxl_engine_impl.cc:234][HIXL] 78290 RegisterMem: ErrorNo: 503900 Failed to register mem, type:0, addr:0x12d67741c000, size:42844815360
+[INFO] TDT(78290,):2026-12-08-11:31:23.555.523 [process_mode_manager.cpp:159][OpenProcess][tid:78290] [ProcessModeManager] deviceId[1] sessionId[1] rankSize[0], wait subprocess start response
+[INFO] TDT(78290,):2026-12-08-11:31:23.757.143 [stub_process_mode_nowin.cpp:22][ProcessQueueForAdc][tid:78290] [TsdClient] it is unnecessary for current mode[0] to grant queue auth to aicpusd
+[INFO] TDT(78290,):2026-12-08-11:31:23.757.152 [process_mode_manager.cpp:197][OpenProcess][tid:78290] [TsdClient][deviceId=1] [sessionId=1] start hccp and computer process success,whole process spent time as follows:phase1:[4]ms load sink package config to device,phase2:[0]ms load opkernel to device,phase3:[167]ms load sink package to device,phase4:[0]ms send open message to device,phase5:[201]ms receive open message to device,phase6:[0]ms process for adc on host,whole duration:[373]ms
+[INFO] DRV(78290,):2026-12-08-11:31:23.761.360 [devmm_svm.c:212][ascend][curpid:78290,78290][drv][devmm][devmm_set_device_info]Device info. (devid=1; dvpp_size=17179869184; support_bar_mem=1; support_dev_read_only=1; support_dev_mem_map_host=1; support_bar_huge_mem=1; allocated_by_malloc=0; host_rw_dev_ro=1)
+[INFO] TDT(78290,):2026-12-08-11:31:23.762.756 [process_mode_manager.cpp:1075][CapabilityGet][tid:78290] [ProcessModeManager] enter into CapabilityGet process deviceId[1] type[0].
+[INFO] TDT(78290,):2026-12-08-11:31:23.762.810 [process_mode_manager.cpp:1098][CapabilityGet][tid:78290] [TsdClient][deviceId=1] [sessionId=1] [type=0]send capability successfully.
+[INFO] TDT(78290,):2026-12-08-11:31:23.763.318 [process_mode_msg_parse.cpp:262][PidQosMsgProc][tid:78290] [TsdClient] PidQosMsgProc recvMsg realDeviceId[1] msgType[39] localDevId[1] rspCode[0],pidqos[1]
+[INFO] TDT(78290,):2026-12-08-11:31:23.763.324 [process_mode_manager.cpp:1103][CapabilityGet][tid:78290] [TsdClient][logicDeviceId_=1][type=0][pidQos=1][ret=0]recv capability response finished.
+[INFO] HCCL(78290,):2026-12-08-11:31:38.836.143 [externalinput.cc:651] [78290][HCCL_ENV] HCCL_INTRA_PCIE_ENABLE set by default to [1], HCCL_INTRA_ROCE_ENABLE set by default to [0]
+[WARNING] HCCL(78290,):2026-12-08-11:31:38.836.493 [env_config.cc:292] [78290][HCCL_ENV] HCCL_HOST_SOCKET_PORT_RANGE is not set. Multi-process will not be supported!
+[WARNING] HCCL(78290,):2026-12-08-11:31:38.836.500 [env_config.cc:296] [78290][HCCL_ENV] HCCL_NPU_SOCKET_PORT_RANGE is not set. Multi-process will not be supported!
+[INFO] TDT(78290,):2026-12-08-11:31:38.848.552 [process_mode_manager.cpp:1075][CapabilityGet][tid:78290] [ProcessModeManager] enter into CapabilityGet process deviceId[1] type[6].
+[INFO] TDT(78290,):2026-12-08-11:31:38.848.572 [process_mode_manager.cpp:1578][ProcessOpenSubProc][tid:78290] enter into ProcessOpenSubProc subtype:0
+[INFO] TDT(78290,):2026-12-08-11:31:38.848.590 [process_mode_manager.cpp:1825][GetAscendLatestIntallPath][tid:78290] latest install path:/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+[INFO] TDT(78290,):2026-12-08-11:31:38.848.595 [process_mode_manager.cpp:1532][ConstructCommonOpenMsg][tid:78290] runtimePkgPath:/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+[INFO] TDT(78290,):2026-12-08-11:31:39.692.273 [process_mode_manager.cpp:1605][ProcessOpenSubProc][tid:78290] OpenSubProc success type:0, pid:24255
+[INFO] TDT(78290,):2026-12-08-11:31:39.774.324 [process_mode_manager.cpp:1075][CapabilityGet][tid:78290] [ProcessModeManager] enter into CapabilityGet process deviceId[1] type[6].
+[INFO] TDT(78290,):2026-12-08-11:31:39.774.573 [process_mode_manager.cpp:1830][ProcessCloseSubProcList][tid:78290] enter ExecuteClosePidList cnt:1, tsdSupportLevel_:1023
+[INFO] TDT(78290,):2026-12-08-11:31:39.950.153 [process_mode_manager.cpp:1904][ExecuteClosePidList][tid:78290] leave ExecuteClosePidList startindex:0, cnt:1
+[INFO] TDT(78290,):2026-12-08-11:31:39.950.160 [process_mode_manager.cpp:1864][ProcessCloseSubProcList][tid:78290] ExecuteClosePidList success reserveCnt:1
+[INFO] TDT(78290,):2026-12-08-11:31:39.951.701 [process_mode_manager.cpp:1075][CapabilityGet][tid:78290] [ProcessModeManager] enter into CapabilityGet process deviceId[1] type[6].
+[INFO] TDT(78290,):2026-12-08-11:31:39.951.718 [process_mode_manager.cpp:1578][ProcessOpenSubProc][tid:78290] enter into ProcessOpenSubProc subtype:0
+[INFO] TDT(78290,):2026-12-08-11:31:39.951.734 [process_mode_manager.cpp:1825][GetAscendLatestIntallPath][tid:78290] latest install path:/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+[INFO] TDT(78290,):2026-12-08-11:31:39.951.738 [process_mode_manager.cpp:1532][ConstructCommonOpenMsg][tid:78290] runtimePkgPath:/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+[INFO] TDT(78290,):2026-12-08-11:31:40.838.845 [process_mode_manager.cpp:1605][ProcessOpenSubProc][tid:78290] OpenSubProc success type:0, pid:24293
+[INFO] DRV(78290,):2026-12-08-11:31:49.937.630 [dms_fault.c:649][ascend][curpid:78290,78290][drv][devmng][halSensorNodeRegister]Sensor node register success. (devid=1; name=roce_ra_78290; NodeType=1551; SensorType=195; AssertEventMask=0x100; DeassertEventMask=0x0)
+[INFO] HCCL(78290,):2026-12-08-11:31:50.409.497 [stream.cc:209] [78290][HCCL_TRACE]StreamDestroy, streamPtr[0xaaab24509548], stream id[195]
+[INFO] GE(78290,):2026-12-08-11:31:50.739.787 [hixl_cs_server.cc:311][HIXL] 78290 RegisterMem:[HixlServer] register mem start, addr:0x12c102bfa000, size:8, type:0
+[INFO] GE(78290,):2026-12-08-11:31:50.740.273 [hixl_cs_server.cc:341][HIXL] 78290 RegisterMem:[HixlServer] register mem success, addr:0x12c102bfa000, size:8, type:0, handle:0xaaab2b46e7f0
+[INFO] GE(78290,):2026-12-08-11:31:52.424.151 [hixl_cs_server.cc:311][HIXL] 78290 RegisterMem:[HixlServer] register mem start, addr:0x12d67741c000, size:42844815360, type:0
+[INFO] ASCENDCL(78290,):2026-12-08-11:31:53.909.768 [resource_statistics.cpp:113]78290 TraverseStatistics: The ResourceType:ACL_STATISTICS_CREATE_DESTROY_ALLOCATOR_DESC, applyTotal = 0, applySucc = 0, releaseTotal = 0, releaseSucc = 0
+[INFO] ASCENDCL(78290,):2026-12-08-11:31:53.909.771 [resource_statistics.cpp:113]78290 TraverseStatistics: The ResourceType:ACL_STATISTICS_CREATE_DESTROY_ALLOCATOR_BINARY_DESC, applyTotal = 0, applySucc = 0, releaseTotal = 0, releaseSucc = 0
+memlock=65536

@@ -1,0 +1,33 @@
+observed_date: '2026-12-08'
+phase: environment_validation
+deployment_frozen: false
+control_interface: bond1
+nodes:
+  prefill:
+    workspace: myc/shengxiang-112
+    host_ip: 192.168.0.84
+    hccn_conf_read_only: true
+    cards:
+      - {physical_id: 3, smi_logical_id: 0, device_ip: 10.52.65.12, numa: 4}
+      - {physical_id: 4, smi_logical_id: 1, device_ip: 10.52.65.17, numa: 0}
+      - {physical_id: 5, smi_logical_id: 2, device_ip: 10.52.65.16, numa: 0}
+      - {physical_id: 6, smi_logical_id: 3, device_ip: 10.52.65.15, numa: 2}
+  decode:
+    workspace: myc/shengxiang-180
+    host_ip: 192.168.0.6
+    hccn_conf_read_only: true
+    cards:
+      - {physical_id: 0, smi_logical_id: 0, device_ip: 10.52.65.3, numa: 6}
+      - {physical_id: 1, smi_logical_id: 1, device_ip: 10.52.65.2, numa: 6}
+      - {physical_id: 2, smi_logical_id: 2, device_ip: 10.52.65.9, numa: 4}
+      - {physical_id: 7, smi_logical_id: 3, device_ip: 10.52.65.6, numa: 2}
+rank_pairs:
+  - {prefill_instance: P0, decode_instance: D0, rank: 0, prefill_physical_id: 4, decode_physical_id: 0}
+  - {prefill_instance: P0, decode_instance: D0, rank: 1, prefill_physical_id: 5, decode_physical_id: 1}
+  - {prefill_instance: P1, decode_instance: D1, rank: 0, prefill_physical_id: 3, decode_physical_id: 2}
+  - {prefill_instance: P1, decode_instance: D1, rank: 1, prefill_physical_id: 6, decode_physical_id: 7}
+device_ip_probe:
+  directions: 8
+  sent: 24
+  received: 24
+  device_rdma_payload_verified: false

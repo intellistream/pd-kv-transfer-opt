@@ -1,0 +1,24 @@
+      --application                     <Optional> Specify application path, considering the risk of privilege escalation, please pay attention to
+						   the group of the application and confirm whether it is the same as the user currently.
+						   The default value is task-based in AI task mode, sample-based in system mode.
+      --sys-period                      <Optional> Set total sampling period of system profiling in seconds.
+      --sys-devices                     <Optional> Specify the profiling scope by device ID when collect sys profiling.The value is all or ID list (split with ',').
+      --sys-hardware-mem                <Optional> LLC, DDR, HBM acquisition switch, optional on / off, the default value is off.
+      --sys-hardware-mem-freq           <Optional> LLC, DDR, HBM acquisition frequency, range 1 ~ 100, the default value is 50, unit Hz.
+      --sys-cpu-profiling               <Optional> The CPU acquisition switch, optional on / off,the default value is off.
+      --sys-cpu-freq                    <Optional> The cpu sampling frequency in hertz. the default value is 50 Hz, the range is 1 to 50 Hz.
+      --sys-profiling                   <Optional> The System CPU usage and system memory acquisition switch,the default value is off.
+      --sys-sampling-freq               <Optional> The sys sampling frequency in hertz. the default value is 10 Hz, the range is 1 to 10 Hz.
+      --sys-pid-profiling               <Optional> The CPU usage of the process and the memory acquisition switch of the process,the default value is off.
+      --sys-pid-sampling-freq           <Optional> The pid sampling frequency in hertz. the default value is 10 Hz, the range is 1 to 10 Hz.
+      --sys-io-profiling                <Optional> NIC, ROCE acquisition switch, the default value is off.
+      --sys-io-sampling-freq            <Optional> NIC, ROCE acquisition frequency, range 1 ~ 100, the default value is 100, unit Hz.
+      --sys-interconnection-profiling   <Optional> PCIE, HCCS acquisition switch, the default value is off.
+      --sys-interconnection-freq        <Optional> PCIE, HCCS acquisition frequency, range 1 ~ 50, the default value is 50, unit Hz.
+      --host-sys                        <Optional> The host-sys data type, include cpu, mem, disk, network, osrt, numa
+      --host-sys-pid                    <Optional> Set the PID of the app process for which you want to collect performance data.
+      --host-sys-usage                  <Optional> The host-sys-usage data type, include cpu, mem.(full-platform)
+      --host-sys-usage-freq             <Optional> The sampling frequency in hertz. the default value is 50 Hz the range is 1 to 50 Hz.
+      --pid                             <Optional> Dynamic profiling pids of the target processes
+      --delay                           <Optional> Collect start delay time in seconds, range 1 ~ 4294967295s.
+91:from vllm_ascend.profiler.torch_npu_profiler import TorchNPUProfilerWrapper

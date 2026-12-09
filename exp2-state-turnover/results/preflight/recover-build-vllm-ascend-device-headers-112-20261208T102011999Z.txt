@@ -1,0 +1,1444 @@
+3a2e1141508445a00dde34e3993a3d9c5a9e9552cbeb483328f6a729aff7eca3  patch_2.7.6-7build2_arm64.deb
+/var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/bin/patch
+GNU patch 2.7.6
+regular file /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/pkg_inc/base/dlog_pub.h
+/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/aarch64-linux/pkg_inc/base/dlog_pub.h
+--- /var/tmp/exp2-state-turnover-20261208/runtime/cann-set-env.vendor-original.sh	2026-12-08 09:46:23.640088942 +0000
++++ /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/set_env.sh	2026-12-08 10:20:24.187183237 +0000
+@@ -60,7 +60,7 @@
+     local is_install_driver="n"
+     local architecture remove_regex
+ 
+-    version_dirpath="/usr/local/Ascend/cann-9.1.0"
++    version_dirpath="/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0"
+     install_dirpath="$(dirname "$version_dirpath")"
+ 
+     remove_regex="^${install_dirpath}/cann[/_-]"
+opbuild=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/tools/opbuild/op_build
+opdev_root=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/aarch64-linux/include/aclnn
+/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/tools/hcc/bin/../sysroot
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /var/tmp/exp2-state-turnover-20261208/runtime/cmake-hcc-smoke/tiling_sink_task-build
+Processing /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  /var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: Apache Software License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running dist_info
+  creating /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info
+  writing /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/dependency_links.txt
+  writing entry points to /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/entry_points.txt
+  writing requirements to /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  writing manifest file '/tmp/pip-modern-metadata-521st07e/vllm_ascend.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-521st07e/vllm_ascend-0.25.1rc2.dev125+hust.20260903.4.g74f0c0a2.dist-info'
+Building wheels for collected packages: vllm_ascend
+  Building wheel for vllm_ascend (pyproject.toml): started
+  Running command Building wheel for vllm_ascend (pyproject.toml)
+  /var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: Apache Software License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running bdist_wheel
+  running build
+  running build_py
+  Generated _build_info.py with SOC version: ascend910b2
+  copying vllm_ascend/batch_invariant.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/meta_registration.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/_triton_compat.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/platform.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/_build_info.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/config_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/cpu_binding.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/logger.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/ascend_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/profiling_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/ascend_forward_context.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/_version.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/envs.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend
+  copying vllm_ascend/core/kv_cache_interface.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/dyntra_lb_scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/short_request_first_scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/recompute_scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/scheduler_profiling_chunk.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/profiling_chunk_predictor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/core/batch_job_aware_scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/core
+  copying vllm_ascend/sample/sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/sample
+  copying vllm_ascend/sample/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/sample
+  copying vllm_ascend/sample/penalties.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/sample
+  copying vllm_ascend/sample/rejection_sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/sample
+  copying vllm_ascend/distributed/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed
+  copying vllm_ascend/distributed/parallel_state.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed
+  copying vllm_ascend/distributed/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed
+  copying vllm_ascend/lora/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/lora/quant_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/lora/fused_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/lora/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/lora/punica_npu.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/lora/lora_ops.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/lora
+  copying vllm_ascend/model_loader/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader
+  copying vllm_ascend/weight_switch/o_proj.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/weight_switch
+  copying vllm_ascend/weight_switch/linear.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/weight_switch
+  copying vllm_ascend/weight_switch/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/weight_switch
+  copying vllm_ascend/spec_decode/step3p5.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/dflash2_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/draft_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/eagle_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/suffix_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/llm_base_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/dspark_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/extract_hidden_states_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/ngram_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/dflash_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/ngram_proposer_npu.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/spec_decode/medusa_proposer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/spec_decode
+  copying vllm_ascend/xlite/xlite.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/xlite
+  copying vllm_ascend/xlite/xlite_worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/xlite
+  copying vllm_ascend/xlite/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/xlite
+  copying vllm_ascend/xlite/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/xlite
+  copying vllm_ascend/xlite/xlite_model_runner.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/xlite
+  copying vllm_ascend/eplb/eplb_updator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb
+  copying vllm_ascend/eplb/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb
+  copying vllm_ascend/quantization/method_adapters.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization
+  copying vllm_ascend/quantization/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization
+  copying vllm_ascend/quantization/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization
+  copying vllm_ascend/quantization/quant_parser.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization
+  copying vllm_ascend/quantization/quant_type.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization
+  copying vllm_ascend/ec_manager/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ec_manager
+  copying vllm_ascend/ec_manager/score_ec_manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ec_manager
+  copying vllm_ascend/patch/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch
+  copying vllm_ascend/profiler/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/profiler
+  copying vllm_ascend/profiler/torch_npu_profiler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/profiler
+  copying vllm_ascend/_310p/kv_block_zeroer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/worker_310p.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/npu_input_batch.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/block_table.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/sharded_state_loader_310p.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/_310p/model_runner_310p.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p
+  copying vllm_ascend/model_executor/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor
+  copying vllm_ascend/device/device_op.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/device/hardware_profile.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/device/device_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/device/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/device/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/device/hardware.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device
+  copying vllm_ascend/attention/dsa_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/indexer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/attention_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/dsa_attn_kv_plan.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/fa3_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/sfa_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/attention_mask.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/sparse_flash_mla.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/sfa_kv_offload.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/attention/mla_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention
+  copying vllm_ascend/observability/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/observability
+  copying vllm_ascend/observability/provider.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/observability
+  copying vllm_ascend/observability/handlers.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/observability
+  copying vllm_ascend/models/kimi_k3.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/gemma4_mm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/qwen3_dflash2.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/llama_eagle3_vwn.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/deepseek_mtp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/kimi_k3_dspark.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/llama_eagle3.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/kimi_k3_mtp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/models/qwen3_dspark.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models
+  copying vllm_ascend/device_allocator/sleep_mem_optimized.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device_allocator
+  copying vllm_ascend/device_allocator/camem.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device_allocator
+  copying vllm_ascend/device_allocator/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/device_allocator
+  copying vllm_ascend/ops/cv_linear.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/gdn.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/qwen2_decoder.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/dsa.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/rotary_embedding.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/bailing_moe_linear_attn.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/conv.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/vocab_parallel_embedding.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/register_custom_ops.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/linear_op.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/linear.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/kimi_kda.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/rope_dsv4.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/activation.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/rel_pos_attention.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/gdn_attn_builder.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/causal_conv1d.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/mla.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/layernorm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/ops/mm_encoder_attention.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops
+  copying vllm_ascend/worker/worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/model_runner_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/dcp_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/npu_input_batch.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/block_table.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/device_metadata.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/hybrid_cache.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/worker/encoder_acl_graph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker
+  copying vllm_ascend/compilation/compiler_interface.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation
+  copying vllm_ascend/compilation/acl_graph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation
+  copying vllm_ascend/compilation/breakable_aclgraph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation
+  copying vllm_ascend/compilation/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation
+  copying vllm_ascend/compilation/graph_fusion_pass_manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation
+  copying vllm_ascend/distributed/weight_transfer/packed_tensor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/weight_transfer
+  copying vllm_ascend/distributed/weight_transfer/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/weight_transfer
+  copying vllm_ascend/distributed/weight_transfer/hccl_engine.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/weight_transfer
+  copying vllm_ascend/distributed/weight_transfer/npu_ipc_engine.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/weight_transfer
+  copying vllm_ascend/distributed/eplb/state.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/eplb
+  copying vllm_ascend/distributed/eplb/communicator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/eplb
+  copying vllm_ascend/distributed/eplb/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/eplb
+  copying vllm_ascend/distributed/kv_transfer/ascend_multi_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer
+  copying vllm_ascend/distributed/kv_transfer/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer
+  copying vllm_ascend/distributed/device_communicators/npu_communicator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/device_communicators
+  copying vllm_ascend/distributed/device_communicators/pyhccl.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/device_communicators
+  copying vllm_ascend/distributed/device_communicators/pyhccl_wrapper.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/device_communicators
+  copying vllm_ascend/distributed/device_communicators/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/device_communicators
+  copying vllm_ascend/distributed/kv_transfer/utils/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/utils
+  copying vllm_ascend/distributed/kv_transfer/utils/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/utils
+  copying vllm_ascend/distributed/kv_transfer/utils/mooncake_transfer_engine.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/utils
+  copying vllm_ascend/distributed/kv_transfer/utils/memfabric_transfer_engine.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/utils
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_hybrid_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_layerwise_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p
+  copying vllm_ascend/distributed/kv_transfer/sparse_kv_offload/sparse_kv_offload_manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/sparse_kv_offload
+  copying vllm_ascend/distributed/kv_transfer/sparse_kv_offload/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/sparse_kv_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/protocol.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/read_thread.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h/send_thread.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_p2p/sfa_pd_rd2h
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload/metadata.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload/manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload/worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload/recompute_cpu_offload_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/recompute_cpu_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/metadata.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise_cache_layout.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/attention_fence.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/ascend_store_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/coordinator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/kv_transfer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ucm_connector/connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ucm_connector
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ucm_connector/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ucm_connector
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/base.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/yuanrong_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/memcache_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend/mooncake_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/backend
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native/npu.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native/offloading_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native/cpu_npu.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/native
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple/worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple/simple_cpu_offload_connector.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple/npu_mem_ops.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple
+  copying vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple/copy_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/distributed/kv_transfer/kv_pool/kv_offload/simple
+  copying vllm_ascend/model_loader/netloader/netloader.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader
+  copying vllm_ascend/model_loader/netloader/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader
+  copying vllm_ascend/model_loader/netloader/load.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader
+  copying vllm_ascend/model_loader/netloader/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader
+  copying vllm_ascend/model_loader/rfork/rfork_worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/rfork/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/rfork/seed_server.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/rfork/transfer_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/rfork/seed_protocol.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/rfork/rfork_loader.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/rfork
+  copying vllm_ascend/model_loader/netloader/interaction/elastic.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader/interaction
+  copying vllm_ascend/model_loader/netloader/interaction/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader/interaction
+  copying vllm_ascend/model_loader/netloader/executor/elastic_load.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader/executor
+  copying vllm_ascend/model_loader/netloader/executor/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader/executor
+  copying vllm_ascend/model_loader/netloader/executor/netloader_pg.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_loader/netloader/executor
+  copying vllm_ascend/eplb/core/eplb_device_transfer_loader.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core
+  copying vllm_ascend/eplb/core/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core
+  copying vllm_ascend/eplb/core/eplb_worker.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core
+  copying vllm_ascend/eplb/core/eplb_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core
+  copying vllm_ascend/eplb/adaptor/vllm_adaptor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/adaptor
+  copying vllm_ascend/eplb/adaptor/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/adaptor
+  copying vllm_ascend/eplb/core/policy/policy_random.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/policy_factory.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/policy_abstract.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/policy_swift_balancer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/policy_flashlb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/eplb/core/policy/policy_default_eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/eplb/core/policy
+  copying vllm_ascend/quantization/configs/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/configs
+  copying vllm_ascend/quantization/configs/modelslim_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/configs
+  copying vllm_ascend/quantization/configs/fp8_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/configs
+  copying vllm_ascend/quantization/configs/compressed_tensors_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/configs
+  copying vllm_ascend/quantization/configs/modelopt_mxfp8_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/configs
+  copying vllm_ascend/quantization/methods/base.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods
+  copying vllm_ascend/quantization/methods/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods
+  copying vllm_ascend/quantization/methods/registry.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods
+  copying vllm_ascend/quantization/methods/w4a4/w4a4_mxfp4_flatquant.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a4
+  copying vllm_ascend/quantization/methods/w4a4/w4a4_mxfp4.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a4
+  copying vllm_ascend/quantization/methods/w4a4/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a4
+  copying vllm_ascend/quantization/methods/w4a4/w4a4_flatquant.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a4
+  copying vllm_ascend/quantization/methods/w4a4/w4a4_laos_dynamic.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a4
+  copying vllm_ascend/quantization/methods/kv_cache/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/kv_cache
+  copying vllm_ascend/quantization/methods/kv_cache/kv_c8.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/kv_cache
+  copying vllm_ascend/quantization/methods/wna16/w8a16.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/wna16
+  copying vllm_ascend/quantization/methods/wna16/w4a16_mxfp4.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/wna16
+  copying vllm_ascend/quantization/methods/wna16/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/wna16
+  copying vllm_ascend/quantization/methods/wna16/w4a16.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/wna16
+  copying vllm_ascend/quantization/methods/w4a8/w4a8_mxfp4.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a8
+  copying vllm_ascend/quantization/methods/w4a8/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a8
+  copying vllm_ascend/quantization/methods/w4a8/w4a8.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w4a8
+  copying vllm_ascend/quantization/methods/w8a8/fp8_block.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/w8a8_mxfp8.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/w8a8_static.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/w8a8_dynamic.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/w8a8fp8_dynamic.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/quantization/methods/w8a8/w8a8_pdmix.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/quantization/methods/w8a8
+  copying vllm_ascend/patch/platform/patch_mamba_manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_vision.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_balance_schedule.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_speculative_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_use_v2_model_runner.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_dp_device_ids.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_distributed.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_torch_accelerator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_mla_prefill_backend.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_fused_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_mamba_config_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_deepseek_v4_vision.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_kv_cache_coordinator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_mamba_block_aligned_split.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_dyntra_lb_core.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_multiproc_executor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_kv_cache_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_pp_mtp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_profiling_chunk.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_mamba_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_structured_output.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_glm5next_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/platform/patch_minimax_m2_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/platform
+  copying vllm_ascend/patch/worker/patch_bind_kv_cache.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_triton.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/_hccl_pg_registry.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_distributed.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_step3p5.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_kimi_k25.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_mamba_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_minimax_m2.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_fused_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_routed_experts_capture.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_eagle3_pp_aux.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_cudagraph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_qwen3_5.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_qwen3_dflash.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_idex_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_qwen3vl.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_eagle3_init.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_rejection_sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_deepseek_v2.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker
+  copying vllm_ascend/patch/worker/patch_v2/patch_model_state.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_spec_pp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_uva.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_use_v2_model_runner.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_triton.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_eagle_speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_attn_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_dflash_speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_input_batch.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_dspark.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/patch/worker/patch_v2/patch_block_table.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/patch/worker/patch_v2
+  copying vllm_ascend/_310p/sample/sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/sample
+  copying vllm_ascend/_310p/sample/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/sample
+  copying vllm_ascend/_310p/sample/rejection_sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/sample
+  copying vllm_ascend/_310p/spec_decode/llm_base_proposer_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/spec_decode
+  copying vllm_ascend/_310p/spec_decode/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/spec_decode
+  copying vllm_ascend/_310p/quantization/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization
+  copying vllm_ascend/_310p/quantization/modelslim_config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization
+  copying vllm_ascend/_310p/fused_moe/moe_mlp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/fused_moe/moe_comm_method.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/fused_moe/token_dispatcher.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/fused_moe/fused_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/fused_moe/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/fused_moe/grouped_topk_router.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/fused_moe
+  copying vllm_ascend/_310p/attention/attention_v1.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/attention
+  copying vllm_ascend/_310p/attention/metadata_builder.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/attention
+  copying vllm_ascend/_310p/attention/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/attention
+  copying vllm_ascend/_310p/attention/attention_mask.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/attention
+  copying vllm_ascend/_310p/ops/rotary_embedding.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/conv.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/vocab_parallel_embedding.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/qwen3vl_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/activation.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/gdn_attn_builder_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/layernorm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/ops/mm_encoder_attention.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops
+  copying vllm_ascend/_310p/worker/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker
+  copying vllm_ascend/_310p/quantization/methods/w8a8s.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/w8a8_static.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/w8a8_dynamic.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/w8a8_base.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/registry.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/quantization/methods/w8a8sc.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/quantization/methods
+  copying vllm_ascend/_310p/ops/fla/l2norm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/fused_gdn_gating.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/cumpute_causal_conv1d_metadata_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/fused_recurrent_gated_delta_rule.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/idex.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/gdn_310.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/ops/fla/chunk_gated_delta_rule.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/ops/fla
+  copying vllm_ascend/_310p/worker/v2/model_runner.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/kv_block_zeroer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/states.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/rope.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/sampler.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/block_table.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/_310p/worker/v2/model_state.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/_310p/worker/v2
+  copying vllm_ascend/model_executor/warmup/penalties_triton_warmup.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/warmup
+  copying vllm_ascend/model_executor/warmup/rms_triton_warmup.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/warmup
+  copying vllm_ascend/model_executor/warmup/kernel_warmup.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/warmup
+  copying vllm_ascend/model_executor/warmup/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/warmup
+  copying vllm_ascend/model_executor/warmup/rejection_sampler_triton_warmup.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/warmup
+  copying vllm_ascend/model_executor/offloader/base.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/offloader
+  copying vllm_ascend/model_executor/offloader/prefetch.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/offloader
+  copying vllm_ascend/model_executor/offloader/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/model_executor/offloader
+  copying vllm_ascend/attention/context_parallel/common_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/attention/context_parallel/sfa_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/attention/context_parallel/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/attention/context_parallel/dsa_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/attention/context_parallel/mla_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/attention/context_parallel/attention_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/attention/context_parallel
+  copying vllm_ascend/models/glm5next/multimodal.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/kv_cache.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/sparse_attn_indexer_kpool.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/attention.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/mtp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/model.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/kda.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/processor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/glm5next/config.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next
+  copying vllm_ascend/models/minimax_m3/minimax_m3_vl.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3
+  copying vllm_ascend/models/minimax_m3/msa_m3.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3
+  copying vllm_ascend/models/minimax_m3/minimax_m3.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3
+  copying vllm_ascend/models/minimax_m3/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3
+  copying vllm_ascend/models/layer/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/layer
+  copying vllm_ascend/models/deepseek_v4/compressor.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/indexer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/dspark.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/mtp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/model.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/vision.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/mm_preprocess.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/deepseek_v4/vl_model.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/deepseek_v4
+  copying vllm_ascend/models/glm5next/ops/kpool_compress.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/glm5next/ops/state_ops.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/glm5next/ops/fused_eh_norm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/glm5next/ops/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/glm5next/ops/causal_conv1d.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/glm5next/ops/mhc_ops.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/glm5next/ops
+  copying vllm_ascend/models/minimax_m3/ops/msa_m3_triton_a5.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3/ops
+  copying vllm_ascend/models/minimax_m3/ops/msa_m3_npu.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3/ops
+  copying vllm_ascend/models/minimax_m3/ops/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3/ops
+  copying vllm_ascend/models/minimax_m3/ops/msa_m3_triton.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/minimax_m3/ops
+  copying vllm_ascend/models/layer/attention/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/layer/attention
+  copying vllm_ascend/models/layer/attention/layer.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/models/layer/attention
+  copying vllm_ascend/ops/triton/eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/sparse_index_remap.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/batch_memcpy.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/penalty.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/bincount.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/triton_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/compute_slot_mapping.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/muls_add.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/rope.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/fused_gdn_gating.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/sfa_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/mul_add.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/layernorm_gated.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/dsa_cp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/rms_norm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/triton/reject_sample.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton
+  copying vllm_ascend/ops/fused_moe/eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/routed_experts.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/moe_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/moe_mlp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/shared_experts.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/force_eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/moe_comm_method.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/token_dispatcher.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/gate_linear.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/fused_moe.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/fused_moe/prepare_finalize.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe
+  copying vllm_ascend/ops/triton/kimi_k3/attention_residual.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kimi_k3
+  copying vllm_ascend/ops/triton/kimi_k3/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kimi_k3
+  copying vllm_ascend/ops/triton/kda/l2norm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/solve_tril.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/gate.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/kda.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/chunk_delta_h.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/fused_recurrent_kda.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/kda/cumsum.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/kda
+  copying vllm_ascend/ops/triton/spec_decode/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/spec_decode
+  copying vllm_ascend/ops/triton/spec_decode/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/spec_decode
+  copying vllm_ascend/ops/triton/spec_decode/ngram.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/spec_decode
+  copying vllm_ascend/ops/triton/v2/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2
+  copying vllm_ascend/ops/triton/v2/apply_grammar_bitmask.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2
+  copying vllm_ascend/ops/triton/mamba/lightning_attn.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/mamba
+  copying vllm_ascend/ops/triton/mamba/postprocess.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/mamba
+  copying vllm_ascend/ops/triton/mamba/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/mamba
+  copying vllm_ascend/ops/triton/mamba/causal_conv1d.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/mamba
+  copying vllm_ascend/ops/triton/activation/swiglu_quant.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/activation
+  copying vllm_ascend/ops/triton/activation/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/activation
+  copying vllm_ascend/ops/triton/activation/swiglustep.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/activation
+  copying vllm_ascend/ops/triton/linearnorm/split_qkv_rmsnorm_rope_simt.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/linearnorm
+  copying vllm_ascend/ops/triton/linearnorm/split_qkv_tp_rmsnorm_rope.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/linearnorm
+  copying vllm_ascend/ops/triton/linearnorm/split_qkv_rmsnorm_mrope.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/linearnorm
+  copying vllm_ascend/ops/triton/linearnorm/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/linearnorm
+  copying vllm_ascend/ops/triton/linearnorm/split_qkv_rmsnorm_rope.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/linearnorm
+  copying vllm_ascend/ops/triton/fla/l2norm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/chunk.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/solve_tril.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/layernorm_guard.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/chunk_o.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/wy_fast.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/chunk_delta_h.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/chunk_scaled_dot_kkt.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/fused_qkvzba_split_reshape.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/chunk_delta_hupdate.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/fla/cumsum.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/fla
+  copying vllm_ascend/ops/triton/batch_invariant/softmax.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/batch_invariant
+  copying vllm_ascend/ops/triton/batch_invariant/rmsnorm.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/batch_invariant
+  copying vllm_ascend/ops/triton/batch_invariant/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/batch_invariant
+  copying vllm_ascend/ops/triton/batch_invariant/matmul.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/batch_invariant
+  copying vllm_ascend/ops/triton/batch_invariant/mean.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/batch_invariant
+  copying vllm_ascend/ops/triton/v2/sample/fill_logprob_token_idx.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/sample
+  copying vllm_ascend/ops/triton/v2/sample/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/sample
+  copying vllm_ascend/ops/triton/v2/spec_decode/resample.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/spec_decode
+  copying vllm_ascend/ops/triton/v2/spec_decode/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/spec_decode
+  copying vllm_ascend/ops/triton/v2/block_table/compute_slot_mappings.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/block_table
+  copying vllm_ascend/ops/triton/v2/block_table/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/block_table
+  copying vllm_ascend/ops/triton/v2/metrics/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/metrics
+  copying vllm_ascend/ops/triton/v2/metrics/num_nans.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/metrics
+  copying vllm_ascend/ops/triton/v2/mamba/precopy.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/mamba
+  copying vllm_ascend/ops/triton/v2/mamba/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/triton/v2/mamba
+  copying vllm_ascend/ops/fused_moe/dataclass/fused_experts.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/router_input.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/moe_mlp.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/token_dispatcher.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/moe_quant.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/dataclass/prepare_finalize.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/dataclass
+  copying vllm_ascend/ops/fused_moe/router/router_factory.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/router
+  copying vllm_ascend/ops/fused_moe/router/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/router
+  copying vllm_ascend/ops/fused_moe/router/fused_topk_router.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/router
+  copying vllm_ascend/ops/fused_moe/router/grouped_topk_router.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/ops/fused_moe/router
+  copying vllm_ascend/worker/v2/pcp_manager.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/eplb.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/model_runner.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/states.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/pp_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/attn_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/block_table.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/aclgraph_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/input_batch.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2
+  copying vllm_ascend/worker/v2/sample/logprob.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/bad_words.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/penalties.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/min_p.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/apply_top_k_top_p.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/sample/gumbel.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/sample
+  copying vllm_ascend/worker/v2/spec_decode/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode
+  copying vllm_ascend/worker/v2/spec_decode/rejection_sampler_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode
+  copying vllm_ascend/worker/v2/spec_decode/pcp_utils.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode
+  copying vllm_ascend/worker/v2/model_states/mamba_hybrid.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/model_states
+  copying vllm_ascend/worker/v2/model_states/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/model_states
+  copying vllm_ascend/worker/v2/model_states/default.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/model_states
+  copying vllm_ascend/worker/v2/spec_decode/mtp/speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/mtp
+  copying vllm_ascend/worker/v2/spec_decode/mtp/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/mtp
+  copying vllm_ascend/worker/v2/spec_decode/autoregressive/speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/autoregressive
+  copying vllm_ascend/worker/v2/spec_decode/autoregressive/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/autoregressive
+  copying vllm_ascend/worker/v2/spec_decode/autoregressive/aclgraph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/autoregressive
+  copying vllm_ascend/worker/v2/spec_decode/dspark/speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/dspark
+  copying vllm_ascend/worker/v2/spec_decode/dspark/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/dspark
+  copying vllm_ascend/worker/v2/spec_decode/eagle/speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/eagle
+  copying vllm_ascend/worker/v2/spec_decode/eagle/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/eagle
+  copying vllm_ascend/worker/v2/spec_decode/dflash/speculator.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/dflash
+  copying vllm_ascend/worker/v2/spec_decode/dflash/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/dflash
+  copying vllm_ascend/worker/v2/spec_decode/dflash/aclgraph.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/worker/v2/spec_decode/dflash
+  copying vllm_ascend/compilation/passes/noop_elimination.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/base_pattern.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/allgather_chunk_noop_pass.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/qknorm_rope_fusion_pass.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/norm_quant_fusion_pass.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/muls_add_pass.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes
+  copying vllm_ascend/compilation/passes/utils/npugraph_ex_utils_check.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes/utils
+  copying vllm_ascend/compilation/passes/utils/__init__.py -> build/lib.linux-aarch64-cpython-312/vllm_ascend/compilation/passes/utils
+  copying vllm_ascend/observability/config/eplb_metrics.yaml -> build/lib.linux-aarch64-cpython-312/vllm_ascend/observability/config
+  copying vllm_ascend/observability/config/base_metrics.yaml -> build/lib.linux-aarch64-cpython-312/vllm_ascend/observability/config
+  warning: custom_build_info: byte-compiling is disabled, skipping.
+
+  running build_ext
+  running build_aclnn
+  [build_aclnn] start: ROOT_DIR=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust SOC_VERSION=ascend910b2 cwd=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust
+  [build_aclnn] env: ASCEND_HOME_PATH=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0 ASCEND_TOOLKIT_HOME=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+  [build_aclnn] matched SOC branch: ascend910b
+  [build_aclnn] catlass include=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/third_party/catlass/include
+  [build_aclnn] resolved SOC_ARG=ascend910b
+  [build_aclnn] resolved CUSTOM_OPS=scatter_nd_update_sk;moe_grouped_matmul;grouped_matmul_swiglu_quant_weight_nz_tensor_list;lightning_indexer;sparse_flash_attention;kv_quant_sparse_flash_attention;moe_gating_top_k;moe_gating_top_k_hash;add_rms_norm_bias;rms_norm_cast;transpose_kv_cache_by_block;copy_and_expand_eagle_inputs;causal_conv1d;lightning_indexer_quant;compressor;compressor_metadata;vllm_quant_lightning_indexer;vllm_quant_lightning_indexer_metadata;quant_lightning_indexer_v2;quant_lightning_indexer_v2_metadata;sparse_attn_sharedkv;sparse_attn_sharedkv_metadata;hc_pre;hc_post;inplace_partial_rotary_mul;rms_norm_dynamic_quant;dequant_situ_quant;dequant_swiglu_quant;grouped_matmul_swiglu_quant;grouped_matmul_swiglu_quant_v2;recurrent_gated_delta_rule;recurrent_kda;chunk_fwd_o;chunk_gated_delta_rule_fwd_h;chunk_kda_fwd;kda_gate_cumsum;kda_layout_swap12;store_kv_block;store_kv_block_metadata;sparse_attention_score;k2q_csr;msa_index_score;fused_sparse_attention_overlap
+  [build_aclnn] custom op count=43
+  [build_aclnn] op scatter_nd_update_sk: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/scatter_nd_update_sk cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op moe_grouped_matmul: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_grouped_matmul cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op grouped_matmul_swiglu_quant_weight_nz_tensor_list: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant_weight_nz_tensor_list cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op lightning_indexer: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/lightning_indexer cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op sparse_flash_attention: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_flash_attention cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op kv_quant_sparse_flash_attention: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kv_quant_sparse_flash_attention cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op moe_gating_top_k: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_gating_top_k cmake=yes op_host_cmake=yes op_kernel_cpp_count=2
+  [build_aclnn] op moe_gating_top_k_hash: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_gating_top_k_hash cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op add_rms_norm_bias: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/add_rms_norm_bias cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op rms_norm_cast: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/rms_norm_cast cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op transpose_kv_cache_by_block: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/transpose_kv_cache_by_block cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op copy_and_expand_eagle_inputs: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/copy_and_expand_eagle_inputs cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op causal_conv1d: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/causal_conv1d cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op lightning_indexer_quant: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/lightning_indexer_quant cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op compressor: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/compressor cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op compressor_metadata: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/compressor_metadata cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op vllm_quant_lightning_indexer: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/vllm_quant_lightning_indexer cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op vllm_quant_lightning_indexer_metadata: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/vllm_quant_lightning_indexer_metadata cmake=yes op_host_cmake=no op_kernel_cpp_count=0
+  [build_aclnn] op quant_lightning_indexer_v2: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/quant_lightning_indexer_v2 cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op quant_lightning_indexer_v2_metadata: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/quant_lightning_indexer_v2_metadata cmake=yes op_host_cmake=no op_kernel_cpp_count=0
+  [build_aclnn] op sparse_attn_sharedkv: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_attn_sharedkv cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op sparse_attn_sharedkv_metadata: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_attn_sharedkv_metadata cmake=yes op_host_cmake=no op_kernel_cpp_count=0
+  [build_aclnn] op hc_pre: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/hc_pre cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op hc_post: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/hc_post cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op inplace_partial_rotary_mul: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/inplace_partial_rotary_mul cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op rms_norm_dynamic_quant: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/rms_norm_dynamic_quant cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op dequant_situ_quant: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/dequant_situ_quant cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op dequant_swiglu_quant: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/dequant_swiglu_quant cmake=yes op_host_cmake=yes op_kernel_cpp_count=2
+  [build_aclnn] op grouped_matmul_swiglu_quant: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op grouped_matmul_swiglu_quant_v2: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant_v2 cmake=yes op_host_cmake=yes op_kernel_cpp_count=2
+  [build_aclnn] op recurrent_gated_delta_rule: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/recurrent_gated_delta_rule cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op recurrent_kda: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/recurrent_kda cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op chunk_fwd_o: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/chunk_fwd_o cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op chunk_gated_delta_rule_fwd_h: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/chunk_gated_delta_rule_fwd_h cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op chunk_kda_fwd: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/chunk_kda_fwd cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op kda_gate_cumsum: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kda_gate_cumsum cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op kda_layout_swap12: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kda_layout_swap12 cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op store_kv_block: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/store_kv_block cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op store_kv_block_metadata: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/store_kv_block_metadata cmake=yes op_host_cmake=no op_kernel_cpp_count=0
+  [build_aclnn] op sparse_attention_score: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_attention_score cmake=yes op_host_cmake=yes op_kernel_cpp_count=2
+  [build_aclnn] op k2q_csr: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr cmake=yes op_host_cmake=no op_kernel_cpp_count=0
+  [build_aclnn] op msa_index_score: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/msa_index_score cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] op fused_sparse_attention_overlap: dir=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/fused_sparse_attention_overlap cmake=yes op_host_cmake=yes op_kernel_cpp_count=1
+  [build_aclnn] subshell cwd before cd=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust
+  [build_aclnn] subshell cwd after cd=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc
+  [build_aclnn] preserving csrc/build and cleaning output dirs
+  [build_aclnn] build command: bash build.sh --pkg --ops="scatter_nd_update_sk;moe_grouped_matmul;grouped_matmul_swiglu_quant_weight_nz_tensor_list;lightning_indexer;sparse_flash_attention;kv_quant_sparse_flash_attention;moe_gating_top_k;moe_gating_top_k_hash;add_rms_norm_bias;rms_norm_cast;transpose_kv_cache_by_block;copy_and_expand_eagle_inputs;causal_conv1d;lightning_indexer_quant;compressor;compressor_metadata;vllm_quant_lightning_indexer;vllm_quant_lightning_indexer_metadata;quant_lightning_indexer_v2;quant_lightning_indexer_v2_metadata;sparse_attn_sharedkv;sparse_attn_sharedkv_metadata;hc_pre;hc_post;inplace_partial_rotary_mul;rms_norm_dynamic_quant;dequant_situ_quant;dequant_swiglu_quant;grouped_matmul_swiglu_quant;grouped_matmul_swiglu_quant_v2;recurrent_gated_delta_rule;recurrent_kda;chunk_fwd_o;chunk_gated_delta_rule_fwd_h;chunk_kda_fwd;kda_gate_cumsum;kda_layout_swap12;store_kv_block;store_kv_block_metadata;sparse_attention_score;k2q_csr;msa_index_score;fused_sparse_attention_overlap" --soc="ascend910b"
+  [build_aclnn] building custom ops scatter_nd_update_sk;moe_grouped_matmul;grouped_matmul_swiglu_quant_weight_nz_tensor_list;lightning_indexer;sparse_flash_attention;kv_quant_sparse_flash_attention;moe_gating_top_k;moe_gating_top_k_hash;add_rms_norm_bias;rms_norm_cast;transpose_kv_cache_by_block;copy_and_expand_eagle_inputs;causal_conv1d;lightning_indexer_quant;compressor;compressor_metadata;vllm_quant_lightning_indexer;vllm_quant_lightning_indexer_metadata;quant_lightning_indexer_v2;quant_lightning_indexer_v2_metadata;sparse_attn_sharedkv;sparse_attn_sharedkv_metadata;hc_pre;hc_post;inplace_partial_rotary_mul;rms_norm_dynamic_quant;dequant_situ_quant;dequant_swiglu_quant;grouped_matmul_swiglu_quant;grouped_matmul_swiglu_quant_v2;recurrent_gated_delta_rule;recurrent_kda;chunk_fwd_o;chunk_gated_delta_rule_fwd_h;chunk_kda_fwd;kda_gate_cumsum;kda_layout_swap12;store_kv_block;store_kv_block_metadata;sparse_attention_score;k2q_csr;msa_index_score;fused_sparse_attention_overlap for ascend910b2
+  json found in /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/third_party/json, and not force rebuild cann third_party
+  CMake Warning (dev) at /var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/cmake/data/share/cmake-3.31/Modules/ExternalProject/shared_internal_commands.cmake:1276 (message):
+    The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+    not set.  The policy's OLD behavior will be used.  When using a URL
+    download, the timestamps of extracted files should preferably be that of
+    the time of extraction, otherwise code that depends on the extracted
+    contents might not be rebuilt if the URL changes.  The OLD behavior
+    preserves the timestamps from the archive instead, but this is usually not
+    what you want.  Update your project to the NEW behavior or specify the
+    DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+    robustness issue.
+  Call Stack (most recent call first):
+    /var/tmp/exp2-state-turnover-20261208/runtime/ascend-build-pytools/cmake/data/share/cmake-3.31/Modules/ExternalProject.cmake:3041 (_ep_add_download_command)
+    cmake/third_party/ascend_protobuf.cmake:47 (ExternalProject_Add)
+    CMakeLists.txt:130 (include)
+  This warning is for project developers.  Use -Wno-dev to suppress it.
+
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/lightning_indexer/op_host/lightning_indexer_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant_v2/op_host/grouped_matmul_swiglu_quant_v2_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/inplace_partial_rotary_mul/op_host/inplace_partial_rotary_mul_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/fused_sparse_attention_overlap/op_host/fused_sparse_attention_overlap_def.cpp:1:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/lightning_indexer_quant/op_host/lightning_indexer_quant_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:275: CMakeFiles/op_host_aclnn.dir/attention/inplace_partial_rotary_mul/op_host/inplace_partial_rotary_mul_def.cpp.o] Error 1
+  make[3]: *** Waiting for unfinished jobs....
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:261: CMakeFiles/op_host_aclnn.dir/attention/fused_sparse_attention_overlap/op_host/fused_sparse_attention_overlap_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:93: CMakeFiles/op_host_aclnnExc.dir/gmm/grouped_matmul_swiglu_quant_v2/op_host/grouped_matmul_swiglu_quant_v2_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnnInner.dir/build.make:93: CMakeFiles/op_host_aclnnInner.dir/attention/lightning_indexer/op_host/lightning_indexer_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:373: CMakeFiles/op_host_aclnn.dir/attention/lightning_indexer_quant/op_host/lightning_indexer_quant_def.cpp.o] Error 1
+  make[3]: *** Waiting for unfinished jobs....
+  make[3]: *** Waiting for unfinished jobs....
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kda_gate_cumsum/op_host/kda_gate_cumsum_def.cpp:8:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:177: CMakeFiles/op_host_aclnnExc.dir/attention/kda_gate_cumsum/op_host/kda_gate_cumsum_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/store_kv_block/op_host/store_kv_block_def.cpp:21:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kv_quant_sparse_flash_attention/op_host/kv_quant_sparse_flash_attention_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:443: CMakeFiles/op_host_aclnn.dir/attention/store_kv_block/op_host/store_kv_block_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:359: CMakeFiles/op_host_aclnn.dir/attention/kv_quant_sparse_flash_attention/op_host/kv_quant_sparse_flash_attention_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/rms_norm_cast/op_host/rms_norm_cast_def.cpp:5:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/add_rms_norm_bias/op_host/add_rms_norm_bias_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr/k2q_csr_meta/op_host/k2q_csr_meta_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:79: CMakeFiles/op_host_aclnn.dir/moe/add_rms_norm_bias/op_host/add_rms_norm_bias_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:303: CMakeFiles/op_host_aclnn.dir/attention/k2q_csr/k2q_csr_meta/op_host/k2q_csr_meta_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:205: CMakeFiles/op_host_aclnn.dir/moe/rms_norm_cast/op_host/rms_norm_cast_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/dequant_swiglu_quant/op_host/dequant_swiglu_quant_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:135: CMakeFiles/op_host_aclnn.dir/moe/dequant_swiglu_quant/op_host/dequant_swiglu_quant_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_grouped_matmul/op_host/moe_grouped_matmul_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnInner.dir/build.make:79: CMakeFiles/op_host_aclnnInner.dir/moe/moe_grouped_matmul/op_host/moe_grouped_matmul_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/scatter_nd_update_sk/op_host/scatter_nd_update_sk_def.cpp:14:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/quant_lightning_indexer_v2/op_host/quant_lightning_indexer_v2_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:149: CMakeFiles/op_host_aclnnExc.dir/moe/scatter_nd_update_sk/op_host/scatter_nd_update_sk_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:401: CMakeFiles/op_host_aclnn.dir/attention/quant_lightning_indexer_v2/op_host/quant_lightning_indexer_v2_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/compressor/op_host/compressor_def.cpp:11:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:233: CMakeFiles/op_host_aclnn.dir/attention/compressor/op_host/compressor_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant_weight_nz_tensor_list/op_host/grouped_matmul_swiglu_quant_weight_nz_tensor_list_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/msa_index_score/op_host/msa_index_score_def.cpp:24:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:107: CMakeFiles/op_host_aclnnExc.dir/gmm/grouped_matmul_swiglu_quant_weight_nz_tensor_list/op_host/grouped_matmul_swiglu_quant_weight_nz_tensor_list_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/rms_norm_dynamic_quant/op_host/rms_norm_dynamic_quant_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:387: CMakeFiles/op_host_aclnn.dir/attention/msa_index_score/op_host/msa_index_score_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:415: CMakeFiles/op_host_aclnn.dir/attention/rms_norm_dynamic_quant/op_host/rms_norm_dynamic_quant_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_flash_attention/op_host/sparse_flash_attention_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnInner.dir/build.make:107: CMakeFiles/op_host_aclnnInner.dir/attention/sparse_flash_attention/op_host/sparse_flash_attention_def.cpp.o] Error 1
+  make[2]: *** [CMakeFiles/Makefile2:2228: CMakeFiles/op_host_aclnnInner.dir/all] Error 2
+  make[2]: *** Waiting for unfinished jobs....
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/recurrent_kda/op_host/recurrent_kda_def.cpp:11:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr/k2q_csr_row_prefix/op_host/k2q_csr_row_prefix_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/recurrent_gated_delta_rule/op_host/recurrent_gated_delta_rule_def.cpp:14:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:219: CMakeFiles/op_host_aclnnExc.dir/attention/recurrent_kda/op_host/recurrent_kda_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:317: CMakeFiles/op_host_aclnn.dir/attention/k2q_csr/k2q_csr_row_prefix/op_host/k2q_csr_row_prefix_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:205: CMakeFiles/op_host_aclnnExc.dir/attention/recurrent_gated_delta_rule/op_host/recurrent_gated_delta_rule_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/vllm_quant_lightning_indexer/op_host/vllm_quant_lightning_indexer_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:457: CMakeFiles/op_host_aclnn.dir/attention/vllm_quant_lightning_indexer/op_host/vllm_quant_lightning_indexer_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_gating_top_k_hash/op_host/moe_gating_top_k_hash_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr/k2q_csr_hist/op_host/k2q_csr_hist_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:191: CMakeFiles/op_host_aclnn.dir/moe/moe_gating_top_k_hash/op_host/moe_gating_top_k_hash_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:289: CMakeFiles/op_host_aclnn.dir/attention/k2q_csr/k2q_csr_hist/op_host/k2q_csr_hist_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/dequant_situ_quant/op_host/dequant_situ_quant_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/kda_layout_swap12/op_host/kda_layout_swap12_def.cpp:8:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/hc_post/op_host/hc_post_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:121: CMakeFiles/op_host_aclnn.dir/moe/dequant_situ_quant/op_host/dequant_situ_quant_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr/k2q_csr_tile_prefix/op_host/k2q_csr_tile_prefix_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:191: CMakeFiles/op_host_aclnnExc.dir/attention/kda_layout_swap12/op_host/kda_layout_swap12_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:149: CMakeFiles/op_host_aclnn.dir/moe/hc_post/op_host/hc_post_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:345: CMakeFiles/op_host_aclnn.dir/attention/k2q_csr/k2q_csr_tile_prefix/op_host/k2q_csr_tile_prefix_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/chunk_fwd_o/op_host/chunk_fwd_o_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/chunk_kda_fwd/op_host/chunk_kda_fwd_def.cpp:10:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/hc_pre/op_host/hc_pre_def.cpp:17:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:121: CMakeFiles/op_host_aclnnExc.dir/moe/chunk_fwd_o/op_host/chunk_fwd_o_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:79: CMakeFiles/op_host_aclnnExc.dir/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:163: CMakeFiles/op_host_aclnnExc.dir/attention/chunk_kda_fwd/op_host/chunk_kda_fwd_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/transpose_kv_cache_by_block/op_host/transpose_kv_cache_by_block_def.cpp:1:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:163: CMakeFiles/op_host_aclnn.dir/moe/hc_pre/op_host/hc_pre_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:219: CMakeFiles/op_host_aclnn.dir/moe/transpose_kv_cache_by_block/op_host/transpose_kv_cache_by_block_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/k2q_csr/k2q_csr_scatter/op_host/k2q_csr_scatter_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/compressor_metadata/op_host/compressor_metadata_def.cpp:5:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_attention_score/op_host/sparse_attention_score_def.cpp:11:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:331: CMakeFiles/op_host_aclnn.dir/attention/k2q_csr/k2q_csr_scatter/op_host/k2q_csr_scatter_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:247: CMakeFiles/op_host_aclnn.dir/attention/compressor_metadata/op_host/compressor_metadata_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/copy_and_expand_eagle_inputs/op_host/copy_and_expand_eagle_inputs_def.cpp:6:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:233: CMakeFiles/op_host_aclnnExc.dir/attention/sparse_attention_score/op_host/sparse_attention_score_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/causal_conv1d/op_host/causal_conv1d_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:135: CMakeFiles/op_host_aclnnExc.dir/moe/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/attention/sparse_attn_sharedkv/op_host/sparse_attn_sharedkv_def.cpp:16:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[2]: *** [CMakeFiles/Makefile2:2260: CMakeFiles/op_host_aclnnExc.dir/all] Error 2
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:107: CMakeFiles/op_host_aclnn.dir/moe/copy_and_expand_eagle_inputs/op_host/copy_and_expand_eagle_inputs_def.cpp.o] Error 1
+  In file included from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ext/string_conversions.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/basic_string.h:6608,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/string:55,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/locale_classes.h:40,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/bits/ios_base.h:41,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ios:42,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/ostream:38,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/iostream:39,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0/include/register/op_def_registry.h:14,
+                   from /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/moe/moe_gating_top_k/op_host/moe_gating_top_k_def.cpp:15:
+  /var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/include/c++/11/cstdlib:75:15: fatal error: stdlib.h: No such file or directory
+     75 | #include_next <stdlib.h>
+        |               ^~~~~~~~~~
+  compilation terminated.
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:93: CMakeFiles/op_host_aclnn.dir/moe/causal_conv1d/op_host/causal_conv1d_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:429: CMakeFiles/op_host_aclnn.dir/attention/sparse_attn_sharedkv/op_host/sparse_attn_sharedkv_def.cpp.o] Error 1
+  make[3]: *** [CMakeFiles/op_host_aclnn.dir/build.make:177: CMakeFiles/op_host_aclnn.dir/moe/moe_gating_top_k/op_host/moe_gating_top_k_def.cpp.o] Error 1
+  make[2]: *** [CMakeFiles/Makefile2:2196: CMakeFiles/op_host_aclnn.dir/all] Error 2
+  make[1]: *** [CMakeFiles/Makefile2:2637: CMakeFiles/prepare_build.dir/rule] Error 2
+  make: *** [Makefile:371: prepare_build] Error 2
+  CMake Error at cmake/config.cmake:268 (message):
+    Error: ops prepare build failed.
+  Call Stack (most recent call first):
+    CMakeLists.txt:109 (include)
+
+
+  [2026-12-08 10:20:33] [2026-12-08 10:20:28] Info: use CMake generator Ninja
+  [2026-12-08 10:20:33] [2026-12-08 10:20:28] Info: cmake config generator=-G Ninja -DBUILD_OPEN_PROJECT=ON -DASCEND_OP_NAME=scatter_nd_update_sk;moe_grouped_matmul;grouped_matmul_swiglu_quant_weight_nz_tensor_list;lightning_indexer;sparse_flash_attention;kv_quant_sparse_flash_attention;moe_gating_top_k;moe_gating_top_k_hash;add_rms_norm_bias;rms_norm_cast;transpose_kv_cache_by_block;copy_and_expand_eagle_inputs;causal_conv1d;lightning_indexer_quant;compressor;compressor_metadata;vllm_quant_lightning_indexer;vllm_quant_lightning_indexer_metadata;quant_lightning_indexer_v2;quant_lightning_indexer_v2_metadata;sparse_attn_sharedkv;sparse_attn_sharedkv_metadata;hc_pre;hc_post;inplace_partial_rotary_mul;rms_norm_dynamic_quant;dequant_situ_quant;dequant_swiglu_quant;grouped_matmul_swiglu_quant;grouped_matmul_swiglu_quant_v2;recurrent_gated_delta_rule;recurrent_kda;chunk_fwd_o;chunk_gated_delta_rule_fwd_h;chunk_kda_fwd;kda_gate_cumsum;kda_layout_swap12;store_kv_block;store_kv_block_metadata;sparse_attention_score;k2q_csr;msa_index_score;fused_sparse_attention_overlap -DCANN_3RD_LIB_PATH=/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust/csrc/third_party -DCUSTOM_ASCEND_CANN_PACKAGE_PATH=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0 -DCHECK_COMPATIBLE=true -DASCEND_COMPUTE_UNIT=ascend910b; -DENABLE_BUILT_IN=OFF -DENABLE_OPS_HOST=ON -DENABLE_OPS_KERNEL=ON -DENABLE_BUILD_PKG=ON .
+  [2026-12-08 10:20:33] -- compile project with library
+  [2026-12-08 10:20:33] -- ASCEND_CANN_PACKAGE_PATH=/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/Ascend/cann-9.1.0
+  [2026-12-08 10:20:33] -- ENABLE_CCACHE=ON, CUSTOM_CCACHE=
+  [2026-12-08 10:20:33] -- CCACHE_PROGRAM=CCACHE_PROGRAM-NOTFOUND
+  [2026-12-08 10:20:33] -- ASCEND_COMPUTE_UNIT=ascend910b;
+  [2026-12-08 10:20:33] -- ASCEND_OP_NAME=scatter_nd_update_sk;moe_grouped_matmul;grouped_matmul_swiglu_quant_weight_nz_tensor_list;lightning_indexer;sparse_flash_attention;kv_quant_sparse_flash_attention;moe_gating_top_k;moe_gating_top_k_hash;add_rms_norm_bias;rms_norm_cast;transpose_kv_cache_by_block;copy_and_expand_eagle_inputs;causal_conv1d;lightning_indexer_quant;compressor;compressor_metadata;vllm_quant_lightning_indexer;vllm_quant_lightning_indexer_metadata;quant_lightning_indexer_v2;quant_lightning_indexer_v2_metadata;sparse_attn_sharedkv;sparse_attn_sharedkv_metadata;hc_pre;hc_post;inplace_partial_rotary_mul;rms_norm_dynamic_quant;dequant_situ_quant;dequant_swiglu_quant;grouped_matmul_swiglu_quant;grouped_matmul_swiglu_quant_v2;recurrent_gated_delta_rule;recurrent_kda;chunk_fwd_o;chunk_gated_delta_rule_fwd_h;chunk_kda_fwd;kda_gate_cumsum;kda_layout_swap12;store_kv_block;store_kv_block_metadata;sparse_attention_score;k2q_csr;msa_index_score;fused_sparse_attention_overlap
+  [2026-12-08 10:20:33] -- TILING_KEY=
+  [2026-12-08 10:20:33] -- TESTS_UT_OPS_TEST=
+  [2026-12-08 10:20:33] -- TESTS_EXAMPLE_OPS_TEST=
+  [2026-12-08 10:20:33] -- CMAKE_BUILD_TYPE=Release
+  [2026-12-08 10:20:33] -- VERSION=
+  [2026-12-08 10:20:33] -- Configuring incomplete, errors occurred!
+  Running bash build_aclnn.sh ...
+  Error running build_aclnn.sh: Command '['bash', 'csrc/build_aclnn.sh', '/var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust', 'ascend910b2']' returned non-zero exit status 1.
+  error: subprocess-exited-with-error
+  
+  × Building wheel for vllm_ascend (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> See above for output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  full command: /var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/bin/python /var/tmp/exp2-state-turnover-20261208/runtime/venv-ascend/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py build_wheel /tmp/tmpqxb3yfyw
+  cwd: /var/tmp/exp2-state-turnover-20261208/runtime/checkouts/vllm-ascend-hust
+  ERROR: Failed building wheel for vllm_ascend
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: Failed to build one or more wheels
+  Building wheel for vllm_ascend (pyproject.toml): finished with status 'error'
+Failed to build vllm_ascend

@@ -1,0 +1,65 @@
+### Reported NPU mappings and topology
+	NPU ID                         Chip ID                        Chip Logic ID                  Chip Name                     
+	0                              0                              0                              Ascend 910B2
+	0                              1                              -                              Mcu                           
+	1                              0                              1                              Ascend 910B2
+	1                              1                              -                              Mcu                           
+	2                              0                              2                              Ascend 910B2
+	2                              1                              -                              Mcu                           
+	7                              0                              3                              Ascend 910B2
+	7                              1                              -                              Mcu                           
+	Total Count                    : 4
+
+	NPU ID                         : 0
+	Chip Count                     : 1
+
+	NPU ID                         : 1
+	Chip Count                     : 1
+
+	NPU ID                         : 2
+	Chip Count                     : 1
+
+	NPU ID                         : 7
+	Chip Count                     : 1
+	   NPU0       NPU1       NPU2       NPU7       CPU Affinity
+NPU0       X          HCCS       HCCS       HCCS       144-167
+NPU1       HCCS       X          HCCS       HCCS       144-167
+NPU2       HCCS       HCCS       X          HCCS       96-119
+NPU7       HCCS       HCCS       HCCS       X          48-71
+
+Legend:
+
+  X    = Self
+  SYS  = Path traversing PCIe and NUMA nodes. Nodes are connected through SMP, such as QPI, UPI.
+  PHB  = Path traversing PCIe and the PCIe host bridge of a CPU.
+  PIX  = Path traversing a single PCIe switch
+  PXB  = Path traversing multipul PCIe switches
+  HCCS = Connection traversing HCCS.
+  NA   = Unknown relationship.
+
+### Assigned physical devices and live IP settings
+physical_npu=0
+address_0=10.52.65.3
+ipaddr:10.52.65.3
+netmask:255.255.255.0
+link status: UP
+physical_npu=1
+address_1=10.52.65.2
+ipaddr:10.52.65.2
+netmask:255.255.255.0
+link status: UP
+physical_npu=2
+address_2=10.52.65.9
+ipaddr:10.52.65.9
+netmask:255.255.255.0
+link status: UP
+physical_npu=7
+address_7=10.52.65.6
+ipaddr:10.52.65.6
+netmask:255.255.255.0
+link status: UP
+
+### Driver version
+Version=26.1.1
+ascendhal_version=7.35.23
+Innerversion=V100R001C10SPC009B220

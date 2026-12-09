@@ -3,3 +3,9 @@
 # Result manifests name byte-level SHA-256 values, including the original newlines.
 results/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 configs/basin-windows-v1/*.json -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve bytes referenced by the EXP1 and EXP2 archival manifests.
+workloads/swe-bench-pro/source_manifest.json -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+workloads/swe-bench-pro/sample_manifest.json -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+workloads/swe-bench-pro/statistics/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+workloads/swe-bench-pro/figures/*.csv -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+exp2-state-turnover/results/** -text !eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol

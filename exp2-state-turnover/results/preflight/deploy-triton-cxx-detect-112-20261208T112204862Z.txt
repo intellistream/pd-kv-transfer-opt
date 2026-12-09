@@ -1,0 +1,163 @@
+    return [description for pattern, description in AUTO_BLOCKIFY_BLACKLIST_RULES if pattern.search(ir_text)]
+
+
+def _warn_auto_blockify_disabled(kernel_name: str, blacklist_reasons) -> None:
+    if not blacklist_reasons:
+        return
+    reasons = ", ".join(blacklist_reasons)
+    print(f"[WARNING] AutoBlockify disabled for kernel '{kernel_name}'. "
+          f"Unsafe ops: {reasons}. Enabling may cause correctness issues. "
+          "The compiler keeps AutoBlockify disabled for this kernel.")
+
+
+def _enable_print_ub_bits() -> bool:
+    return os.getenv("ENABLE_PRINT_UB_BITS", "false").lower() in ("true", "1")
+
+
+def _enable_dump_memory_info() -> bool:
+    return os.getenv("TRITON_MEMORY_DISPLAY", "false").lower() in ("true", "1")
+
+
+def _enable_msdebug() -> bool:
+    return os.getenv("LLVM_EXTRACT_DI_LOCAL_VARIABLES", "false").lower() in ("true", "1")
+
+
+def _get_cxx():
+    cxx = os.environ.get("CC")
+    if cxx is None:
+        clangxx = shutil.which("clang++")
+        gxx = shutil.which("g++")
+        cxx = clangxx if clangxx is not None else gxx
+        if cxx is None:
+            raise RuntimeError("Failed to find C++ compiler")
+    return cxx
+
+
+def _build_npu_ext(obj_name: str, header_or_src_path, src_path=None, *, kernel_launcher="torch",
+                   precompile=False) -> str:
+    header_path = None
+    if src_path is None:
+        src_path = header_or_src_path
+    else:
+        header_path = header_or_src_path
+
+    suffix = sysconfig.get_config_var("EXT_SUFFIX")
+    src_dir = os.path.dirname(src_path)
+    so_path = os.path.join(src_dir, f"{obj_name}{suffix}")
+    cxx = _get_cxx()
+    cc_cmd = [cxx, src_path]
+    cc_cmd += [f"-w"]
+    if hasattr(sysconfig, "get_default_scheme"):
+        scheme = sysconfig.get_default_scheme()
+    else:
+        scheme = sysconfig._get_default_scheme()
+    if scheme == "posix_local":
+        scheme = "posix_prefix"
+    py_include_dir = sysconfig.get_paths(scheme=scheme)["include"]
+    cc_cmd += [f"-I{py_include_dir}"]
+    cc_cmd += [f"-I{os.path.dirname(os.path.realpath(__file__))}"]
+    asc_path = _get_ascend_path()
+    if header_path is not None:
+        cc_cmd += [f"-I{os.path.dirname(header_path)}"]
+
+    rt_path = os.path.join(asc_path, "include/experiment/runtime/runtime/rt.h")
+    if not os.path.exists(rt_path):
+        cc_cmd += [
+            f"-I{os.path.join(asc_path, 'pkg_inc')}",
+            f"-I{os.path.join(asc_path, 'pkg_inc/profiling')}",
+        ]
+
+    cc_cmd += [
+        f"-I{os.path.join(asc_path, 'include')}",
+        f"-I{os.path.join(asc_path, 'include/experiment')}",
+        f"-I{os.path.join(asc_path, 'include/experiment/msprof')}",
+        f"-I{pybind11.get_include()}",
+        f"-L{os.path.join(asc_path, 'lib64')}",
+        "-lruntime",
+        "-lascendcl",
+    ]
+    if kernel_launcher == "torch":
+        if obj_name == "npu_utils":
+            cc_cmd += get_backend_func("get_cc_cmd_npu_utils")
+        else:
+            cc_cmd += get_backend_func("get_cc_cmd")
+
+    cc_cmd += cann_version_compile_args()
+    cc_cmd += ["-std=c++17", "-shared", "-fPIC", "-o", so_path]
+
+    result = subprocess.run(cc_cmd, capture_output=True, text=True)
+
+    if result.returncode == 0:
+        return so_path
+    else:
+        raise RuntimeError(f"Failed to compile {src_path}, error: {result.stderr},cmd={cc_cmd}")
+
+
+def _get_kernel_target(metadata: dict):
+    if "target" not in metadata:
+        raise Exception("No target provided!")
+    sub_target = metadata["target"].arch
+    assert isinstance(sub_target, str)
+    if sub_target.startswith("Ascend910B"):
+        mix_mode = metadata["mix_mode"]
+        if mix_mode.lower().strip("_").startswith("aiv"):
+            return "ascend_910b_vec", "c220-vec", "aiv"
+        elif mix_mode.lower().strip("_").startswith("aic"):
+            return "ascend_910b_cube", "c220-cube", "aic"
+        else:
+            return "ascend_910b", "c220", "mix"
+    elif sub_target.startswith("Ascend910"):
+        return "ascend_910", "c100", "mix"
+    else:
+        raise NotImplementedError(f"NPU subtarget {sub_target} not supported yet")
+
+
+def _check_cxx11_abi():
+    return get_backend_func("cxx_abi")
+
+
+def convert_sigtype_to_int(sigty: str):
+    MAP_SIGTYPE_TO_INT = {
+        # Boolean
+        "i1": 12,  # BOOL
+        # Integer types
+        "i4": 29,  # INT4
+        "i8": 2,  # INT8
+        "i16": 6,  # INT16
+        "i32": 3,  # INT32
+        "i64": 9,  # INT64
+        # Unsigned integer types
+/var/tmp/exp2-state-turnover-20261208/runtime/build-tools:
+total 16K
+drwxr-xr-x  4 root root 4.0K Dec  8 09:38 .
+drwxr-xr-x 29 root root 4.0K Dec  8 11:11 ..
+drwxr-xr-x  2 root root 4.0K Dec  8 09:38 debs
+drwxr-xr-x  5 root root 4.0K Mar 24  2022 sysroot
+
+/var/tmp/exp2-state-turnover-20261208/runtime/build-tools/sysroot/usr/bin:
+total 37M
+drwxr-xr-x 2 root root 4.0K Mar 24  2022 .
+drwxr-xr-x 6 root root 4.0K Mar 24  2022 ..
+-rwxr-xr-x 1 root root  19K Nov 25 12:45 aarch64-linux-gnu-addr2line
+-rwxr-xr-x 1 root root  51K Nov 25 12:45 aarch64-linux-gnu-ar
+-rwxr-xr-x 1 root root 406K Nov 25 12:45 aarch64-linux-gnu-as
+-rwxr-xr-x 1 root root  15K Nov 25 12:45 aarch64-linux-gnu-c++filt
+lrwxrwxrwx 1 root root    6 Aug  5  2021 aarch64-linux-gnu-cpp -> cpp-11
+-rwxr-xr-x 1 root root 853K Dec 18  2025 aarch64-linux-gnu-cpp-11
+-rwxr-xr-x 1 root root 1.9M Nov 25 12:45 aarch64-linux-gnu-dwp
+-rwxr-xr-x 1 root root  31K Nov 25 12:45 aarch64-linux-gnu-elfedit
+lrwxrwxrwx 1 root root    6 Aug  5  2021 aarch64-linux-gnu-g++ -> g++-11
+-rwxr-xr-x 1 root root 857K Dec 18  2025 aarch64-linux-gnu-g++-11
+lrwxrwxrwx 1 root root    6 Aug  5  2021 aarch64-linux-gnu-gcc -> gcc-11
+-rwxr-xr-x 1 root root 857K Dec 18  2025 aarch64-linux-gnu-gcc-11
+lrwxrwxrwx 1 root root    9 Aug  5  2021 aarch64-linux-gnu-gcc-ar -> gcc-ar-11
+-rwxr-xr-x 1 root root  19K Dec 18  2025 aarch64-linux-gnu-gcc-ar-11
+lrwxrwxrwx 1 root root    9 Aug  5  2021 aarch64-linux-gnu-gcc-nm -> gcc-nm-11
+-rwxr-xr-x 1 root root  19K Dec 18  2025 aarch64-linux-gnu-gcc-nm-11
+lrwxrwxrwx 1 root root   13 Aug  5  2021 aarch64-linux-gnu-gcc-ranlib -> gcc-ranlib-11
+-rwxr-xr-x 1 root root  19K Dec 18  2025 aarch64-linux-gnu-gcc-ranlib-11
+lrwxrwxrwx 1 root root    7 Aug  5  2021 aarch64-linux-gnu-gcov -> gcov-11
+-rwxr-xr-x 1 root root 396K Dec 18  2025 aarch64-linux-gnu-gcov-11
+lrwxrwxrwx 1 root root   12 Aug  5  2021 aarch64-linux-gnu-gcov-dump -> gcov-dump-11
+-rwxr-xr-x 1 root root 244K Dec 18  2025 aarch64-linux-gnu-gcov-dump-11
+lrwxrwxrwx 1 root root   12 Aug  5  2021 aarch64-linux-gnu-gcov-tool -> gcov-tool-11

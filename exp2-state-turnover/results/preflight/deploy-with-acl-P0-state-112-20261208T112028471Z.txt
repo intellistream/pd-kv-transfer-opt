@@ -1,0 +1,41 @@
+Tue Dec  8 11:20:41 UTC 2026
+(APIServer pid=74323) INFO 12-08 11:19:28 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/Qwen2.5-14B-Instruct
+(APIServer pid=74323) INFO 12-08 11:19:28 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=74323) INFO 12-08 11:19:28 [api_utils.py:347] 
+(APIServer pid=74323) INFO 12-08 11:19:28 [api_utils.py:286] non-default args: {'model_tag': '/models/Qwen2.5-14B-Instruct', 'host': '192.168.0.84', 'port': 8100, 'disable_uvicorn_access_log': True, 'enable_request_id_headers': True, 'model': '/models/Qwen2.5-14B-Instruct', 'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 32768, 'enforce_eager': True, 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utiliza
+(APIServer pid=74323) INFO 12-08 11:19:28 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=74323) INFO 12-08 11:19:28 [model.py:2031] Using max model len 32768
+(APIServer pid=74323) INFO 12-08 11:19:28 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=74323) WARNING 12-08 11:19:28 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=74323) WARNING 12-08 11:19:28 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=74323) INFO 12-08 11:19:28 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=74323) INFO 12-08 11:19:28 [vllm.py:1596] Cudagraph is disabled under eager mode
+(APIServer pid=74323) INFO 12-08 11:19:28 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=74323) WARNING 12-08 11:19:28 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+(APIServer pid=74323) INFO 12-08 11:19:28 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(APIServer pid=74323) INFO 12-08 11:19:28 [ascend_config.py:161] Dynamic EPLB is False
+(APIServer pid=74323) INFO 12-08 11:19:28 [ascend_config.py:162] The number of redundant experts is 0
+(APIServer pid=74323) INFO 12-08 11:19:28 [platform.py:1091] Compilation disabled, using eager mode by default
+(APIServer pid=74323) INFO 12-08 11:19:28 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=74323) INFO 12-08 11:19:28 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=74323) INFO 12-08 11:19:28 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+INFO 12-08 11:19:54 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:19:54 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:19:54 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:19:54 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:19:54 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(EngineCore pid=74562) 2026-12-08 11:20:13,465 - 74562 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.1.post1.dev103+ga67f6a5dd.empty: default 1
+(EngineCore pid=74562) INFO 12-08 11:20:13 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=74562) INFO 12-08 11:20:14 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=74562) INFO 12-08 11:20:14 [core.py:123] Initializing a V1 LLM engine (v0.28.1.post1.dev103+ga67f6a5dd) with config: model='/models/Qwen2.5-14B-Instruct', speculative_config=None, tokenizer='/models/Qwen2.5-14B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_form
+(EngineCore pid=74562) INFO 12-08 11:20:14 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=192.168.0.84 (local), world_size=2, local_world_size=2
+INFO 12-08 11:20:35 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:20:35 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:20:35 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:20:36 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:20:36 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:20:36 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:20:36 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:20:36 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:20:36 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-08 11:20:36 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.

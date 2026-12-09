@@ -1,0 +1,100 @@
+host-192-168-0-84
+bond1_ifindex=18
+INFO 12-08 11:12:23 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:12:23 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:12:23 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:12:23 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:12:24 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-08 11:12:43 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:12:43 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:13:26 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:13:26 [model.py:2031] Using max model len 32768
+INFO 12-08 11:13:26 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-08 11:13:26 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 11:13:26 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 11:13:26 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:13:26 [vllm.py:1596] Cudagraph is disabled under eager mode
+INFO 12-08 11:13:26 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:13:26 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:13:26 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:13:26 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:13:26 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:13:26 [platform.py:1091] Compilation disabled, using eager mode by default
+INFO 12-08 11:13:26 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:13:26 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-08 11:13:26 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --enforce-eager --host 192.168.0.84 --port 8100 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_producer\", \"kv_rank\": 0, \"kv_port\": 20000, \"kv_ip\": \"192.168.0.84\", \"engine_id\": \"P0\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 4,
+      "smi_logical_id": 1,
+      "device_ip": "10.52.65.17",
+      "numa": 0
+    },
+    {
+      "physical_id": 5,
+      "smi_logical_id": 2,
+      "device_ip": "10.52.65.16",
+      "numa": 0
+    }
+  ],
+  "available_static_tcp_ports": [
+    8000,
+    8001,
+    8100,
+    20000,
+    20001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}
+INFO 12-08 11:13:51 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 11:13:51 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-08 11:13:51 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 11:13:51 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-08 11:13:52 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-08 11:14:10 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-08 11:14:10 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-08 11:14:11 [model.py:691] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:14:11 [model.py:2031] Using max model len 32768
+INFO 12-08 11:14:11 [scheduler.py:331] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-08 11:14:11 [vllm.py:1382] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 11:14:11 [vllm.py:1417] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 11:14:11 [kernel.py:372] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 11:14:11 [vllm.py:1596] Cudagraph is disabled under eager mode
+INFO 12-08 11:14:11 [utils.py:224] No quantization signature detected from model files for "/models/Qwen2.5-14B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+WARNING 12-08 11:14:11 [platform.py:652] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+INFO 12-08 11:14:11 [platform.py:864] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+INFO 12-08 11:14:11 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-08 11:14:11 [ascend_config.py:162] The number of redundant experts is 0
+INFO 12-08 11:14:11 [platform.py:1091] Compilation disabled, using eager mode by default
+INFO 12-08 11:14:11 [platform.py:1168] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+INFO 12-08 11:14:11 [platform.py:1357] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-08 11:14:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+{
+  "command": "vllm serve /models/Qwen2.5-14B-Instruct --tensor-parallel-size 2 --data-parallel-size 1 --pipeline-parallel-size 1 --prefill-context-parallel-size 1 --decode-context-parallel-size 1 --max-model-len 32768 --max-num-seqs 64 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 --dtype bfloat16 --kv-cache-dtype bfloat16 --block-size 128 --enable-prefix-caching --enable-chunked-prefill --scheduling-policy fcfs --cpu-offload-gb 0 --seed 42 --api-server-count 1 --enable-request-id-headers --disable-uvicorn-access-log --additional-config '{\"enable_cpu_binding\": true}' --enforce-eager --host 192.168.0.84 --port 8101 --kv-transfer-config '{\"kv_connector\": \"MooncakeConnectorV1\", \"kv_buffer_device\": \"npu\", \"kv_parallel_size\": 1, \"kv_load_failure_policy\": \"fail\", \"kv_role\": \"kv_producer\", \"kv_rank\": 0, \"kv_port\": 21000, \"kv_ip\": \"192.168.0.84\", \"engine_id\": \"P1\", \"kv_connector_extra_config\": {\"prefill\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}, \"decode\": {\"tp_size\": 2, \"dp_size\": 1, \"pp_size\": 1}}}'",
+  "cards": [
+    {
+      "physical_id": 3,
+      "smi_logical_id": 0,
+      "device_ip": "10.52.65.12",
+      "numa": 4
+    },
+    {
+      "physical_id": 6,
+      "smi_logical_id": 3,
+      "device_ip": "10.52.65.15",
+      "numa": 2
+    }
+  ],
+  "available_static_tcp_ports": [
+    8000,
+    8001,
+    8101,
+    21000,
+    21001
+  ],
+  "connector": "vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_connector",
+  "conflicts": {}
+}

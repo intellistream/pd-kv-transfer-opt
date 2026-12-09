@@ -1,0 +1,126 @@
+experiment_id: EXP2-A1
+date: '2026-12-08'
+status: pilot_validation_in_progress
+current_allocation: current_topology.yaml
+hardware:
+  operating_system: Ubuntu 22.04.5 LTS
+  kernel: 5.10.0-153.12.0.92.oe2203sp2.aarch64
+  architecture: aarch64
+  device: Ascend 910B2
+  hbm_gib_per_card: 64
+  driver: 26.1.1
+  firmware: 9.0.0.9.220
+  ascendhal: 7.35.23
+  nodes:
+    prefill:
+      workspace: myc/shengxiang-112
+      control_host: 192.168.0.84
+      control_interface: bond1
+      physical_cards: [3, 4, 5, 6]
+    decode:
+      workspace: myc/shengxiang-180
+      control_host: 192.168.0.6
+      control_interface: bond1
+      physical_cards: [0, 1, 2, 7]
+software_source:
+  vllm_hust_commit: a67f6a5dda6e6b81eb42d0ef82c7fca864ca969f
+  vllm_ascend_hust_commit: 74f0c0a272376412b51e1c1864803d5f3a0f1b5f
+  ascend_verified_core_commit_file: .github/vllm-main-verified.commit
+  catlass_commit: 41bf90da655bba3c66d0acd7e00abe33960ecfd6
+  cann_vendor_image: swr.cn-south-1.myhuaweicloud.com/ascendhub/cann:9.1.0-910b-ubuntu22.04-py3.12
+  cann_arm64_manifest: sha256:0033becbf14a72a2fcfd4614b242709184986652a3cd807cf3b7813aadb65116
+  stage_prefix: /var/tmp/exp2-state-turnover-20261208/runtime
+  python: 3.12.13
+  torch: 2.13.0+cpu
+  torch_npu: 2.13.0rc1
+  triton_ascend: 3.6.0
+  transformers: 5.14.1
+  tokenizers: 0.22.2
+  mooncake_transfer_engine_npu: 0.3.13.post1
+  vllm_hust_wheel:
+    version: 0.28.1.post1.dev103+ga67f6a5dd.empty
+    sha256: a111fa1c6f377c5fa5917aa2afb6a35f583825702f3dcf6d01b952e383e6a780
+  vllm_ascend_hust_wheel:
+    version: 0.25.1rc2.dev125+hust.20260903.4.g74f0c0a2.d20261208
+    sha256: a08241155123a9b7a1c9bf3a15a11ed9328dee136765f408896cfd2c9dd7fd44
+    build_only_patch_sha256: b505d3a601fb23b0b10106e640f20f141f2852b081a4ce29dc118a9eb0cfea1d
+  python_constraints: python_vendor_constraints.txt
+runtime_observed:
+  coder_workspace_image_digest: null
+  cann: '9.1.0'
+  hccl:
+    version: '9.1.0'
+    libhccl_sha256: e7742392619bd0f7bfd1b55552070f9811b25ed3017eefd49ed2c1f9f45fc647
+    tp2_all_reduce_passed:
+      prefill: [[4, 5], [3, 6]]
+      decode: [[0, 1], [2, 7]]
+  hixl:
+    library: libcann_hixl.so
+    sha256: 6245dcf86fef33ed6873a40f0d4e35ad0db4754b9b6765645cf4c29f426efa2c
+    dynamic_load_passed: true
+  msprof:
+    path_relative_to_toolkit: bin/msprof
+    help_available: true
+    isolated_hixl_capture_validated: true
+  module_root: /var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages
+  module_files:
+    torch: torch/__init__.py
+    torch_npu: torch_npu/__init__.py
+    transformers: transformers/__init__.py
+    mooncake: mooncake/engine.so
+    vllm: vllm/__init__.py
+    vllm_ascend: vllm_ascend/__init__.py
+    vllm_ascend_native: vllm_ascend/vllm_ascend_C.cpython-312-aarch64-linux-gnu.so
+    mooncake_connector: vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_connector.py
+  python_freeze_sha256: d7c8773372930a8eb968bdb322682cf7dcbbfe40070487da3a451eac14f8cf27
+  logical_to_physical:
+    prefill: [3, 4, 5, 6]
+    decode: [0, 1, 2, 7]
+  bf16_h2d_d2h_passed_cards: 8
+  mooncake:
+    package: mooncake-transfer-engine-npu
+    version: 0.3.13.post1
+    pypi_wheel_sha256: ba134f2cc99784aa32404c3a1406e3c85400792fb2c62bb458cd4757a07cc4bb
+    import_probe_exit: 0
+    local_device_registration_passed: true
+    local_device_deregistration_passed: true
+    hccn_conf_mounted:
+      prefill: true
+      decode: true
+    device_rdma_verified: true
+    isolated_paths_verified: 4
+  diagnostic_dependency_metadata:
+    numpy: 1.26.4
+    triton_ascend_requires: numpy==1.26.4
+    opencv_python_headless: 4.13.0.92
+    opencv_requires: numpy>=2
+    observed_native_opencv_roundtrip: {prefill: true, decode: true}
+  environment_validated: true
+  engine_config_frozen: true
+  serving_instances_validated: 4
+  fixed_pairs_validated: 2
+  smoke_requests_joined: 10
+  pilot_requests_joined: 30
+  formal_requests_target: 3000
+  formal_requests_started: 0
+  formal_requests_succeeded: 0
+  formal_requests_failed: 0
+model:
+  id: Qwen/Qwen2.5-14B-Instruct
+  directory: /models/Qwen2.5-14B-Instruct
+  type: qwen2
+  architecture: Qwen2ForCausalLM
+  dtype: bfloat16
+  layers: 48
+  query_heads: 40
+  kv_heads: 8
+  head_dimension: 128
+  hidden_dimension: 5120
+  max_positions: 32768
+  weight_file_bytes: 29540134000
+  weight_shards: 8
+  indexed_tensors: 579
+  weight_config_sha256: 0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e
+  tokenizer_sha256: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+  weight_header_set_sha256: 4b334d76be23ff467573a8efdd462d87f3de6896be5b3d46ed8f17da59407752
+  weight_payload_sha256_matches_across_nodes: true

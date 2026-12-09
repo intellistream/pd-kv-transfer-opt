@@ -1,5 +1,6 @@
 """Low-overhead scheduler, worker and NPU forward timestamps."""
 from collections import deque
+from contextlib import nullcontext
 import functools
 import hashlib
 import importlib.abc
@@ -8,7 +9,7 @@ import os
 import sys
 import time
 
-from pd_kv_transfer_opt.profiling.scoped_native_observability import InstallFilter as NativeInstallFilter, emit
+from pd_kv_transfer_opt.profiling.scoped_native_observability import InstallFilter as NativeInstallFilter, emit, span
 
 
 def chunk_rows(output):
@@ -88,6 +89,7 @@ def observe_runner(module, event_prefix='p_chunk'):
     graph_setting = ('ISSUE23_D_GRAPH_REPLAY_OBSERVABILITY' if event_prefix == 'd_step'
                      else 'ISSUE23_P_GRAPH_REPLAY_OBSERVABILITY')
     observe_graph = os.environ.get(graph_setting) == '1'
+    detailed = event_prefix == 'p_chunk' and os.environ.get('ISSUE23_P_BATCH_TIMELINE') == '1'
     replay_calls = 0
     if observe_graph:
         graph_class = module.torch.npu.NPUGraph
@@ -96,7 +98,13 @@ def observe_runner(module, event_prefix='p_chunk'):
         @functools.wraps(original_replay)
         def replay(self):
             nonlocal replay_calls
-            result = original_replay(self)
+            if detailed and active is not None:
+                start = time.monotonic_ns()
+                result = original_replay(self)
+                emit(f'{event_prefix}_graph_submit', batch=active[0], begin_ns=start,
+                     return_ns=time.monotonic_ns())
+            else:
+                result = original_replay(self)
             if active is not None:
                 replay_calls += 1
             return result
@@ -121,13 +129,18 @@ def observe_runner(module, event_prefix='p_chunk'):
     @functools.wraps(original_execute)
     def execute(self, scheduler_output, *args, **kwargs):
         nonlocal active
-        if self.device.index != 0 or not scheduler_output.total_num_scheduled_tokens:
+        if (self.device.index != 0 and not detailed) or not scheduler_output.total_num_scheduled_tokens:
             return original_execute(self, scheduler_output, *args, **kwargs)
         flush()
-        active = (batch_key(chunk_rows(scheduler_output)), time.monotonic_ns())
+        rows = chunk_rows(scheduler_output)
+        key, entered = active = batch_key(rows), time.monotonic_ns()
         try:
-            return original_execute(self, scheduler_output, *args, **kwargs)
+            with span(f'p_batch_{key}') if detailed else nullcontext():
+                return original_execute(self, scheduler_output, *args, **kwargs)
         finally:
+            if detailed:
+                emit(f'{event_prefix}_worker', batch=key, device=self.device.index, worker_enter_ns=entered,
+                     worker_return_ns=time.monotonic_ns(), rows=rows)
             active = None
 
     @functools.wraps(original_forward)
@@ -148,7 +161,8 @@ def observe_runner(module, event_prefix='p_chunk'):
                 first = None
                 disable_timing(error)
         begin = time.monotonic_ns()
-        result = original_forward(self, *args, **kwargs)
+        with span(f'p_forward_{key}') if detailed else nullcontext():
+            result = original_forward(self, *args, **kwargs)
         submitted = time.monotonic_ns()
         if observe_graph:
             emit(f'{event_prefix}_graph', batch=key, runtime_mode=graph_mode, padded_tokens=int(padded_tokens),
@@ -167,8 +181,15 @@ def observe_runner(module, event_prefix='p_chunk'):
 
     @functools.wraps(original_sample)
     def sample(self, *args, **kwargs):
-        result = original_sample(self, *args, **kwargs)
-        if self.device.index == 0:
+        if detailed:
+            begin = time.monotonic_ns()
+            with span('p_sample_tokens'):
+                result = original_sample(self, *args, **kwargs)
+            emit(f'{event_prefix}_sample', device=self.device.index, begin_ns=begin,
+                 return_ns=time.monotonic_ns())
+        else:
+            result = original_sample(self, *args, **kwargs)
+        if self.device.index == 0 or detailed:
             flush()
         return result
 

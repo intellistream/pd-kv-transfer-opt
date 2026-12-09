@@ -1,0 +1,22 @@
+
+### Extensions and build switches
+tar: arctic_inference-0.1.1/CMakeLists.txt: Not found in archive
+tar: Exiting with failure status due to previous errors
+23:import torch
+25:from setuptools import Extension, setup
+38:class CMakeExtension(Extension):
+47:    def build_extension(self, ext: CMakeExtension) -> None:
+70:            f"-DTORCH_CMAKE_PREFIX_PATH={torch.utils.cmake_prefix_path}",
+74:        minimal_build_env = os.environ.get("ARCTIC_MINIMAL_BUILD",
+76:        if minimal_build_env and torch.cuda.is_available():
+77:            major, minor = torch.cuda.get_device_capability()
+169:ext_modules=[]
+171:if os.environ.get("ARCTIC_INFERENCE_PRECOMPILED_OPS", "").lower() in ("1", "true", "on"):
+172:    ext_modules.append(
+173:        CMakeExtension("arctic_inference.custom_ops", "csrc/custom_ops"),
+176:ext_modules.append(
+177:     CMakeExtension("arctic_inference.suffix_decoding._C",
+182:    ext_modules=ext_modules,
+
+### Arm64 PyTorch 2.7 wheels
+torch-2.7.0-cp312-cp312-manylinux_2_28_aarch64.whl

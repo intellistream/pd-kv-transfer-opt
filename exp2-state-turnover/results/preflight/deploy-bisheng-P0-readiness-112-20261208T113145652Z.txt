@@ -1,0 +1,28 @@
+Tue Dec  8 11:31:57 UTC 2026
+P0
+    PID    PPID     SID STAT COMMAND
+  77835   77768   77835 Ssl  vllm
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     return func(*args, **kwargs)
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 362, in _initialize_kv_caches
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 122, in initialize_from_config
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     self.collective_rpc("initialize_from_config", args=(kv_cache_configs,))
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 448, in collective_rpc
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     return future if non_block else future.result()
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]                                     ^^^^^^^^^^^^^^^
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 99, in result
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     return super().result()
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]            ^^^^^^^^^^^^^^^^
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     return self.__get_result()
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/cann/vendor/usr/local/python3.12.13/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     raise self._exception
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     response = self.aggregate(self.get_response())
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]                               ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]   File "/var/tmp/exp2-state-turnover-20261208/runtime/venv-abi-diagnostic/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 437, in get_response
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430]     raise RuntimeError(
+(EngineCore pid=78097) ERROR 12-08 11:31:52 [core.py:1430] RuntimeError: Worker failed with error 'Mooncake memory registration failed.', please check the stack trace above for the root cause
+I1208 11:31:56.379956 78291 ascend_direct_transport.cpp:104] AscendDirectTransport destructor called

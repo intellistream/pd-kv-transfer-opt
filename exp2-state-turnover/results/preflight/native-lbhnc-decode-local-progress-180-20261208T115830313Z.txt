@@ -1,0 +1,31 @@
+Tue Dec  8 11:58:41 UTC 2026
+D0
+    PID    PPID     SID STAT COMMAND
+  42750       1   42750 Ssl  vllm
+INFO 12-08 11:56:11 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(EngineCore pid=43028) INFO 12-08 11:56:31 [core.py:123] Initializing a V1 LLM engine (v0.28.1.post1.dev103+ga67f6a5dd) with config: model='/models/Qwen2.5-14B-Instruct', speculative_config=None, tokenizer='/models/Qwen2.5-14B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None,
+INFO 12-08 11:56:55 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-08 11:56:55 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(Worker_TP0 pid=43237) INFO 12-08 11:57:34 [model_runner_v1.py:4032] Loading model weights took 13.9438 GB
+(Worker_TP1 pid=43238) INFO 12-08 11:57:34 [model_runner_v1.py:4032] Loading model weights took 13.9438 GB
+(Worker_TP0 pid=43237) [rank0]:W1208 11:57:49.965000 43237 torch/_inductor/codecache.py:1193] pre_grad_custom_pass run_register_pre_custom_passes does not implement uuid(); falling back to early timing (pre-grad pass cache will be bypassed). Implement uuid() on your CustomGraphPass to enable caching
+(Worker_TP1 pid=43238) [rank1]:W1208 11:57:50.446000 43238 torch/_inductor/codecache.py:1193] pre_grad_custom_pass run_register_pre_custom_passes does not implement uuid(); falling back to early timing (pre-grad pass cache will be bypassed). Implement uuid() on your CustomGraphPass to enable caching
+I1208 11:58:28.392613 43238 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c600000000, length:42970644480, mem type:device, engine index:0
+I1208 11:58:28.406960 43237 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c600000000, length:42970644480, mem type:device, engine index:0
+(Worker_TP0 pid=43237) INFO 12-08 11:58:33 [gpu_model_runner.py:7004] Graph capturing finished in 5 secs, took 0.37 GiB
+(APIServer pid=42750) INFO:     Application startup complete.
+D1
+    PID    PPID     SID STAT COMMAND
+  42760       1   42760 Ssl  vllm
+INFO 12-08 11:56:10 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(EngineCore pid=43016) INFO 12-08 11:56:29 [core.py:123] Initializing a V1 LLM engine (v0.28.1.post1.dev103+ga67f6a5dd) with config: model='/models/Qwen2.5-14B-Instruct', speculative_config=None, tokenizer='/models/Qwen2.5-14B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None,
+INFO 12-08 11:56:51 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-08 11:56:52 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(Worker_TP1 pid=43227) INFO 12-08 11:57:28 [model_runner_v1.py:4032] Loading model weights took 13.9438 GB
+(Worker_TP0 pid=43226) INFO 12-08 11:57:33 [model_runner_v1.py:4032] Loading model weights took 13.9438 GB
+(Worker_TP1 pid=43227) [rank1]:W1208 11:57:48.446000 43227 torch/_inductor/codecache.py:1193] pre_grad_custom_pass run_register_pre_custom_passes does not implement uuid(); falling back to early timing (pre-grad pass cache will be bypassed). Implement uuid() on your CustomGraphPass to enable caching
+(Worker_TP0 pid=43226) [rank0]:W1208 11:57:48.610000 43226 torch/_inductor/codecache.py:1193] pre_grad_custom_pass run_register_pre_custom_passes does not implement uuid(); falling back to early timing (pre-grad pass cache will be bypassed). Implement uuid() on your CustomGraphPass to enable caching
+I1208 11:58:27.534276 43227 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c600000000, length:42970644480, mem type:device, engine index:0
+I1208 11:58:27.849718 43226 transfer_executor_base.cpp:529] TransferExecutor register mem addr:0x12c600000000, length:42970644480, mem type:device, engine index:0
+(Worker_TP0 pid=43226) INFO 12-08 11:58:33 [gpu_model_runner.py:7004] Graph capturing finished in 6 secs, took 0.37 GiB
+(APIServer pid=42760) INFO:     Application startup complete.
