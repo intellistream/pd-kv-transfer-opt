@@ -1,10 +1,19 @@
 # 关键实验结果
 
+## EXP2-C.3 双侧二维 H2D
+
+复用 C.2 的 32 会话、600 秒窗口后，C.3 输出 **58,743 token / 717.91 s = 81.82 token/s**，较 C.2 的 38,473 token / 716.64 s 提升 **52.42%**，较 C 的 75,136 token / 718.38 s 低 **21.77%**。P/D H2D 设备事件带宽 P50 为 **137.22 / 138.26 Gbps**。计入 CPU 重排与完成通知后为 **24.72 / 18.11 Gbps**。D 端重排 P50 为 1.25 s，RDMA API P50 为 7.53 ms。剩余时间主要落在本地准备、排队和 Decode 供给链。[C.3 报告与归档校验](../exp2-state-turnover/exp2-c3/EXP2_C3_REPORT.md)
+
 ## EXP2-C.2 D 端跨轮 DRAM 恢复
 
 EXP2-C.2 在 B3 的 32 Sessions、600 秒窗口内补齐 D 端本地恢复。115 条完成请求同时使用 H2D 和 RDMA。D 端本地恢复 **5,170,816 Token / 946.81 GiB**，D DRAM 命中率 **93.97%**。完成请求的 D 端 RDMA 总量从 EXP2-C 的 **1,761.66 GiB** 降至 **33.33 GiB**，但两轮完成集合不同；109 条同轨迹请求的 RDMA 总量减少 **899.79 GiB**。同一请求中 H2D 与 RDMA 都实际发生，全部选中加载器完成后才进入 Decode-ready。
 
 远端传输减少后，含排空吞吐从 **104.59** 降至 **53.69 Token/s**，TTFT P50 从 **64.86** 升至 **90.72 秒**，TPOT P50 从 **72.32** 升至 **118.52 ms**。主要暴露项变为 P/D DRAM→HBM 恢复、D allocation 和恢复后的供给等待，RDMA 已缩小为毫秒级后缀。 [完整报告与配置](../exp2-state-turnover/exp2-c2/EXP2_C2_REPORT.md) · [数据、图表与哈希](../exp2-state-turnover/exp2-c2/results/SHA256SUMS)
+
+单卡 4 GiB 分散页 H2D 复测的端到端 P50 为 **1,906.04 ms（18.03 Gbps）**。CANN 9.1 的独立诊断在一次 `aclrtMemcpyBatchAsync` 下关联到 **16,384 个 PCIe DMA SQE**。正式诊断样本的内层 Runtime 调用耗时 **1,661.82 ms**，设备任务区间并集只有 **208.04 ms**。细粒度开销主要出现在 CANN Runtime 的主机提交路径。[复测与调用证据](../exp2-state-turnover/h2d-dma/B3_ACL_REPORT.md)
+
+同一卡上的后续 HiCache 对照复用相同的 4 GiB 和逻辑页映射。`transfer_kv_dim_exchange` 含主机布局重排的端到端 P50 为 **375.35 ms（91.54 Gbps）**，历史分散页批量 DMA 为 **1,906.04 ms（18.03 Gbps）**。主机重排 P50 为 104.70 ms，重排结束到 H2D 完成的 P50 为 270.56 ms。[HiCache 对照与原始测量](../exp2-state-turnover/h2d-dma/HICACHE_REPORT.md)
+
 ## SWE-bench Pro 工具回复索引的 RDMA 带宽对照
 
 原生 Qwen3.5-35B-A3B 双机 2P2D 在两种 96 并发索引负载上各完成一次资格轮和四个对照臂。每口从 12.5 提至 25 Gbps，完整动作与工具回复版的含排空输出吞吐从 112.68 升至 143.25 token/s（+27.13%），完整工具回复版从 112.75 升至 150.47 token/s（+33.46%）。共归档 88,480 条成功请求，其中 70,784 条进入对照。[实测数据、负载构造与复算](../results/2026-12-02-swe-rdma-workload-search/README.md)

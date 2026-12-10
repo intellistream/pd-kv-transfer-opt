@@ -1,0 +1,108 @@
+{
+  "run_id": "",
+  "formal_windows_wall_ns": {
+    "B3": [
+      1796893172676909806,
+      1796893772677248449
+    ]
+  },
+  "hbm_block_tokens": 128,
+  "context_tokens": 131072,
+  "TP": 2,
+  "YaRN_factor": 4.0,
+  "source_manifest_sha256": "2ae978072f51eaa399613973878dccb6aeee9562df106c9e277ea588e1dc0920",
+  "runtime_configuration": {
+    "P0": {
+      "HBM_blocks_including_null": 3388,
+      "h2d_backend": "sgl-dim-exchange",
+      "h2d_scratch": "one reusable pinned page-first buffer per rank",
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_producer"
+        }
+      ]
+    },
+    "P1": {
+      "HBM_blocks_including_null": 3388,
+      "h2d_backend": "sgl-dim-exchange",
+      "h2d_scratch": "one reusable pinned page-first buffer per rank",
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_producer"
+        }
+      ]
+    },
+    "D0": {
+      "HBM_blocks_including_null": 3415,
+      "h2d_backend": "sgl-dim-exchange",
+      "h2d_scratch": "one reusable pinned page-first buffer per rank",
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_consumer"
+        }
+      ]
+    },
+    "D1": {
+      "HBM_blocks_including_null": 3415,
+      "h2d_backend": "sgl-dim-exchange",
+      "h2d_scratch": "one reusable pinned page-first buffer per rank",
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_consumer"
+        }
+      ]
+    }
+  },
+  "raw_sources_sha256": {
+    "node-112.tar.gz": "795a31e072d071d4488600d645003e44443ef2372c628dff042ede70de424349",
+    "node-180.tar.gz": "0eddd6db06907f0ea931962b340fa199ac2725587365491da2b9b47f6a56fa71"
+  }
+}

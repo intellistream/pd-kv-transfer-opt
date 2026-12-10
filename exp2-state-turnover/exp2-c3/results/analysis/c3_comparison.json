@@ -1,0 +1,424 @@
+{
+  "runs": {
+    "C": {
+      "throughput": {
+        "run": "B3",
+        "target_sessions": "32",
+        "formal_submitted": "199",
+        "completed_in_window": "168",
+        "completed_in_drain": "27",
+        "warmup_completed_in_window": "30",
+        "failed": "0",
+        "unfinished": "4",
+        "output_tokens": "75136",
+        "last_completion_seconds": "718.376693644",
+        "output_tokens_per_second_including_drain": "104.59136643042949",
+        "completed_requests_per_second_including_drain": "0.2714453318506941",
+        "window_stream_output_tokens_all_cohorts": "83207",
+        "window_stream_tokens_per_second_all_cohorts": "138.67833238107545",
+        "median_active_sessions": "32.0",
+        "median_in_flight": "31.0",
+        "peak_in_flight": "32",
+        "relative_throughput_vs_B1": "0.791858085131673"
+      },
+      "latency_p50_ms": {
+        "ttft_ms": 64861.209569,
+        "tpot_ms": 72.31609322696247,
+        "e2e_ms": 87242.993492,
+        "p_queue_ms": 36976.732305,
+        "p_queue_excluding_dram_ms": 11360.777716999997,
+        "p_forward_ms": 1038.652587890625,
+        "p_dram_wait_ms": 22943.322014,
+        "d_dram_wait_ms": 238.42858,
+        "d_rdma_wait_ms": 763.51824,
+        "d_allocation_ms": 1.252538,
+        "d_queue_after_ready_ms": 1.807922,
+        "d_forward_ms": 10783.341655731201,
+        "proxy_ms": 0.901211
+      },
+      "rdma_payload_bytes": 1891563995136.0,
+      "host_cache_hit_tokens": {
+        "p": 8756736.0,
+        "d": 0.0
+      }
+    },
+    "C.2": {
+      "throughput": {
+        "run": "B3",
+        "target_sessions": "32",
+        "formal_submitted": "125",
+        "completed_in_window": "93",
+        "completed_in_drain": "24",
+        "warmup_completed_in_window": "31",
+        "failed": "0",
+        "unfinished": "8",
+        "output_tokens": "38473",
+        "last_completion_seconds": "716.640632946",
+        "output_tokens_per_second_including_drain": "53.68520598928836",
+        "completed_requests_per_second_including_drain": "0.1632617446195186",
+        "window_stream_output_tokens_all_cohorts": "53566",
+        "window_stream_tokens_per_second_all_cohorts": "89.27666614588611",
+        "median_active_sessions": "32.0",
+        "median_in_flight": "31.0",
+        "peak_in_flight": "32",
+        "relative_throughput_vs_B1": ""
+      },
+      "latency_p50_ms": {
+        "ttft_ms": 90717.607762,
+        "tpot_ms": 118.51901401624464,
+        "e2e_ms": 117390.589028,
+        "p_queue_ms": 15419.191754,
+        "p_queue_excluding_dram_ms": 6872.529154000002,
+        "p_forward_ms": 377.83428955078125,
+        "p_dram_wait_ms": 7221.255086,
+        "d_dram_wait_ms": 6272.939723,
+        "d_rdma_wait_ms": 6278.211468,
+        "d_allocation_ms": 6451.841426,
+        "d_queue_after_ready_ms": 2.098863,
+        "d_forward_ms": 11181.872375488281,
+        "proxy_ms": 0.895412
+      },
+      "rdma_payload_bytes": 35785801728.0,
+      "host_cache_hit_tokens": {
+        "p": 4953856.0,
+        "d": 5301734.0
+      }
+    },
+    "C.3": {
+      "throughput": {
+        "run": "B3",
+        "target_sessions": "32",
+        "formal_submitted": "157",
+        "completed_in_window": "125",
+        "completed_in_drain": "29",
+        "warmup_completed_in_window": "30",
+        "failed": "0",
+        "unfinished": "3",
+        "output_tokens": "58743",
+        "last_completion_seconds": "717.913471401",
+        "output_tokens_per_second_including_drain": "81.82462419233295",
+        "completed_requests_per_second_including_drain": "0.2145105310525386",
+        "window_stream_output_tokens_all_cohorts": "69018",
+        "window_stream_tokens_per_second_all_cohorts": "115.02999558476535",
+        "median_active_sessions": "32.0",
+        "median_in_flight": "31.0",
+        "peak_in_flight": "32",
+        "relative_throughput_vs_B1": ""
+      },
+      "latency_p50_ms": {
+        "ttft_ms": 71457.774101,
+        "tpot_ms": 98.6179203095767,
+        "e2e_ms": 97378.501621,
+        "p_queue_ms": 8349.89688,
+        "p_queue_excluding_dram_ms": 5327.572896000001,
+        "p_forward_ms": 319.04017639160156,
+        "p_dram_wait_ms": 1954.145899,
+        "d_dram_wait_ms": 3227.4702310000002,
+        "d_rdma_wait_ms": 3227.4702310000002,
+        "d_allocation_ms": 4813.0321045,
+        "d_queue_after_ready_ms": 2.0809535,
+        "d_forward_ms": 12702.86266708374,
+        "proxy_ms": 0.9064004999999999
+      },
+      "rdma_payload_bytes": 49425678336.0,
+      "host_cache_hit_tokens": {
+        "p": 6814976.0,
+        "d": 7330095.0
+      }
+    }
+  },
+  "matched_c3_minus_baseline": {
+    "C": {
+      "matched": 150,
+      "differences": {
+        "ttft_ms": {
+          "n": 150,
+          "median_delta": 11230.278903000002,
+          "sum_delta": 1497698.9915229995
+        },
+        "tpot_ms": {
+          "n": 150,
+          "median_delta": 25.83076649083334,
+          "sum_delta": 5107.193563225511
+        },
+        "e2e_ms": {
+          "n": 150,
+          "median_delta": 23354.31724550001,
+          "sum_delta": 3379241.563993001
+        },
+        "payload_bytes": {
+          "n": 150,
+          "median_delta": -7386169344.0,
+          "sum_delta": -1374154653696.0
+        }
+      }
+    },
+    "C.2": {
+      "matched": 109,
+      "differences": {
+        "ttft_ms": {
+          "n": 109,
+          "median_delta": -22625.847687999994,
+          "sum_delta": -2461201.0178369987
+        },
+        "tpot_ms": {
+          "n": 109,
+          "median_delta": -20.825379055422857,
+          "sum_delta": -2064.852728981953
+        },
+        "e2e_ms": {
+          "n": 109,
+          "median_delta": -31429.17130300001,
+          "sum_delta": -3440457.0833730004
+        },
+        "payload_bytes": {
+          "n": 109,
+          "median_delta": 0.0,
+          "sum_delta": -75497472.0
+        }
+      }
+    }
+  },
+  "rank_tasks": {
+    "C.2": {
+      "D": {
+        "D2H": {
+          "jobs": 820,
+          "bytes": 40315650048,
+          "p50": {
+            "execute_ms": 1.2494900226593018,
+            "enqueue_to_submit_ms": 98.871202,
+            "payload_Gbps": 88.67018019824081
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 820,
+              "nonzero": 816,
+              "p50_ms": 1.125
+            },
+            "other_dma_overlap_ms": {
+              "observed": 820,
+              "nonzero": 39,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 820,
+              "nonzero": 9,
+              "p50_ms": 0.0
+            }
+          }
+        },
+        "H2D": {
+          "jobs": 230,
+          "bytes": 1016623792128,
+          "p50": {
+            "execute_ms": 2861.7347412109375,
+            "enqueue_to_submit_ms": 89.8920595,
+            "payload_Gbps": 10.077951171828843
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 230,
+              "nonzero": 188,
+              "p50_ms": 57.84375
+            },
+            "other_dma_overlap_ms": {
+              "observed": 230,
+              "nonzero": 33,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 230,
+              "nonzero": 169,
+              "p50_ms": 9.0816650390625
+            }
+          }
+        },
+        "RDMA": {
+          "jobs": 234,
+          "bytes": 35785801728,
+          "p50": {
+            "execute_ms": 9.1356085,
+            "enqueue_to_submit_ms": 2.334145,
+            "payload_Gbps": 87.48961264592442
+          },
+          "overlap": {}
+        }
+      },
+      "P": {
+        "D2H": {
+          "jobs": 236,
+          "bytes": 32992395264,
+          "p50": {
+            "execute_ms": 11.414959907531738,
+            "enqueue_to_submit_ms": 154.672503,
+            "payload_Gbps": 84.28373765028296
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 236,
+              "nonzero": 39,
+              "p50_ms": 0.0
+            },
+            "other_dma_overlap_ms": {
+              "observed": 236,
+              "nonzero": 41,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 236,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            }
+          }
+        },
+        "H2D": {
+          "jobs": 222,
+          "bytes": 973967720448,
+          "p50": {
+            "execute_ms": 3059.2601318359375,
+            "enqueue_to_submit_ms": 8.089169,
+            "payload_Gbps": 8.865581111045778
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 222,
+              "nonzero": 72,
+              "p50_ms": 0.0
+            },
+            "other_dma_overlap_ms": {
+              "observed": 222,
+              "nonzero": 34,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 222,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            }
+          }
+        }
+      }
+    },
+    "C.3": {
+      "D": {
+        "D2H": {
+          "jobs": 1208,
+          "bytes": 57000591360,
+          "p50": {
+            "execute_ms": 1.2912499904632568,
+            "enqueue_to_submit_ms": 99.236125,
+            "payload_Gbps": 81.31943632635193
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 1208,
+              "nonzero": 1203,
+              "p50_ms": 1.125
+            },
+            "other_dma_overlap_ms": {
+              "observed": 1208,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 1208,
+              "nonzero": 7,
+              "p50_ms": 0.0
+            }
+          }
+        },
+        "H2D": {
+          "jobs": 306,
+          "bytes": 1402365542400,
+          "p50": {
+            "execute_ms": 222.10416412353516,
+            "enqueue_to_submit_ms": 2043.6286025,
+            "payload_Gbps": 138.26139826862038
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 306,
+              "nonzero": 2,
+              "p50_ms": 0.0
+            },
+            "other_dma_overlap_ms": {
+              "observed": 306,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 306,
+              "nonzero": 216,
+              "p50_ms": 6.0946044921875
+            }
+          }
+        },
+        "RDMA": {
+          "jobs": 308,
+          "bytes": 49425678336,
+          "p50": {
+            "execute_ms": 7.529544,
+            "enqueue_to_submit_ms": 2.565621,
+            "payload_Gbps": 100.13845529625843
+          },
+          "overlap": {}
+        }
+      },
+      "P": {
+        "D2H": {
+          "jobs": 306,
+          "bytes": 45197819904,
+          "p50": {
+            "execute_ms": 9.916579723358154,
+            "enqueue_to_submit_ms": 148.97825699999999,
+            "payload_Gbps": 109.364761251474
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 306,
+              "nonzero": 31,
+              "p50_ms": 0.0
+            },
+            "other_dma_overlap_ms": {
+              "observed": 306,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 306,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            }
+          }
+        },
+        "H2D": {
+          "jobs": 294,
+          "bytes": 1339878801408,
+          "p50": {
+            "execute_ms": 220.6961898803711,
+            "enqueue_to_submit_ms": 1011.392242,
+            "payload_Gbps": 137.21841364144
+          },
+          "overlap": {
+            "device_compute_overlap_ms": {
+              "observed": 294,
+              "nonzero": 3,
+              "p50_ms": 0.0
+            },
+            "other_dma_overlap_ms": {
+              "observed": 294,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            },
+            "rdma_api_overlap_upper_ms": {
+              "observed": 294,
+              "nonzero": 0,
+              "p50_ms": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
