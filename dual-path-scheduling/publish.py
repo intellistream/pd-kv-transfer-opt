@@ -36,7 +36,11 @@ def digest(path):
 parser = argparse.ArgumentParser()
 parser.add_argument("root", type=Path)
 parser.add_argument("destination", type=Path)
+parser.add_argument("--available-d-arms", default="ABC")
+parser.add_argument("--historical-node-112", type=Path)
 args = parser.parse_args()
+if not set(args.available_d_arms) <= set("ABC"):
+    raise ValueError("unknown arm in D trace availability")
 root = args.root.resolve(strict=True)
 destination = args.destination.resolve()
 if destination.exists():
@@ -75,8 +79,15 @@ manifest = {
     "session_count": 32, "formal_seconds": 600, "warmup_seconds": 300, "drain_seconds": 120,
     "replay_manifest_sha256": digest(root / "replay_manifest.json"),
     "node_archives": {name: digest(root / name) for name in ("node-112.tar.gz", "node-180.tar.gz")},
+    "d_trace_available_by_arm": {arm: arm in args.available_d_arms for arm in "ABC"},
+    "client_trace_sha256": {arm: digest(root / arm / "B3/client.jsonl") for arm in "ABC"},
     "note": "Raw prompts, generated token IDs, full device captures and launch environment stay in CPU archive.",
 }
+if args.historical_node_112:
+    manifest["historical_node_112_sha256"] = digest(args.historical_node_112)
+if set(args.available_d_arms) != set("ABC"):
+    manifest["comparison_limit"] = ("C used replacement D devices; unavailable historical D traces "
+                                    "cannot establish zero transfer or overlap.")
 (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 paths = sorted(p for p in destination.rglob("*") if p.is_file())
 (destination / "SHA256SUMS").write_text("".join(f"{digest(p)}  {p.relative_to(destination).as_posix()}\n"

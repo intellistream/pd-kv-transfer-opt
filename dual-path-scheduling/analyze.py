@@ -42,7 +42,12 @@ def summary(values):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
+    parser.add_argument("--available-d-arms", default="ABC",
+                        help="arms whose D-side raw traces are available")
     args = parser.parse_args()
+    available_d = set(args.available_d_arms)
+    if not available_d <= set("ABC"):
+        raise ValueError("unknown arm in D-side trace availability")
     root = args.root.resolve(strict=True)
     output = root / "analysis"
     output.mkdir(exist_ok=True)
@@ -197,8 +202,11 @@ def main():
         relevant = by_request[ident]
         for direction in ("H2D", "RDMA", "D2H"):
             subset = [task for task in relevant if task["direction"] == direction]
-            row[direction.lower() + "_bytes"] = sum(task["bytes"] for task in subset)
-        row["a_local_restore_after_preemption"] = row["arm"] == "A" and row["h2d_bytes"] > 0
+            row[direction.lower() + "_bytes"] = (sum(task["bytes"] for task in subset)
+                                                 if row["arm"] in available_d else None)
+        row["a_local_restore_after_preemption"] = (
+            row["h2d_bytes"] > 0 if row["arm"] == "A" and "A" in available_d
+            else None if row["arm"] == "A" else False)
         h = [task for task in relevant if task["direction"] == "H2D"]
         r = [task for task in relevant if task["direction"] == "RDMA"]
         if h and r:
@@ -263,6 +271,7 @@ def main():
         row["other_request_rdma_during_ready_ms"] = length / 1e6
     for arm in "ABC":
         completed = [r for r in requests.values() if r["arm"] == arm and r["status"] == "complete"]
+        results[arm]["d_raw_trace_available"] = arm in available_d
         results[arm]["d_kv_ready_ms"] = summary(r.get("d_kv_ready_ms") for r in completed)
         results[arm]["prediction_error_ms"] = summary(r.get("prediction_error_ms") for r in completed)
         results[arm]["path_finish_gap_ms"] = summary(r.get("path_finish_gap_ms") for r in completed)
@@ -283,14 +292,25 @@ def main():
             "ttft_without_overlap_ms": summary(r["ttft_ms"] for r in completed
                                                if "other_request_rdma_during_ready_ms" in r
                                                and r["other_request_rdma_during_ready_ms"] == 0)}
+        if arm not in available_d:
+            # Missing raw traces do not establish that no overlap occurred.
+            results[arm]["path_pairs"]["rank_pairs"] = None
+            results[arm]["h2d_with_other_request_rdma"]["tasks"] = None
+            results[arm]["h2d_with_other_request_rdma"]["overlap_tasks"] = None
+            results[arm]["other_request_rdma_during_ready"]["requests"] = None
+            results[arm]["other_request_rdma_during_ready"]["overlap_requests"] = None
         if arm == "A":
-            exceptions = [r for r in completed if r["a_local_restore_after_preemption"]]
-            results[arm]["preemption_local_restore"] = {
-                "requests": len(exceptions), "h2d_bytes": sum(r["h2d_bytes"] for r in exceptions)}
+            if arm in available_d:
+                exceptions = [r for r in completed if r["a_local_restore_after_preemption"]]
+                results[arm]["preemption_local_restore"] = {
+                    "requests": len(exceptions), "h2d_bytes": sum(r["h2d_bytes"] for r in exceptions)}
+            else:
+                results[arm]["preemption_local_restore"] = None
         for direction in ("H2D", "RDMA", "D2H"):
             group = [t for t in tasks if t["arm"] == arm and t["direction"] == direction
                      and requests[t["request_id"]]["status"] == "complete"]
-            results[arm][direction] = {"tasks": len(group), "bytes": sum(t["bytes"] for t in group),
+            results[arm][direction] = {"tasks": len(group) if arm in available_d else None,
+                                       "bytes": sum(t["bytes"] for t in group) if arm in available_d else None,
                                        "effective_gbps": summary(t["effective_gbps"] for t in group),
                                        "queue_ms": summary(t["queue_ms"] for t in group)}
     paired = []
@@ -311,14 +331,16 @@ def main():
     paired_summary = {}
     for left, right in (("A", "B"), ("B", "C")):
         group = [p for p in paired if p["left"] == left and p["right"] == right]
-        clean = [p for p in group if not p["a_local_restore_after_preemption"]] if left == "A" else group
+        clean = ([p for p in group if not p["a_local_restore_after_preemption"]]
+                 if left == "A" and "A" in available_d else None)
         paired_summary[f"{right}_minus_{left}"] = {
-            "pairs": len(group), "pairs_excluding_a_preemption_h2d": len(clean),
+            "pairs": len(group), "pairs_excluding_a_preemption_h2d": len(clean) if clean is not None else None,
             "all": {field: summary(p[field + "_delta"] for p in group)
                     for field in ("ttft_ms", "tpot_ms", "e2e_ms", "d_kv_ready_ms", "rdma_bytes")},
             "excluding_a_preemption_h2d": {
                 field: summary(p[field + "_delta"] for p in clean)
-                for field in ("ttft_ms", "tpot_ms", "e2e_ms", "d_kv_ready_ms", "rdma_bytes")},
+                for field in ("ttft_ms", "tpot_ms", "e2e_ms", "d_kv_ready_ms", "rdma_bytes")}
+                if clean is not None else None,
         }
     (output / "paired_summary.json").write_text(json.dumps(paired_summary, indent=2) + "\n")
     port_rows = []

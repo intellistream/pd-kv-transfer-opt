@@ -43,6 +43,20 @@ class AnalysisTest(unittest.TestCase):
             self.assertEqual(results["A"]["complete"], 1)
             self.assertEqual(results["B"]["d_kv_ready_ms"]["n"], 1)
             self.assertEqual(len((root / "analysis/paired.csv").read_text().splitlines()), 3)
+            subprocess.run([sys.executable, str(Path(__file__).with_name("analyze.py")),
+                            str(root), "--available-d-arms", "C"],
+                           check=True, capture_output=True)
+            results = json.loads((root / "analysis/summary.json").read_text())
+            self.assertFalse(results["A"]["d_raw_trace_available"])
+            self.assertFalse(results["B"]["d_raw_trace_available"])
+            self.assertTrue(results["C"]["d_raw_trace_available"])
+            self.assertIsNone(results["A"]["H2D"]["bytes"])
+            self.assertIsNone(results["B"]["RDMA"]["tasks"])
+            self.assertIsNone(results["A"]["preemption_local_restore"])
+            self.assertIsNone(results["B"]["path_pairs"]["rank_pairs"])
+            self.assertIsNone(results["B"]["h2d_with_other_request_rdma"]["tasks"])
+            paired = json.loads((root / "analysis/paired_summary.json").read_text())
+            self.assertIsNone(paired["C_minus_B"]["excluding_a_preemption_h2d"])
 
 
 if __name__ == "__main__":
