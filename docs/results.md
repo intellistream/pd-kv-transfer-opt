@@ -1,5 +1,10 @@
 # 关键实验结果
 
+## EXP2-C.2 D 端跨轮 DRAM 恢复
+
+EXP2-C.2 在 B3 的 32 Sessions、600 秒窗口内补齐 D 端本地恢复。115 条完成请求同时使用 H2D 和 RDMA。D 端本地恢复 **5,170,816 Token / 946.81 GiB**，D DRAM 命中率 **93.97%**。完成请求的 D 端 RDMA 总量从 EXP2-C 的 **1,761.66 GiB** 降至 **33.33 GiB**，但两轮完成集合不同；109 条同轨迹请求的 RDMA 总量减少 **899.79 GiB**。同一请求中 H2D 与 RDMA 都实际发生，全部选中加载器完成后才进入 Decode-ready。
+
+远端传输减少后，含排空吞吐从 **104.59** 降至 **53.69 Token/s**，TTFT P50 从 **64.86** 升至 **90.72 秒**，TPOT P50 从 **72.32** 升至 **118.52 ms**。主要暴露项变为 P/D DRAM→HBM 恢复、D allocation 和恢复后的供给等待，RDMA 已缩小为毫秒级后缀。 [完整报告与配置](../exp2-state-turnover/exp2-c2/EXP2_C2_REPORT.md) · [数据、图表与哈希](../exp2-state-turnover/exp2-c2/results/SHA256SUMS)
 ## SWE-bench Pro 工具回复索引的 RDMA 带宽对照
 
 原生 Qwen3.5-35B-A3B 双机 2P2D 在两种 96 并发索引负载上各完成一次资格轮和四个对照臂。每口从 12.5 提至 25 Gbps，完整动作与工具回复版的含排空输出吞吐从 112.68 升至 143.25 token/s（+27.13%），完整工具回复版从 112.75 升至 150.47 token/s（+33.46%）。共归档 88,480 条成功请求，其中 70,784 条进入对照。[实测数据、负载构造与复算](../results/2026-12-02-swe-rdma-workload-search/README.md)

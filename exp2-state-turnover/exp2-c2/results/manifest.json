@@ -1,0 +1,100 @@
+{
+  "run_id": "exp2-c2-20261210-r1",
+  "formal_windows_wall_ns": {
+    "B3": [
+      1796876885477711836,
+      1796877485477951504
+    ]
+  },
+  "hbm_block_tokens": 128,
+  "context_tokens": 131072,
+  "TP": 2,
+  "YaRN_factor": 4.0,
+  "source_manifest_sha256": "2ae978072f51eaa399613973878dccb6aeee9562df106c9e277ea588e1dc0920",
+  "runtime_configuration": {
+    "P0": {
+      "HBM_blocks_including_null": 3388,
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_producer"
+        }
+      ]
+    },
+    "P1": {
+      "HBM_blocks_including_null": 3388,
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_producer"
+        }
+      ]
+    },
+    "D0": {
+      "HBM_blocks_including_null": 3415,
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_consumer"
+        }
+      ]
+    },
+    "D1": {
+      "HBM_blocks_including_null": 3415,
+      "connector_module_path": "exp2c2_multi_connector",
+      "connectors_in_priority_order": [
+        {
+          "name": "OffloadingConnector",
+          "role": "kv_both",
+          "local_cache_settings": {
+            "spec_name": "NPUOffloadingSpec",
+            "spec_module_path": "vllm_ascend.distributed.kv_transfer.kv_pool.kv_offload.native.npu",
+            "cpu_bytes_to_use": 274877906944,
+            "offload_prompt_only": false
+          }
+        },
+        {
+          "name": "MooncakeConnectorV1",
+          "role": "kv_consumer"
+        }
+      ]
+    }
+  },
+  "raw_sources_sha256": {
+    "node-112.tar.gz": "0dad22d54f2ec004bedd63f46f494efc3faf01b540ff7d24d5727662b7ede536",
+    "node-180.tar.gz": "a77c43f641512441d035457c5e2734d4354b50fe8a9cd08baa8d4f02fd656629"
+  }
+}
