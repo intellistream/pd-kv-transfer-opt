@@ -2,6 +2,8 @@
 
 本目录保存 Qwen3-8B、8P8D TP1 和 SWE-TaskFlow 多轮回放的独立实验。结果、测量口径及限制见 [实验报告](REPORT.md)，清洗后的逐请求、通信任务、缓存与端口数据和图表见 [results](results/)。
 
+扩大真实长会话工作集后的第二轮结果见 [第二轮实验报告](round2/REPORT.md)，独立代码、清洗事件和图表保存在 [round2](round2/)。
+
 主要入口：
 
 - `reconstruct_swe_qwen3.py`：以固定版本 Qwen3 模板重建已归档的 SWE-TaskFlow 原始会话。

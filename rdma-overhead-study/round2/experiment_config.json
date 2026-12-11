@@ -1,0 +1,47 @@
+{
+  "run_id": "rdma-overhead-r2-20261211-r1",
+  "model": {
+    "repository": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "max_model_len": 131072,
+    "rope": {"type": "yarn", "factor": 4, "original_max_position_embeddings": 32768}
+  },
+  "topology": {"prefill_instances": 8, "decode_instances": 8, "tensor_parallel_size": 1, "devices": "Ascend 910B2"},
+  "engine": {
+    "gpu_memory_utilization": 0.9,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 64,
+    "prefill_enforce_eager": true,
+    "decode_cudagraph_mode": "FULL_DECODE_ONLY"
+  },
+  "cache": {
+    "block_tokens": 128,
+    "prefill_hbm_prefix_cache": true,
+    "prefill_cpu_bytes_per_rank_configured": 68719476736,
+    "prefill_cpu_blocks_per_rank_observed": 3640,
+    "prefill_cpu_bytes_per_rank_observed": 68702699520,
+    "prefill_cpu_layout": "page-first",
+    "prefill_h2d": "transfer_kv_dim_exchange",
+    "decode_hbm_prefix_cache": true,
+    "decode_cpu_cache": false,
+    "decode_h2d": false,
+    "decode_d2h": false
+  },
+  "transfer": {"connector": "MooncakeConnectorV1", "transport": "Ascend Direct RDMA", "rate_limit": "device maximum before and after"},
+  "workload": {
+    "dataset": "JetBrains-Research/SWE-TaskFlow-SWE-Bench-Pro-Trajectories",
+    "revision": "a5ec6ad8428715a689ee62cf7cef82334773c958",
+    "source_sessions": 387,
+    "candidate_sessions": 151,
+    "initial_sessions": 80,
+    "reserve_sessions": 71,
+    "sessions_per_pair_initial": 10,
+    "seed": 42,
+    "output_length": "recorded Qwen3 token budget",
+    "temperature": 0,
+    "ignore_eos": true
+  },
+  "timing_seconds": {"warmup": 60, "formal": 1800, "drain_maximum": 120, "initial_launch_interval": 1},
+  "repetitions": 1
+}
