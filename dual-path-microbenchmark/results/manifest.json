@@ -1,0 +1,30 @@
+{
+  "experiment": "h2d-rdma-aggregation",
+  "npu": "Ascend 910B2",
+  "source_ranks": 4,
+  "destination_ranks": 4,
+  "transport": "Mooncake Ascend Direct sync read",
+  "host_memory": "pinned page-first DRAM",
+  "h2d": "transfer_kv_dim_exchange / aclrtMemcpy2dAsync",
+  "continuous_h2d": "one 2-D DMA per GiB, 256 contiguous rows of 4 MiB",
+  "kv_layout": {
+    "components": 96,
+    "bytes_per_component_page": 131072,
+    "bytes_per_logical_block": 12582912,
+    "mapping": "deterministic shuffled destination pages"
+  },
+  "sizes_gib_per_rank": [
+    12,
+    24,
+    36
+  ],
+  "warmups_per_group": 1,
+  "formal_trials_per_group": 5,
+  "timing": "earliest rank start to last rank completion; preparation and full verification excluded",
+  "verification": "full transferred buffer compared after all four ranks complete",
+  "node_archives_sha256": {
+    "112": "0efa77442420dcb5421d150dcce0f64371ff5fe5a6a5cf8f6427d3bb31970c11",
+    "180": "514b0aad89de4f3c101336be8a7a595b312dc00db6b9225835e379d90711faf5"
+  },
+  "note": "Node archives, machine configuration and process logs remain in the CPU workspace."
+}
