@@ -1,0 +1,165 @@
+{
+  "formal_submitted": 976,
+  "formal_completed": 976,
+  "formal_failed": 0,
+  "formal_unfinished": 0,
+  "output_tokens": 312219,
+  "elapsed_including_drain_s": 642.879631843,
+  "output_tokens_per_s_including_drain": 485.65701032545417,
+  "rdma_bytes": 217394970624,
+  "mapped_rdma_bytes": 217394970624,
+  "potential_dram_ready_bytes": 0,
+  "potential_dram_ready_ratio_of_mapped_rdma": 0.0,
+  "unchecked_rdma_bytes_upper": 18421383168,
+  "unchecked_ratio_of_mapped_rdma": 0.0847369334953985,
+  "d_dram_ready_chunk_lookups": 0,
+  "d_dram_checked_chunk_lookups": 10542,
+  "d_dram_ready_fraction_of_checked_chunks": 0.0,
+  "hbm_token_hits": {
+    "p": {
+      "requests": 976,
+      "input_tokens": 33099237,
+      "hbm_hit_tokens": 31688192,
+      "hbm_hit_fraction": 0.9573692589953056
+    },
+    "d": {
+      "requests": 976,
+      "input_tokens": 33099237,
+      "hbm_hit_tokens": 31688192,
+      "hbm_hit_fraction": 0.9573692589953056
+    }
+  },
+  "d_requests_with_resident_beyond_prefix": 0,
+  "d_requests_with_evicted_missing_blocks": 0,
+  "formal_start_wall_ns": 1796968519850489717,
+  "metrics": {
+    "ttft_ms": {
+      "n": 976,
+      "mean": 3160.552774237705,
+      "p50": 3002.65027,
+      "stddev": 2311.2995634320905
+    },
+    "tpot_ms": {
+      "n": 976,
+      "mean": 58.56065971701098,
+      "p50": 48.916957537719234,
+      "stddev": 36.390865521304235
+    },
+    "e2e_ms": {
+      "n": 976,
+      "mean": 19421.015952650614,
+      "p50": 11197.163109000001,
+      "stddev": 27022.19032234016
+    },
+    "prefill_queue_ms": {
+      "n": 976,
+      "mean": 3.4114894918032785,
+      "p50": 3.1562064999999997,
+      "stddev": 1.1294227166518636
+    },
+    "prefill_forward_device_ms": {
+      "n": 976,
+      "mean": 306.1058928692927,
+      "p50": 195.9400634765625,
+      "stddev": 300.31055697741806
+    },
+    "rdma_wait_ms": {
+      "n": 976,
+      "mean": 141.7176411454918,
+      "p50": 94.7010745,
+      "stddev": 346.94417316755556
+    },
+    "rdma_enqueue_to_api_ms": {
+      "n": 976,
+      "mean": 1.822055518442623,
+      "p50": 1.0119765,
+      "stddev": 3.964891911223804
+    },
+    "rdma_api_window_ms": {
+      "n": 976,
+      "mean": 11.43287374692623,
+      "p50": 7.533924,
+      "stddev": 14.002877655614055
+    },
+    "rdma_api_exposed_ms": {
+      "n": 976,
+      "mean": 11.43287374692623,
+      "p50": 7.533924,
+      "stddev": 14.002877655614055
+    },
+    "rdma_gbps": {
+      "n": 976,
+      "mean": 146.50797219543597,
+      "p50": 159.21821035039483,
+      "stddev": 36.78404344541546
+    },
+    "rdma_exposed_ttft_ratio": {
+      "n": 976,
+      "mean": 0.006264552395288837,
+      "p50": 0.003481080648881061,
+      "stddev": 0.006657424344019649
+    },
+    "p_hbm_hit_tokens": {
+      "n": 976,
+      "mean": 32467.409836065573,
+      "p50": 31424.0,
+      "stddev": 10670.788828172539
+    },
+    "d_hbm_hit_tokens": {
+      "n": 976,
+      "mean": 32467.409836065573,
+      "p50": 31424.0,
+      "stddev": 10670.788828172539
+    },
+    "p_dram_restored_tokens": {
+      "n": 976,
+      "mean": 0,
+      "p50": 0.0,
+      "stddev": 0.0
+    },
+    "rdma_bytes": {
+      "n": 976,
+      "mean": 222740748.59016395,
+      "p50": 150994944.0,
+      "stddev": 316624348.53733873
+    },
+    "d_dram_available_rdma_bytes": {
+      "n": 976,
+      "mean": 0,
+      "p50": 0.0,
+      "stddev": 0.0
+    },
+    "ttft_if_rdma_1_5x_ms": {
+      "n": 976,
+      "mean": 3156.7418163220627,
+      "p50": 2998.4229861666663,
+      "stddev": 2310.720890929634
+    },
+    "ttft_if_rdma_2x_ms": {
+      "n": 976,
+      "mean": 3154.836337364242,
+      "p50": 2994.3811605,
+      "stddev": 2310.435036471666
+    },
+    "e2e_if_rdma_1_5x_ms": {
+      "n": 976,
+      "mean": 19417.204994734973,
+      "p50": 11195.448697833333,
+      "stddev": 27022.014021043393
+    },
+    "e2e_if_rdma_2x_ms": {
+      "n": 976,
+      "mean": 19415.29951577715,
+      "p50": 11194.59149225,
+      "stddev": 27021.926172311625
+    }
+  },
+  "notes": [
+    "RDMA API time is observed host-side execution; exposed time is its intersection with decode's remote-KV wait.",
+    "Potential DRAM bytes include only checked full ready chunks with validated logical-to-transfer bounds; unchecked bytes are a conservative upper bound for omitted tails.",
+    "The 1.5x/2x TTFT and E2E estimates hold other intervals and queues fixed; they are not measured speedups."
+  ],
+  "d_h2d_completed_tasks": 0,
+  "d_d2h_completed_tasks": 3829,
+  "d_h2d_planned_tasks": 0
+}
