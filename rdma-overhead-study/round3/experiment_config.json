@@ -1,0 +1,70 @@
+{
+  "run_id": "rdma-overhead-r3-20261214-r1",
+  "model": {
+    "repository": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "max_model_len": 131072,
+    "rope": {"type": "yarn", "factor": 4, "original_max_position_embeddings": 32768, "rope_theta": 1000000}
+  },
+  "software": {
+    "vllm": "0.28.1.post1.dev103+ga67f6a5dd",
+    "vllm_ascend": "0.25.1rc2.dev125+hust.20260903.4.g74f0c0a2.d20261208",
+    "cann": "9.1",
+    "mooncake": "round2 archived runtime"
+  },
+  "topology": {"prefill_instances": 4, "decode_instances": 4, "tensor_parallel_size": 1, "device": "Ascend 910B2"},
+  "engine": {
+    "gpu_memory_utilization": 0.9,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 64,
+    "scheduling_policy": "fcfs",
+    "chunked_prefill": true,
+    "prefill_enforce_eager": true,
+    "decode_cudagraph_mode": "FULL_DECODE_ONLY"
+  },
+  "kv": {
+    "dtype": "bfloat16",
+    "block_tokens": 128,
+    "prefill_hbm_prefix_cache": true,
+    "decode_hbm_prefix_cache": true,
+    "prefill_hbm_pool_blocks_observed": 2196,
+    "decode_hbm_pool_blocks_observed": 2210,
+    "store": {
+      "layout_id": "p-only-shared-512gib-tp1/v1",
+      "connector": "AscendStoreConnector",
+      "backend": "mooncake",
+      "load_async": false,
+      "master_role": "P",
+      "p_worker_segments": 4,
+      "d_worker_segments": 0,
+      "bytes_per_segment": 137438953472,
+      "registered_total_bytes": 549755813888,
+      "local_buffer_bytes": 33554432,
+      "preferred_segment": true,
+      "prefer_alloc_in_same_node": true,
+      "prefill_intra_roce": true
+    },
+    "decode_store": false,
+    "decode_h2d": false,
+    "decode_d2h": false
+  },
+  "handoff": {"connector": "MooncakeConnectorV1", "transport": "Ascend Direct RDMA", "original_mbps_per_port": 200000, "applied_rate_limit": false},
+  "workload": {
+    "dataset": "JetBrains-Research/SWE-TaskFlow-SWE-Bench-Pro-Trajectories",
+    "revision": "a5ec6ad8428715a689ee62cf7cef82334773c958",
+    "initial_sessions": 40,
+    "reserve_sessions": 111,
+    "session_affinity": "fixed P/D pair",
+    "admission": "oldest ready first",
+    "per_pair_in_flight_limit": 3,
+    "global_in_flight_limit": 12,
+    "warmup": "one completed initial request for each initial session",
+    "formal_seconds": 1800,
+    "drain_limit_seconds": 120,
+    "output_length": "fixed recorded Qwen3 token budget",
+    "temperature": 0,
+    "ignore_eos": true,
+    "formal_runs": 1
+  }
+}

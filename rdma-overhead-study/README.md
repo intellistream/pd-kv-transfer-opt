@@ -4,6 +4,8 @@
 
 扩大真实长会话工作集后的第二轮结果见 [第二轮实验报告](round2/REPORT.md)，独立代码、清洗事件和图表保存在 [round2](round2/)。
 
+第三轮在 4P4D 上使用 512 GiB 的 P 侧共享 KV Cache Pool，并单独计量客户端准入等待。[第三轮实验报告](round3/REPORT.md) · [配置与复现](round3/README.md)
+
 主要入口：
 
 - `reconstruct_swe_qwen3.py`：以固定版本 Qwen3 模板重建已归档的 SWE-TaskFlow 原始会话。
