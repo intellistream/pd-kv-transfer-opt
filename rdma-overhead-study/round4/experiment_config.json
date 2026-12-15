@@ -1,0 +1,105 @@
+{
+  "run_id": "rdma-overhead-r4-20261215-r1",
+  "model": {
+    "repository": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "max_model_len": 131072,
+    "rope": {
+      "type": "yarn",
+      "factor": 4.0,
+      "original_max_position_embeddings": 32768,
+      "rope_theta": 1000000.0
+    },
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 64,
+    "gpu_memory_utilization": 0.9,
+    "prefix_cache": true,
+    "chunked_prefill": true,
+    "graph_mode": "FULL_DECODE_ONLY"
+  },
+  "topology": {
+    "prefill_workers": 8,
+    "decode_workers": 8,
+    "tensor_parallel_size": 1,
+    "device": "Ascend 910B2"
+  },
+  "kv": {
+    "block_tokens": 128,
+    "dtype": "bfloat16",
+    "P_hbm_prefix_cache": true,
+    "D_hbm_prefix_cache": true,
+    "store_connector": "AscendStoreConnector",
+    "store_backend": "Mooncake Shared KV Cache Pool",
+    "store_master": "P:41861",
+    "segment_bytes_per_worker": 68719476736,
+    "P_store_capacity_bytes": 549755813888,
+    "D_store_capacity_bytes": 549755813888,
+    "global_store_capacity_bytes": 1099511627776,
+    "preferred_segment": true,
+    "prefer_alloc_in_same_node": true,
+    "P_store_get": true,
+    "P_store_put": true,
+    "D_store_get": false,
+    "D_store_put": true,
+    "D_store_consumer_is_to_load": false,
+    "D_local_offloading_h2d": false,
+    "decode_writeback_mode": "native full-block writer with queue.join; update trackers even on steps without fresh block allocation",
+    "save_decode_cache": true,
+    "consumer_is_to_put": true,
+    "consumer_is_to_load": false,
+    "HCCL_INTRA_ROCE_ENABLE": 1,
+    "ASCEND_ENABLE_USE_FABRIC_MEM": 0,
+    "default_kv_lease_ttl_ms": 11000,
+    "local_buffer_bytes": 33554432
+  },
+  "ports": {
+    "pair_proxy": [
+      8000,
+      8007
+    ],
+    "P_api": [
+      8100,
+      8107
+    ],
+    "D_api": [
+      8200,
+      8207
+    ],
+    "P_kv": [
+      20000,
+      20007
+    ],
+    "D_kv": [
+      22000,
+      22007
+    ],
+    "store_master_rpc": 41861,
+    "store_master_metrics": 41862
+  },
+  "network": {
+    "expected_physical_port_mbps": 200000,
+    "rate_limit_applied": false
+  },
+  "workload": {
+    "dataset": "SWE-TaskFlow",
+    "replay": "teacher-forcing-token-ids",
+    "initial_sessions": 80,
+    "reserve_sessions": 70,
+    "sessions_per_pair": 10,
+    "pairs": 8,
+    "per_pair_in_flight": 3,
+    "global_in_flight": 24,
+    "admission": "oldest-ready-first",
+    "formal_seconds": 1800,
+    "drain_seconds": 120,
+    "runs": 1,
+    "held_out_for_correctness": 1,
+    "enable_thinking": true,
+    "add_generation_prompt": true,
+    "temperature": 0,
+    "ignore_eos": true,
+    "output_length": "recorded",
+    "warmup_rounds_per_initial_session": 1
+  }
+}
